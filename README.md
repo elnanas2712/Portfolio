@@ -1,6 +1,6 @@
 # Nancy EL WADI — Portfolio
 
-Personal portfolio website: professional videographer, post-production expert and junior 3D generalist.
+Personal portfolio website: Creative Director & Producer: production, videography, AI-augmented post-production and 2D/3D motion.
 
 Static site (HTML, CSS, JS; no build step), hosted on GitHub Pages.
 
