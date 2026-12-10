@@ -241,10 +241,10 @@ main { position: relative; z-index: 2; }
 }
 .card__play svg { width: 14px; height: 14px; margin-left: 2px; }
 .card:hover .card__play { background: var(--peach); border-color: var(--peach); color: var(--ink); transform: scale(1.08); }
-.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-3 { grid-column: span 3; } .c-8 { grid-column: span 8; } .c-12 { grid-column: span 12; }
+.c-2 { grid-column: span 2; } .c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-3 { grid-column: span 3; } .c-8 { grid-column: span 8; } .c-12 { grid-column: span 12; }
 .r-tall { aspect-ratio: 3 / 4; } .r-wide { aspect-ratio: 16 / 9; } .r-story { aspect-ratio: 9 / 16; } .r-cine { aspect-ratio: 21 / 9; }
-@media (max-width: 900px) { .c-3 { grid-column: span 6; } .c-4, .c-5, .c-7, .c-8 { grid-column: span 12; } .c-6 { grid-column: span 12; } }
-@media (max-width: 520px) { .c-3 { grid-column: span 12; } }
+@media (max-width: 900px) { .c-2 { grid-column: span 4; } .c-3 { grid-column: span 6; } .c-4, .c-5, .c-7, .c-8 { grid-column: span 12; } .c-6 { grid-column: span 12; } }
+@media (max-width: 520px) { .c-2, .c-3 { grid-column: span 12; } }
 
 /* category intro row */
 .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -299,7 +299,8 @@ main { position: relative; z-index: 2; }
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
 .about-photo::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--peach); border-radius: 20px; transform: translate(14px, 14px); z-index: -1; }
 .about-txt p { color: var(--white-dim); margin-top: 18px; font-size: clamp(15px, 1.3vw, 17px); }
-.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+@media (max-width: 1200px) { .skills { grid-template-columns: repeat(2, 1fr); } }
 .skill { padding: 30px 26px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .02); }
 .skill h3 { font-family: var(--heading); font-weight: 400; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin: 14px 0 12px; }
 .skill p { font-size: 14px; color: var(--white-dim); }
