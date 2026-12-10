@@ -589,3 +589,14 @@ main { position: relative; z-index: 2; }
 .nav.scrolled .nav__award { --h: 35px; }
 #awards { scroll-margin-top: calc(var(--nav-h) + 40px); }
 @media (max-width: 340px) { .nav__award { display: none; } }
+
+/* ComAve: video band + photo cards */
+.vband .clients-track { align-items: stretch; padding: 4px 0; }
+.vcard { flex: none; height: clamp(320px, 30vw, 440px); }
+.vcard--wide { aspect-ratio: 16 / 9; }
+.vcard--story { aspect-ratio: 9 / 16; }
+.vcard.ph { padding: 14px; }
+@media (max-width: 600px) { .vcard { height: 360px; } }
+.masonry--cards figure.card { cursor: pointer; }
+.masonry--cards figure.card img { height: auto; }
+.masonry--cards .card__info h3 { font-size: clamp(14px, 1.3vw, 18px); }
