@@ -10,19 +10,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=2">
+  <link rel="stylesheet" href="assets/css/site.css?v=5">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="nav">
+    <div class="nav__brand">
     <a class="nav__mark" href="index.html" aria-label="Nancy EL WADI home"><svg class="nav__logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 26V6H26M74 6H94V26M94 74V94H86M14 94H6V74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M32 66V26L68 66V26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><text x="50" y="94.5" dominant-baseline="central" text-anchor="middle" fill="currentColor" font-family="'LEMON MILK', Inter, sans-serif" font-weight="500" font-size="7.5" letter-spacing="1.2">EST. 2010</text></svg></a>
+      <a class="nav__award" href="work.html#awards" aria-label="Cas d'Or Montréal 2026, awarded" data-fr-aria="Cas d'Or Montréal 2026, lauréate"><span class="nav__award-stack"><span>Cas</span><span>d'Or</span><svg class="nav__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.75 6.25.85-4.6 4.35 1.15 6.25L12 17l-5.55 3 1.15-6.25L3 9.4l6.25-.85z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg></span><span class="nav__award-sub" data-fr="Lauréate">Awarded</span></a>
+    </div>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__drop">
         <a class="nav__link is-active" href="work.html" aria-haspopup="true"><span data-fr="Projets">Work</span><span class="caret" aria-hidden="true"></span></a>
         <div class="drop"><div class="drop__in"><a href="work.html#photography"><i>01</i><span data-fr="Photographie">Photography</span></a><a href="work.html#heart"><i>02</i><span data-fr="Au plus près de mon cœur">Closest to my heart</span></a><a href="work.html#corporate"><i>03</i><span data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</span></a><a href="work.html#social"><i>04</i><span data-fr="Réseaux sociaux">Social media</span></a><a href="work.html#comave"><i>05</i><span data-fr="ComAve · Football">ComAve · Football</span></a><a href="work.html#three-d"><i>06</i><span data-fr="3D">3D</span></a><a href="work.html#motion"><i>07</i><span data-fr="Motion design 2D">2D motion design</span></a></div></div>
       </div>
+      <a class="nav__link" href="work.html#awards" data-fr="Distinctions">Awards</a>
       <a class="nav__link" href="about.html" data-fr="À propos">About</a>
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
       <a class="nav__book" href="contact.html" data-fr="Parlons-en">Let's talk</a>
@@ -35,7 +39,7 @@
   <div class="mobile-menu">
     <a href="index.html" data-fr="Accueil">Home</a><a href="work.html" data-fr="Projets">Work</a>
     <div class="mm-sub"><a href="work.html#photography" data-fr="Photographie">Photography</a><a href="work.html#heart" data-fr="Au plus près de mon cœur">Closest to my heart</a><a href="work.html#corporate" data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</a><a href="work.html#social" data-fr="Réseaux sociaux">Social media</a><a href="work.html#comave" data-fr="ComAve · Football">ComAve · Football</a><a href="work.html#three-d" data-fr="3D">3D</a><a href="work.html#motion" data-fr="Motion design 2D">2D motion design</a></div>
-    <a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
+    <a href="work.html#awards" data-fr="Distinctions">Awards</a><a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
     <div class="mm-meta"><a href="mailto:elwadi.nancy@gmail.com">elwadi.nancy@gmail.com</a><br>Paris · Beirut</div>
   </div>
 
@@ -245,7 +249,7 @@
         <div class="section__head">
           <div>
             <figure class="sq reveal"><blockquote data-fr="Chaque inconvénient a son avantage.">Every disadvantage has its advantage.</blockquote><cite>Johan Cruyff</cite></figure>
-            <div class="eyebrow label reveal" data-fr="Direction de production · contenus sportifs">Production management · Sports content</div>
+            <div class="eyebrow label reveal" id="awards" data-fr="Direction de production · contenus sportifs">Production management · Sports content</div>
             <h2 class="h-lg reveal d1" data-fr="ComAve · <em>Football.</em>">ComAve · <em>Football.</em></h2>
           </div>
           <span class="big-num reveal" aria-hidden="true">05</span>
@@ -372,7 +376,7 @@
       </div>
       <div class="foot__col">
         <h5 data-fr="Explorer">Explore</h5>
-        <a href="work.html" data-fr="Projets">Work</a><a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
+        <a href="work.html" data-fr="Projets">Work</a><a href="work.html#awards" data-fr="Distinctions">Awards</a><a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
         <a href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener" data-fr="Portfolio 3D (ArtStation)">3D Portfolio (ArtStation)</a>
       </div>
       <div class="foot__col">
