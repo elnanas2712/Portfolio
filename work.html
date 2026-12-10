@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-fr="Projets | Nancy EL WADI">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work | Nancy EL WADI</title>
-  <meta name="description" content="Photography, videography, post-production, social media content and 2D motion design by Nancy EL WADI.">
+  <meta name="description" content="Photography, weddings, corporate films and podcasts, social media, ComAve football content, 3D and 2D motion design by Nancy EL WADI.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,17 +17,25 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="nav__mark" href="index.html" aria-label="Nancy EL WADI home"><span class="nav__logo">N</span><b>NANCY</b></a>
+    <a class="nav__mark" href="index.html" aria-label="Nancy EL WADI home"><svg class="nav__logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 26V6H26M74 6H94V26M94 74V94H86M14 94H6V74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M32 66V26L68 66V26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><text x="50" y="94.5" dominant-baseline="central" text-anchor="middle" fill="currentColor" font-family="'LEMON MILK', Inter, sans-serif" font-weight="500" font-size="7.5" letter-spacing="1.2">EST. 2010</text></svg></a>
     <nav class="nav__links" aria-label="Main">
-      <a class="nav__link is-active" href="work.html">Work</a>
-      <a class="nav__link" href="about.html">About</a>
-      <a class="nav__link" href="contact.html">Contact</a>
-      <a class="nav__book" href="contact.html">Let's talk</a>
+      <div class="nav__drop">
+        <a class="nav__link is-active" href="work.html" aria-haspopup="true"><span data-fr="Projets">Work</span><span class="caret" aria-hidden="true"></span></a>
+        <div class="drop"><div class="drop__in"><a href="work.html#photography"><i>01</i><span data-fr="Photographie">Photography</span></a><a href="work.html#heart"><i>02</i><span data-fr="Au plus près de mon cœur">Closest to my heart</span></a><a href="work.html#corporate"><i>03</i><span data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</span></a><a href="work.html#social"><i>04</i><span data-fr="Réseaux sociaux">Social media</span></a><a href="work.html#comave"><i>05</i><span data-fr="ComAve · Football">ComAve · Football</span></a><a href="work.html#three-d"><i>06</i><span data-fr="3D">3D</span></a><a href="work.html#motion"><i>07</i><span data-fr="Motion design 2D">2D motion design</span></a></div></div>
+      </div>
+      <a class="nav__link" href="about.html" data-fr="À propos">About</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+      <a class="nav__book" href="contact.html" data-fr="Parlons-en">Let's talk</a>
     </nav>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav__tools">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+      <button class="nav__burger" aria-label="Open menu" data-fr-aria="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </header>
   <div class="mobile-menu">
-    <a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="index.html" data-fr="Accueil">Home</a><a href="work.html" data-fr="Projets">Work</a>
+    <div class="mm-sub"><a href="work.html#photography" data-fr="Photographie">Photography</a><a href="work.html#heart" data-fr="Au plus près de mon cœur">Closest to my heart</a><a href="work.html#corporate" data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</a><a href="work.html#social" data-fr="Réseaux sociaux">Social media</a><a href="work.html#comave" data-fr="ComAve · Football">ComAve · Football</a><a href="work.html#three-d" data-fr="3D">3D</a><a href="work.html#motion" data-fr="Motion design 2D">2D motion design</a></div>
+    <a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
     <div class="mm-meta"><a href="mailto:elwadi.nancy@gmail.com">elwadi.nancy@gmail.com</a><br>Paris · Beirut</div>
   </div>
 
@@ -37,198 +45,301 @@
       <div class="p-hero__scrim"></div>
       <div class="p-hero__in">
         <div class="eyebrow label reveal">Portfolio</div>
-        <h1 class="h-xl reveal d1">Light &amp; <em>time.</em></h1>
-        <p class="lead reveal d2">Films are a strange invention: their primary raw materials are light and time. Here is what I've made with both.</p>
-        <nav class="tabs reveal d3" aria-label="Sections">
-          <a class="tab" href="#photography">Photography</a>
-          <a class="tab" href="#heart">Closest to my heart</a>
-          <a class="tab" href="#corporate">Corporate &amp; social</a>
-          <a class="tab" href="#motion">2D motion design</a>
-        </nav>
+        <h1 class="h-xl reveal d1" data-fr="Lumière &amp; <em>temps.</em>">Light &amp; <em>time.</em></h1>
+        <p class="lead reveal d2" data-fr="Le cinéma est une étrange invention : ses matières premières sont la lumière et le temps. Voici ce que j'en ai fait.">Films are a strange invention: their primary raw materials are light and time. Here is what I've made with both.</p>
+        <nav class="tabs reveal d3" aria-label="Sections"><a class="tab" href="#photography" data-fr="Photographie">Photography</a><a class="tab" href="#heart" data-fr="Au plus près de mon cœur">Closest to my heart</a><a class="tab" href="#corporate" data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</a><a class="tab" href="#social" data-fr="Réseaux sociaux">Social media</a><a class="tab" href="#comave" data-fr="ComAve · Football">ComAve · Football</a><a class="tab" href="#three-d" data-fr="3D">3D</a><a class="tab" href="#motion" data-fr="Motion design 2D">2D motion design</a></nav>
       </div>
     </section>
 
-    <!-- PHOTOGRAPHY -->
+    <!-- 01 PHOTOGRAPHY -->
     <section class="section" id="photography">
       <div class="section__in">
         <div class="section__head">
           <div>
-            <div class="eyebrow label reveal">Photography</div>
-            <h2 class="h-lg reveal d1">Being there at the <em>right moment.</em></h2>
-          </div>
-        </div>
-        <div class="work-grid">
-          <figure class="card c-4 r-tall reveal"><img src="assets/img/photo-hend.jpg" alt="Hend Bazz photo session" loading="lazy"><figcaption class="card__info"><span class="label">Personal shooting</span><h3>Hend Bazz</h3><p>Studio Ramy Al Saghir</p></figcaption></figure>
-          <figure class="card c-4 r-tall reveal d1"><img src="assets/img/photo-kevin.jpg" alt="Kevin Mayer portrait" loading="lazy"><figcaption class="card__info"><span class="label">Brand ambassador</span><h3>Kevin Mayer</h3><p>Public figure</p></figcaption></figure>
-          <figure class="card c-4 r-tall reveal d2"><img src="assets/img/photo-aline.jpg" alt="Aline Broummana cover photo" loading="lazy"><figcaption class="card__info"><span class="label">Cover photo</span><h3>Aline Broummana</h3><p>Studio Ramy Al Saghir</p></figcaption></figure>
-          <figure class="card c-6 r-tall reveal"><img src="assets/img/photo-paris.jpg" alt="Couple session in Paris with the Eiffel Tower" loading="lazy"><figcaption class="card__info"><span class="label">Private project</span><h3>Couple Session · Paris</h3></figcaption></figure>
-          <figure class="card c-6 r-tall reveal d1"><img src="assets/img/photo-beirut.jpg" alt="Couple session in Beirut" loading="lazy"><figcaption class="card__info"><span class="label">Ramy Al Saghir</span><h3>Couple Session · Beirut</h3></figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTRO TO VIDEO -->
-    <section class="section section--alt">
-      <div class="section__in">
-        <div class="section__head">
-          <div>
-            <div class="eyebrow label reveal">Videography &amp; post-production</div>
-            <h2 class="h-lg reveal d1">Below, you'll <em>find:</em></h2>
-          </div>
-        </div>
-        <div class="cats">
-          <a class="cat reveal" href="#heart"><span class="n">1</span><span class="label">01</span><h3>The closest to my heart</h3><p>Weddings and private sessions are where everything started. From runner to expert, a lot of these projects are close to my heart. Here are some.</p></a>
-          <a class="cat reveal d1" href="#corporate"><span class="n">2</span><span class="label">02</span><h3>Corporate &amp; technical</h3><p>Life purpose: to be an added value wherever I set foot. These videos were made in partnership with many production houses.</p></a>
-          <a class="cat reveal d2" href="#motion"><span class="n">3</span><span class="label">03</span><h3>2D motion design animation</h3><p>That's the base, and where my passion for animation and cartoons came from. Not to forget that I'm a child in a 180cm body.</p></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1. CLOSEST TO MY HEART -->
-    <section class="section" id="heart">
-      <div class="section__in">
-        <div class="section__head">
-          <div>
-            <div class="eyebrow label reveal">01 · Weddings &amp; private sessions</div>
-            <h2 class="h-lg reveal d1">The closest to <em>my heart.</em></h2>
+            <figure class="sq reveal"><blockquote data-fr="Une photographie est le bouton pause de la vie.">A photograph is the pause button of life.</blockquote></figure>
+            <div class="eyebrow label reveal" data-fr="Photographie">Photography</div>
+            <h2 class="h-lg reveal d1" data-fr="Être là au <em>bon moment.</em>">Being there at the <em>right moment.</em></h2>
           </div>
           <span class="big-num reveal" aria-hidden="true">01</span>
         </div>
+        <div class="work-grid">
+          <figure class="card c-4 r-tall reveal " data-photo tabindex="0" role="button" aria-label="Open photo: Hend Bazz"><img src="assets/img/photo-hend.jpg" alt="Hend Bazz photo session" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Shooting personnel">Personal shooting</span><h3>Hend Bazz</h3><p>Studio Ramy Al Saghir</p></figcaption></figure>
+          <figure class="card c-4 r-tall reveal d1" data-photo tabindex="0" role="button" aria-label="Open photo: Kevin Mayer"><img src="assets/img/photo-kevin.jpg" alt="Kevin Mayer portrait" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Ambassadeur de marque">Brand ambassador</span><h3>Kevin Mayer</h3><p data-fr="Personnalité publique">Public figure</p></figcaption></figure>
+          <figure class="card c-4 r-tall reveal d2" data-photo tabindex="0" role="button" aria-label="Open photo: Aline Broummana"><img src="assets/img/photo-aline.jpg" alt="Aline Broummana cover photo" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Photo de couverture">Cover photo</span><h3>Aline Broummana</h3><p>Studio Ramy Al Saghir</p></figcaption></figure>
+          <figure class="card c-4 r-tall reveal " data-photo tabindex="0" role="button" aria-label="Open photo: Ariane Brodier"><img src="assets/img/photo-ariane.jpg" alt="Ariane Brodier holding Initiv products" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Ambassadrice de marque · Initiv">Brand ambassador · Initiv</span><h3>Ariane Brodier</h3><p>Agence Victoria</p></figcaption></figure>
+          <figure class="card c-4 r-tall reveal d1" data-photo tabindex="0" role="button" aria-label="Open photo: Kevin Mayer"><img src="assets/img/photo-kevin-2.jpg" alt="Kevin Mayer with an Initiv box by a window" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Ambassadeur de marque · Initiv">Brand ambassador · Initiv</span><h3>Kevin Mayer</h3><p>Agence Victoria</p></figcaption></figure>
+          <figure class="card c-4 r-tall reveal d2" data-photo tabindex="0" role="button" aria-label="Open photo: Initiv"><img src="assets/img/photo-product.jpg" alt="Initiv patch boxes on a wooden root" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Photographie produit · Initiv">Product photography · Initiv</span><h3>Initiv</h3><p>Agence Victoria</p></figcaption></figure>
+          <figure class="card c-6 r-tall reveal " data-photo tabindex="0" role="button" aria-label="Open photo: Couple Session · Paris"><img src="assets/img/photo-paris.jpg" alt="Couple session in Paris with the Eiffel Tower" loading="lazy"><figcaption class="card__info"><span class="label" data-fr="Projet privé">Private project</span><h3 data-fr="Séance couple · Paris">Couple Session · Paris</h3></figcaption></figure>
+          <figure class="card c-6 r-tall reveal d1" data-photo tabindex="0" role="button" aria-label="Open photo: Couple Session · Beirut"><img src="assets/img/photo-beirut.jpg" alt="Couple session in Beirut" loading="lazy"><figcaption class="card__info"><span class="label">Ramy Al Saghir</span><h3 data-fr="Séance couple · Beyrouth">Couple Session · Beirut</h3></figcaption></figure>
+        </div>
+      </div>
+    </section>
 
+    <!-- 02 CLOSEST TO MY HEART -->
+    <section class="section section--alt" id="heart">
+      <div class="section__in">
+        <div class="section__head">
+          <div>
+            <figure class="sq reveal"><blockquote data-fr="De quoi que soient faites nos âmes, la sienne et la mienne sont pareilles.">Whatever our souls are made of, his and mine are the same.</blockquote><cite data-fr="Emily Brontë · Les Hauts de Hurlevent">Emily Brontë · Wuthering Heights</cite></figure>
+            <div class="eyebrow label reveal" data-fr="Mariages &amp; séances privées">Weddings &amp; private sessions</div>
+            <h2 class="h-lg reveal d1" data-fr="Au plus près de <em>mon cœur.</em>">The closest to <em>my heart.</em></h2>
+          </div>
+          <span class="big-num reveal" aria-hidden="true">02</span>
+        </div>
         <article class="feature">
           <a class="card feature__media reveal" href="https://youtu.be/8-GHfNdMyVs" data-yt="8-GHfNdMyVs">
             <img src="assets/img/mashup.jpg" alt="Grey cat close-up from the 2020 mashup" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
           </a>
           <div class="feature__txt reveal d1">
-            <span class="label">2020 Mashup</span>
-            <h3>This mashup owns a big part of my heart.</h3>
-            <p>Everything is here: the whole journey!</p>
-            <p class="credit">Videography &amp; post-production · Studio Ramy Al Saghir</p>
-            <a class="btn btn--ghost" href="https://youtu.be/8-GHfNdMyVs" data-yt="8-GHfNdMyVs">Watch <span aria-hidden="true">→</span></a>
+            <span class="label" data-fr="Mashup 2020">2020 Mashup</span>
+            <h3 data-fr="Ce mashup occupe une grande partie de mon cœur.">This mashup owns a big part of my heart.</h3>
+            <p data-fr="Tout est là : tout le parcours !">Everything is here: the whole journey!</p>
+            <p class="credit" data-fr="Vidéo &amp; post-production · Studio Ramy Al Saghir">Videography &amp; post-production · Studio Ramy Al Saghir</p>
+            <a class="btn btn--ghost" href="https://youtu.be/8-GHfNdMyVs" data-yt="8-GHfNdMyVs"><span data-fr="Regarder">Watch</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
-
         <article class="feature flip">
           <a class="card feature__media reveal" href="https://youtu.be/Mxtni2BXxxk" data-yt="Mxtni2BXxxk">
             <img src="assets/img/artists-wedding.jpg" alt="Guest in sunglasses at an artists' wedding" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
           </a>
           <div class="feature__txt reveal d1">
-            <span class="label">Wedding film</span>
-            <h3>When it's a family of artists' wedding, you can't be cliché!</h3>
-            <p>I challenged myself. Did I win? Watch and tell me.</p>
-            <p class="credit">Studio Ramy Al Saghir</p>
-            <a class="btn btn--ghost" href="https://youtu.be/Mxtni2BXxxk" data-yt="Mxtni2BXxxk">Watch <span aria-hidden="true">→</span></a>
+            <span class="label" data-fr="Film de mariage">Wedding film</span>
+            <h3 data-fr="Quand c'est le mariage d'une famille d'artistes, impossible d'être cliché !">When it's a family of artists' wedding, you can't be cliché!</h3>
+            <p data-fr="Je me suis lancé un défi. L'ai-je relevé ? Regardez et dites-le-moi.">I challenged myself. Did I win? Watch and tell me.</p>
+            <p class="credit" data-fr="Studio Ramy Al Saghir">Studio Ramy Al Saghir</p>
+            <a class="btn btn--ghost" href="https://youtu.be/Mxtni2BXxxk" data-yt="Mxtni2BXxxk"><span data-fr="Regarder">Watch</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
-
         <article class="feature">
           <a class="card feature__media reveal" href="https://youtu.be/4vDaSj4g4LU" data-yt="4vDaSj4g4LU">
             <img src="assets/img/closest-day.jpg" alt="Bride walking down the aisle with her father" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
           </a>
           <div class="feature__txt reveal d1">
-            <span class="label">My Closest's Day</span>
-            <h3>Every single cell of me worked on this project.</h3>
-            <p>Give it a look.</p>
-            <p class="credit">Wedding film · Black Box</p>
-            <a class="btn btn--ghost" href="https://youtu.be/4vDaSj4g4LU" data-yt="4vDaSj4g4LU">Watch <span aria-hidden="true">→</span></a>
+            <span class="label" data-fr="Le grand jour de mes proches">My Closest's Day</span>
+            <h3 data-fr="Chaque cellule de mon corps a travaillé sur ce projet.">Every single cell of me worked on this project.</h3>
+            <p data-fr="Jetez-y un œil.">Give it a look.</p>
+            <p class="credit" data-fr="Film de mariage · Black Box">Wedding film · Black Box</p>
+            <a class="btn btn--ghost" href="https://youtu.be/4vDaSj4g4LU" data-yt="4vDaSj4g4LU"><span data-fr="Regarder">Watch</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <p class="note-small">Copyrights &amp; publishing rights are reserved for studios</p>
+        <p class="note-small" data-fr="Droits d'auteur et de publication réservés aux studios">Copyrights &amp; publishing rights are reserved for studios</p>
       </div>
     </section>
 
-    <!-- 2. CORPORATE & SOCIAL -->
-    <section class="section section--alt" id="corporate">
+    <!-- 03 CORPORATE & PODCASTS -->
+    <section class="section" id="corporate">
       <div class="section__in">
         <div class="section__head">
           <div>
-            <div class="eyebrow label reveal">02 · Brands, institutions &amp; creators</div>
-            <h2 class="h-lg reveal d1">Corporate &amp; <em>social media.</em></h2>
+            <figure class="sq reveal"><blockquote data-fr="Raison d'être : apporter une valeur ajoutée partout où je pose le pied.">Life purpose: to be an added value wherever I set foot.</blockquote><cite>Nancy EL WADI</cite></figure>
+            <div class="eyebrow label reveal" data-fr="Marques, institutions &amp; créateurs">Brands, institutions &amp; creators</div>
+            <h2 class="h-lg reveal d1" data-fr="Corporate &amp; <em>podcasts.</em>">Corporate &amp; <em>podcasts.</em></h2>
+            <p class="sec-intro reveal d2" data-fr="<b>Vidéo · cadrage · direction photo · montage · motion design · SFX &amp; VFX · branding &amp; direction artistique.</b> En tant que cheffe de projet, je gère chaque projet de bout en bout : pré-production, production et post-production."><b>Videography · camera operating · DOP · video editing · motion design · SFX &amp; VFX · branding &amp; art direction.</b> As a project manager, I handle every project end to end: pre-production, production and post-production.</p>
           </div>
-          <span class="big-num reveal" aria-hidden="true">02</span>
+          <span class="big-num reveal" aria-hidden="true">03</span>
         </div>
-
         <div class="work-grid">
           <a class="card c-6 r-wide reveal" href="https://youtu.be/dQbpaw4HH0c" data-yt="dQbpaw4HH0c">
-            <img src="assets/img/ministry-1.jpg" alt="Interview still for the Ministry of Energy and Water" loading="lazy">
+            <img src="assets/img/yt/dQbpaw4HH0c.jpg" alt="Interview still of PM Saad Hariri for the Ministry of Energy and Water" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Montage &amp; motion design</span><h3>Ministry of Energy &amp; Water · I</h3><p>In partnership with E-burr</p></div>
+            <div class="card__info"><span class="label" data-fr="Montage &amp; motion design">Montage &amp; motion design</span><h3 data-fr="Ministère de l'Énergie et de l'Eau · I">Ministry of Energy &amp; Water · I</h3><p data-fr="En partenariat avec E-burr">In partnership with E-burr</p></div>
           </a>
-          <a class="card c-6 r-wide reveal d1" href="https://youtu.be/DxU3XLxXBVE" data-yt="DxU3XLxXBVE">
-            <img src="assets/img/ministry-2.jpg" alt="Aerial drone shot of a construction site with motion graphics" loading="lazy">
+          <a class="card c-6 r-wide d1 reveal" href="https://youtu.be/DxU3XLxXBVE" data-yt="DxU3XLxXBVE">
+            <img src="assets/img/yt/DxU3XLxXBVE.jpg" alt="Aerial drone shot of a construction site with motion graphics" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Montage &amp; motion design</span><h3>Ministry of Energy &amp; Water · II</h3><p>In partnership with E-burr</p></div>
+            <div class="card__info"><span class="label" data-fr="Montage &amp; motion design">Montage &amp; motion design</span><h3 data-fr="Ministère de l'Énergie et de l'Eau · II">Ministry of Energy &amp; Water · II</h3><p data-fr="En partenariat avec E-burr">In partnership with E-burr</p></div>
           </a>
           <a class="card c-4 r-tall reveal" href="https://youtube.com/shorts/x3jQ-q31tmM" data-yt="x3jQ-q31tmM" data-vertical>
-            <img src="assets/img/barista.jpg" alt="Ducati motorcycles in front of the Barista building" loading="lazy" style="object-position:50% 30%">
+            <img src="assets/img/barista.jpg" alt="Ducati motorcycles in front of the Barista building" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Instagram ad · JumpCut team</span><h3>Ducati &amp; Barista Co-op</h3></div>
+            <div class="card__info"><span class="label" data-fr="Publicité Instagram · équipe JumpCut">Instagram ad · JumpCut team</span><h3>Ducati &amp; Barista Co-op</h3></div>
           </a>
-          <a class="card c-8 r-wide reveal d1" href="https://youtu.be/52lJRtOU8h0" data-yt="52lJRtOU8h0" style="align-self:stretch;aspect-ratio:auto">
-            <img src="assets/img/chef.jpg" alt="Chef plating a fine dining dish" loading="lazy">
+          <a class="card c-8 r-wide d1 reveal" href="https://youtu.be/52lJRtOU8h0" data-yt="52lJRtOU8h0" style="align-self:stretch;aspect-ratio:auto">
+            <img src="assets/img/yt/52lJRtOU8h0.jpg" alt="Chef plating a fine dining dish" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Videography &amp; editing</span><h3>Fine Dining · Food</h3><p>In collaboration with JumpCut Production</p></div>
+            <div class="card__info"><span class="label" data-fr="Vidéo &amp; montage">Videography &amp; editing</span><h3 data-fr="Gastronomie · Food">Fine Dining · Food</h3><p data-fr="En collaboration avec JumpCut Production">In collaboration with JumpCut Production</p></div>
           </a>
           <a class="card c-12 r-cine reveal" href="https://youtu.be/4tkILiqdmLI" data-yt="4tkILiqdmLI">
-            <img src="assets/img/concert.jpg" alt="Concert stage with fire effects" loading="lazy">
+            <img src="assets/img/yt/4tkILiqdmLI.jpg" alt="Camera operator filming the concert stage" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Behind the scenes · Making-of &amp; editing</span><h3>Michel Fadel &amp; DJ Rodge · Covid Online Concert</h3><p>Concert directed by JumpCut Production</p></div>
+            <div class="card__info"><span class="label" data-fr="Coulisses · making-of &amp; montage">Behind the scenes · Making-of &amp; editing</span><h3 data-fr="Michel Fadel &amp; DJ Rodge · Concert en ligne Covid">Michel Fadel &amp; DJ Rodge · Covid Online Concert</h3><p data-fr="Concert réalisé par JumpCut Production">Concert directed by JumpCut Production</p></div>
           </a>
         </div>
 
-        <div class="section__head" style="margin-top:clamp(56px,9vh,100px)">
+        <div class="group-head reveal"><h3>Unplugged</h3><p data-fr="Podcast · tournage, montage &amp; motion design">Podcast · filming, editing &amp; motion design</p></div>
+        <div class="work-grid">
+          <a class="card c-6 r-wide reveal" href="https://www.youtube.com/watch?v=hogx9Ebq0dc&amp;t=816s" data-yt="hogx9Ebq0dc">
+            <img src="assets/img/yt/hogx9Ebq0dc.jpg" alt="Julien Rateau in conversation on the Unplugged set" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Unplugged · Épisode 9">Unplugged · Episode 9</span><h3>Julien Rateau</h3><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Au Google Studio Paris">At Google Studio Paris</span></span></div>
+          </a>
+          <a class="card c-6 r-wide d1 reveal" href="https://www.youtube.com/watch?v=pphXz-vT7ho" data-yt="pphXz-vT7ho">
+            <img src="assets/img/yt/pphXz-vT7ho.jpg" alt="Hussam Al-Marzouk in conversation on the Unplugged set" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Unplugged · Épisode 22">Unplugged · Episode 22</span><h3>Hussam Al-Marzouk</h3><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Au studio Unplugged de Riyad">At Unplugged Studio Riyadh</span></span></div>
+          </a>
+        </div>
+
+        <div class="group-head reveal"><h3>JEC Composites</h3><p data-fr="Événementiel &amp; films d'entreprise">Events &amp; corporate films</p></div>
+        <div class="work-grid">
+          <a class="card c-4 r-wide reveal" href="https://youtu.be/XN2PZMiBoV8" data-yt="XN2PZMiBoV8">
+            <img src="assets/img/yt/XN2PZMiBoV8.jpg" alt="Interview in the Diatex factory" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Film d'entreprise">Corporate film</span><h3 data-fr="Visite de l'usine Diatex">Diatex Factory Visit</h3><p>JEC Composites</p></div>
+          </a>
+          <a class="card c-4 r-wide d1 reveal" href="https://youtu.be/uW2HH88-s4o" data-yt="uW2HH88-s4o">
+            <img src="assets/img/yt/uW2HH88-s4o.jpg" alt="JEC Composites Startup Booster 10 years anniversary interview" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Film anniversaire">Anniversary film</span><h3 data-fr="JEC · 10 ans">JEC · 10 Years Anniversary</h3><p>JEC Composites Startup Booster</p></div>
+          </a>
+          <a class="card c-4 r-wide d2 reveal" href="https://youtu.be/WP1n8PinVa8" data-yt="WP1n8PinVa8">
+            <img src="assets/img/yt/WP1n8PinVa8.jpg" alt="Audience applauding at JEC World 2026" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Temps forts de l'événement">Event highlights</span><h3 data-fr="JEC World 2026 · Temps forts">JEC World 2026 Highlights</h3><p>Paris Nord Villepinte</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 SOCIAL MEDIA -->
+    <section class="section section--alt" id="social">
+      <div class="section__in">
+        <div class="section__head">
           <div>
-            <div class="eyebrow label reveal">Social media oriented</div>
-            <h3 class="h-md reveal d1">Vertical stories, <em>built to stop the scroll.</em></h3>
+            <figure class="sq reveal"><blockquote data-fr="Faites simple. Faites mémorable. Donnez envie de regarder.">Make it simple. Make it memorable. Make it inviting to look at.</blockquote><cite>Leo Burnett</cite></figure>
+            <div class="eyebrow label reveal" data-fr="Réseaux sociaux">Social media</div>
+            <h2 class="h-lg reveal d1" data-fr="Des histoires verticales, <em>faites pour arrêter le scroll.</em>">Vertical stories, <em>built to stop the scroll.</em></h2>
           </div>
+          <span class="big-num reveal" aria-hidden="true">04</span>
         </div>
         <div class="work-grid">
           <div class="card c-3 r-story reveal">
             <img src="assets/img/short-rudy.jpg" alt="Podcast Rudy Turinay social edit" loading="lazy">
-            <div class="card__info"><span class="label">Motion design</span><h3>Podcast Rudy Turinay</h3><p>Agence Milli</p></div>
+            <div class="card__info"><span class="label">Motion design</span><h3>Podcast Rudy Turinay</h3><p>Agence Victoria</p></div>
           </div>
-          <a class="card c-3 r-story reveal d1" href="https://youtube.com/shorts/EhIhQzVVAWA" data-yt="EhIhQzVVAWA" data-vertical>
+          <a class="card c-3 r-story d1 reveal" href="https://youtube.com/shorts/EhIhQzVVAWA" data-yt="EhIhQzVVAWA" data-vertical>
             <img src="assets/img/short-kevin.jpg" alt="Kevin Mayer social video" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Branding · Initiv</span><h3>Kevin Mayer</h3><p>Agence Milli</p></div>
+            <div class="card__info"><span class="label">Branding · Initiv</span><h3>Kevin Mayer</h3><p>Agence Victoria</p></div>
           </a>
-          <a class="card c-3 r-story reveal d2" href="https://youtube.com/shorts/jPsIpPlfQlA" data-yt="jPsIpPlfQlA" data-vertical>
+          <a class="card c-3 r-story d2 reveal" href="https://youtube.com/shorts/jPsIpPlfQlA" data-yt="jPsIpPlfQlA" data-vertical>
             <img src="assets/img/short-david.jpg" alt="Podcast David Laroche social video" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Motion design · AI content</span><h3>Podcast David Laroche</h3></div>
+            <div class="card__info"><span class="label" data-fr="Motion design · contenu IA">Motion design · AI content</span><h3>Podcast David Laroche</h3></div>
           </a>
-          <a class="card c-3 r-story reveal d3" href="https://youtube.com/shorts/redcNH5NRBE" data-yt="redcNH5NRBE" data-vertical>
+          <a class="card c-3 r-story d3 reveal" href="https://youtube.com/shorts/redcNH5NRBE" data-yt="redcNH5NRBE" data-vertical>
             <img src="assets/img/short-sofia.jpg" alt="Sofia in Paris themed social video" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Theme creation · Branding</span><h3>Sofia in Paris</h3><p>Paris School of Business</p></div>
+            <div class="card__info"><span class="label" data-fr="Création de thème · branding">Theme creation · Branding</span><h3 data-fr="Sofia à Paris">Sofia in Paris</h3><p>Paris School of Business</p></div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 3. MOTION DESIGN -->
+    <!-- 05 COMAVE -->
+    <section class="section" id="comave">
+      <div class="section__in">
+        <div class="section__head">
+          <div>
+            <figure class="sq reveal"><blockquote data-fr="Chaque inconvénient a son avantage.">Every disadvantage has its advantage.</blockquote><cite>Johan Cruyff</cite></figure>
+            <div class="eyebrow label reveal" data-fr="Direction de production · contenus sportifs">Production management · Sports content</div>
+            <h2 class="h-lg reveal d1" data-fr="ComAve · <em>Football.</em>">ComAve · <em>Football.</em></h2>
+          </div>
+          <span class="big-num reveal" aria-hidden="true">05</span>
+        </div>
+        <div class="award">
+          <figure class="award__photo reveal"><img src="assets/img/cas-dor.jpg" alt="Les Cas d'Or Montréal 2026 award for ComAve, Agence Victoria and Collectif Bulldozer" loading="lazy"></figure>
+          <div class="award__txt reveal d1">
+            <span class="award__badge"><b>2×</b><span data-fr="Lauréate des Cas d'Or Montréal 2026">Cas d'Or Montréal 2026 winner</span></span>
+            <p data-fr="En tant que directrice de production pour <strong>ComAve</strong>, j'ai orchestré de bout en bout les opérations de tournage, la logistique de production sur le plateau et des flux de montage à haute cadence avec des partenaires NBA internationaux et les plus grands clubs de football européens, dont <strong>Arsenal FC, l'Ajax Amsterdam, l'Olympique Lyonnais, l'AS Monaco, l'Atlético de Madrid et l'AC Milan</strong>.">As Production Manager for <strong>ComAve</strong>, I orchestrated end-to-end shoot operations, on-set production logistics and high-speed editing workflows across global NBA partners and premier European football clubs, including <strong>Arsenal FC, Ajax Amsterdam, Olympique Lyonnais, AS Monaco, Atlético de Madrid and AC Milan</strong>.</p>
+            <p data-fr="Cette collaboration primée avec l'Agence Victoria et le Collectif Bulldozer a remporté deux distinctions aux <strong>Cas d'Or Montréal 2026</strong>, pour le <em>Meilleur contenu sur les réseaux sociaux</em> et la <em>Meilleure vidéo en ligne</em>.">This award-winning collaboration with Agence Victoria and Collectif Bulldozer earned two <strong>Cas d'Or Montréal 2026</strong> honors for <em>Best Social Media Content</em> and <em>Best Online Video</em>.</p>
+            <div class="award__honors"><span data-fr="Meilleur contenu sur les réseaux sociaux">Best Social Media Content</span><span data-fr="Meilleure vidéo en ligne">Best Online Video</span></div>
+          </div>
+        </div>
+
+        <div class="group-head reveal"><h3 data-fr="Vidéos">Videos</h3><p>Ajax · Arsenal · AS Monaco</p></div>
+        <div class="work-grid">
+          <a class="card c-6 r-wide reveal" href="https://youtu.be/Jwpw6GkxKpU" data-yt="Jwpw6GkxKpU" style="align-self:stretch;aspect-ratio:auto">
+            <img src="assets/img/yt/Jwpw6GkxKpU.jpg" alt="Ajax player in the home shirt pointing at the camera" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Publicité écran géant · expérience fans">Giant screen ad · Fans experience</span><h3>Ajax Amsterdam</h3><p>ComAve</p></div>
+          </a>
+          <a class="card c-3 r-story d1 reveal" href="https://youtube.com/shorts/hcqaGjMR-LQ" data-yt="hcqaGjMR-LQ" data-vertical>
+            <img src="assets/img/yt/hcqaGjMR-LQ.jpg" alt="Arsenal player smiling at media day" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Journée médias">Media day</span><h3>Arsenal FC</h3><p>ComAve</p></div>
+          </a>
+          <a class="card c-3 r-story d2 reveal" href="https://youtube.com/shorts/pPzqBL2QPh8" data-yt="pPzqBL2QPh8" data-vertical>
+            <img src="assets/img/yt/pPzqBL2QPh8.jpg" alt="AS Monaco players at media day" loading="lazy">
+            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <div class="card__info"><span class="label" data-fr="Journée médias">Media day</span><h3>AS Monaco</h3><p>ComAve</p></div>
+          </a>
+        </div>
+
+        <div class="group-head reveal"><h3 data-fr="Photos">Photos</h3><p data-fr="Shootings ComAve avec les clubs partenaires">ComAve shoots with partner clubs</p></div>
+        <div class="masonry">
+          <figure class="reveal"><img src="assets/img/comave-1.jpg" alt="Arsenal player with a suitcase in front of a red backdrop" loading="lazy"></figure>
+          <figure class="reveal d1"><img src="assets/img/comave-2.jpg" alt="Three Arsenal players holding a ball on a red gradient background" loading="lazy"></figure>
+          <figure class="reveal d2"><img src="assets/img/comave-4.jpg" alt="Two AC Milan women players in red light" loading="lazy"></figure>
+          <figure class="reveal"><img src="assets/img/comave-3.jpg" alt="Football player sitting on a ball on a training pitch" loading="lazy"></figure>
+          <figure class="reveal d1"><img src="assets/img/comave-5.jpg" alt="AC Milan woman player in the away shirt in red light" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 3D -->
+    <section class="section section--alt" id="three-d">
+      <div class="section__in">
+        <div class="section__head">
+          <div>
+            <figure class="sq reveal"><blockquote data-fr="L'art met la technologie au défi, et la technologie inspire l'art.">The art challenges the technology, and the technology inspires the art.</blockquote><cite>John Lasseter</cite></figure>
+            <div class="eyebrow label reveal" data-fr="3D">3D</div>
+            <h2 class="h-lg reveal d1" data-fr="Construire des mondes, <em>un polygone à la fois.</em>">Building worlds, <em>one polygon at a time.</em></h2>
+          </div>
+          <span class="big-num reveal" aria-hidden="true">06</span>
+        </div>
+        <div class="work-grid">
+          <div class="ph c-8 r-wide reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Décor du plateau Unplugged">Unplugged set design</b></div></div>
+          <div class="ph c-4 r-tall reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 02">3D render 02</b></div></div>
+          <div class="ph c-4 r-sq reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 03">3D render 03</b></div></div>
+          <div class="ph c-4 r-sq reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 04">3D render 04</b></div></div>
+          <div class="ph c-4 r-sq reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 05">3D render 05</b></div></div>
+          <div class="ph c-6 r-wide reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 06">3D render 06</b></div></div>
+          <div class="ph c-6 r-wide reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 07">3D render 07</b></div></div>
+          <div class="ph c-3 r-tall reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 08">3D render 08</b></div></div>
+          <div class="ph c-3 r-tall reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 09">3D render 09</b></div></div>
+          <div class="ph c-3 r-tall reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 10">3D render 10</b></div></div>
+          <div class="ph c-3 r-tall reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 11">3D render 11</b></div></div>
+          <div class="ph c-12 r-cine reveal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-fr="Bientôt">Coming soon</span><b data-fr="Rendu 3D 12">3D render 12</b></div></div>
+        </div>
+        <div class="hero__ctas reveal" style="margin-top:34px"><a class="btn btn--ghost" href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener" data-fr="Portfolio 3D sur ArtStation">3D portfolio on ArtStation</a></div>
+      </div>
+    </section>
+
+    <!-- 07 2D MOTION DESIGN -->
     <section class="section" id="motion">
       <div class="section__in">
         <div class="section__head">
           <div>
-            <div class="eyebrow label reveal">03 · Where the passion began</div>
-            <h2 class="h-lg reveal d1">2D motion design <em>animation.</em></h2>
+            <figure class="sq reveal"><blockquote data-fr="L'animation n'est pas l'art des dessins qui bougent, mais l'art des mouvements dessinés.">Animation is not the art of drawings that move but the art of movements that are drawn.</blockquote><cite>Norman McLaren</cite></figure>
+            <div class="eyebrow label reveal" data-fr="Là où la passion a commencé">Where the passion began</div>
+            <h2 class="h-lg reveal d1" data-fr="Animation en <em>motion design 2D.</em>">2D motion design <em>animation.</em></h2>
           </div>
-          <span class="big-num reveal" aria-hidden="true">03</span>
+          <span class="big-num reveal" aria-hidden="true">07</span>
         </div>
         <div class="work-grid">
           <a class="card c-6 r-wide reveal" href="https://youtu.be/o6kXorTjaKs" data-yt="o6kXorTjaKs">
             <img src="assets/img/anim-1.jpg" alt="2D animation of two nurses in a nursery" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">2D animation</span><h3>Motion Design · Video 1</h3></div>
+            <div class="card__info"><span class="label" data-fr="Animation 2D">2D animation</span><h3 data-fr="Motion design · Vidéo 1">Motion Design · Video 1</h3></div>
           </a>
-          <a class="card c-6 r-wide reveal d1" href="https://youtu.be/3a_eyzu46X8" data-yt="3a_eyzu46X8">
+          <a class="card c-6 r-wide d1 reveal" href="https://youtu.be/3a_eyzu46X8" data-yt="3a_eyzu46X8">
             <img src="assets/img/anim-2.jpg" alt="2D animation of a teacher reading to children" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">2D animation</span><h3>Motion Design · Video 2</h3></div>
+            <div class="card__info"><span class="label" data-fr="Animation 2D">2D animation</span><h3 data-fr="Motion design · Vidéo 2">Motion Design · Video 2</h3></div>
           </a>
         </div>
       </div>
@@ -236,17 +347,17 @@
 
     <section class="section section--alt">
       <div class="pull reveal">
-        <blockquote>If a million people see my movie, I hope they see a million <em>different movies.</em></blockquote>
+        <blockquote data-fr="Si un million de personnes voient mon film, j'espère qu'elles verront un million de <em>films différents.</em>">If a million people see my movie, I hope they see a million <em>different movies.</em></blockquote>
         <cite>Quentin Tarantino</cite>
       </div>
     </section>
 
     <section class="cta">
-      <div class="eyebrow label reveal">Got a story?</div>
-      <h2 class="h-xl reveal d1">Let's tell <em>it.</em></h2>
+      <div class="eyebrow label reveal" data-fr="Une histoire à raconter ?">Got a story?</div>
+      <h2 class="h-xl reveal d1" data-fr="Racontons-<em>la.</em>">Let's tell <em>it.</em></h2>
       <div class="hero__ctas reveal d2">
-        <a class="btn btn--solid" href="contact.html">Start a project <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener">3D portfolio on ArtStation</a>
+        <a class="btn btn--solid" href="contact.html"><span data-fr="Lancer un projet">Start a project</span> <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener" data-fr="Portfolio 3D sur ArtStation">3D portfolio on ArtStation</a>
       </div>
     </section>
   </main>
@@ -254,14 +365,15 @@
   <footer class="foot">
     <div class="foot__in">
       <div class="foot__brand">
+        <svg class="flogo" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 26V6H26M74 6H94V26M94 74V94H86M14 94H6V74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M32 66V26L68 66V26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><text x="50" y="94.5" dominant-baseline="central" text-anchor="middle" fill="currentColor" font-family="'LEMON MILK', Inter, sans-serif" font-weight="500" font-size="7.5" letter-spacing="1.2">EST. 2010</text></svg>
         <div class="fmark">NANCY EL WADI</div>
-        <div class="ftag">Content Creator · Videographer</div>
-        <p class="fline">Painting with light and weaving dreams into reality.</p>
+        <div class="ftag" data-fr="Créatrice de contenu · Vidéaste">Content Creator · Videographer</div>
+        <p class="fline" data-fr="Peindre avec la lumière et tisser des rêves en réalité.">Painting with light and weaving dreams into reality.</p>
       </div>
       <div class="foot__col">
-        <h5>Explore</h5>
-        <a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
-        <a href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener">3D Portfolio (ArtStation)</a>
+        <h5 data-fr="Explorer">Explore</h5>
+        <a href="work.html" data-fr="Projets">Work</a><a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
+        <a href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener" data-fr="Portfolio 3D (ArtStation)">3D Portfolio (ArtStation)</a>
       </div>
       <div class="foot__col">
         <h5>Contact</h5>
@@ -269,13 +381,13 @@
         <a href="tel:+33610361611">+33 6 10 36 16 11</a>
         <a href="tel:+96170951646">+961 70 95 16 46</a>
         <a href="https://www.linkedin.com/in/nancy-el-wadi-bb336426a/" target="_blank" rel="noopener">LinkedIn</a>
-        <p>Paris, France · Beirut, Lebanon</p>
+        <p data-fr="Paris, France · Beyrouth, Liban">Paris, France · Beirut, Lebanon</p>
       </div>
     </div>
-    <div class="foot__legal"><span>© <span data-year>2026</span> Nancy EL WADI. All rights reserved.</span><span>Copyrights &amp; publishing rights reserved for studios</span></div>
+    <div class="foot__legal"><span data-fr="© <span data-year>2026</span> Nancy EL WADI. Tous droits réservés.">© <span data-year>2026</span> Nancy EL WADI. All rights reserved.</span><span data-fr="Droits d'auteur et de publication réservés aux studios">Copyrights &amp; publishing rights reserved for studios</span></div>
   </footer>
 
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Video player"><button class="lightbox__close" aria-label="Close video">×</button><div class="lightbox__frame"></div></div>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Video player"><button class="lightbox__close" aria-label="Close video" data-fr-aria="Fermer la vidéo">×</button><div class="lightbox__wrap"><div class="lightbox__frame"></div><div class="lightbox__info"></div></div></div>
   <script src="assets/js/site.js"></script>
 </body>
 </html>

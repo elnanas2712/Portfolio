@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-fr="Contact | Nancy EL WADI">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Nancy EL WADI</title>
-  <meta name="description" content="Get in touch with Nancy EL WADI for videography, post-production, social media content and motion design projects.">
+  <meta name="description" content="Get in touch with Nancy EL WADI for videography, post-production, podcasts, social media content, motion design and 3D projects.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,17 +17,25 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="nav__mark" href="index.html" aria-label="Nancy EL WADI home"><span class="nav__logo">N</span><b>NANCY</b></a>
+    <a class="nav__mark" href="index.html" aria-label="Nancy EL WADI home"><svg class="nav__logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 26V6H26M74 6H94V26M94 74V94H86M14 94H6V74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M32 66V26L68 66V26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><text x="50" y="94.5" dominant-baseline="central" text-anchor="middle" fill="currentColor" font-family="'LEMON MILK', Inter, sans-serif" font-weight="500" font-size="7.5" letter-spacing="1.2">EST. 2010</text></svg></a>
     <nav class="nav__links" aria-label="Main">
-      <a class="nav__link" href="work.html">Work</a>
-      <a class="nav__link" href="about.html">About</a>
-      <a class="nav__link is-active" href="contact.html">Contact</a>
-      <a class="nav__book" href="contact.html">Let's talk</a>
+      <div class="nav__drop">
+        <a class="nav__link" href="work.html" aria-haspopup="true"><span data-fr="Projets">Work</span><span class="caret" aria-hidden="true"></span></a>
+        <div class="drop"><div class="drop__in"><a href="work.html#photography"><i>01</i><span data-fr="Photographie">Photography</span></a><a href="work.html#heart"><i>02</i><span data-fr="Au plus près de mon cœur">Closest to my heart</span></a><a href="work.html#corporate"><i>03</i><span data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</span></a><a href="work.html#social"><i>04</i><span data-fr="Réseaux sociaux">Social media</span></a><a href="work.html#comave"><i>05</i><span data-fr="ComAve · Football">ComAve · Football</span></a><a href="work.html#three-d"><i>06</i><span data-fr="3D">3D</span></a><a href="work.html#motion"><i>07</i><span data-fr="Motion design 2D">2D motion design</span></a></div></div>
+      </div>
+      <a class="nav__link" href="about.html" data-fr="À propos">About</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+      <a class="nav__book is-active" href="contact.html" data-fr="Parlons-en">Let's talk</a>
     </nav>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav__tools">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+      <button class="nav__burger" aria-label="Open menu" data-fr-aria="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </header>
   <div class="mobile-menu">
-    <a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="index.html" data-fr="Accueil">Home</a><a href="work.html" data-fr="Projets">Work</a>
+    <div class="mm-sub"><a href="work.html#photography" data-fr="Photographie">Photography</a><a href="work.html#heart" data-fr="Au plus près de mon cœur">Closest to my heart</a><a href="work.html#corporate" data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</a><a href="work.html#social" data-fr="Réseaux sociaux">Social media</a><a href="work.html#comave" data-fr="ComAve · Football">ComAve · Football</a><a href="work.html#three-d" data-fr="3D">3D</a><a href="work.html#motion" data-fr="Motion design 2D">2D motion design</a></div>
+    <a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
     <div class="mm-meta"><a href="mailto:elwadi.nancy@gmail.com">elwadi.nancy@gmail.com</a><br>Paris · Beirut</div>
   </div>
 
@@ -36,9 +44,9 @@
       <div class="p-hero__bg" style="background-image:url('assets/img/concert.jpg')"></div>
       <div class="p-hero__scrim"></div>
       <div class="p-hero__in">
-        <div class="eyebrow label reveal">Let's work together</div>
-        <h1 class="h-xl reveal d1">Let's craft <em>moments.</em></h1>
-        <p class="lead reveal d2">Interested in working together? Share a few details about your project and I'll get back to you shortly.</p>
+        <div class="eyebrow label reveal" data-fr="Travaillons ensemble">Let's work together</div>
+        <h1 class="h-xl reveal d1" data-fr="Créons des <em>moments.</em>">Let's craft <em>moments.</em></h1>
+        <p class="lead reveal d2" data-fr="Envie de travailler ensemble ? Partagez quelques détails sur votre projet et je vous réponds rapidement.">Interested in working together? Share a few details about your project and I'll get back to you shortly.</p>
       </div>
     </section>
 
@@ -46,40 +54,33 @@
       <div class="ct-grid">
         <div>
           <div class="ct-form-head">
-            <div class="eyebrow label reveal">Start a project</div>
-            <h2 class="h-md reveal d1">Tell me about <em>your story.</em></h2>
+            <div class="eyebrow label reveal" data-fr="Lancer un projet">Start a project</div>
+            <h2 class="h-md reveal d1" data-fr="Racontez-moi <em>votre histoire.</em>">Tell me about <em>your story.</em></h2>
           </div>
-          <div class="form-msg" role="status">Your email app should open with your message ready. If it doesn't, write to elwadi.nancy@gmail.com.</div>
+          <div class="form-msg" role="status" data-fr="Votre application e-mail devrait s'ouvrir avec votre message prêt. Sinon, écrivez à elwadi.nancy@gmail.com.">Your email app should open with your message ready. If it doesn't, write to elwadi.nancy@gmail.com.</div>
           <form id="contact-form" class="reveal d2">
-            <div class="field"><label class="flabel" for="company">Company</label><input id="company" name="company" type="text" placeholder="Studio, brand or agency (optional)" autocomplete="organization"></div>
+            <div class="field"><label class="flabel" for="company" data-fr="Entreprise">Company</label><input id="company" name="company" type="text" placeholder="Studio, brand or agency (optional)" data-fr-placeholder="Studio, marque ou agence (facultatif)" autocomplete="organization"></div>
             <div class="field-row">
-              <div class="field"><label class="flabel" for="first">First name</label><input id="first" name="first" type="text" required autocomplete="given-name"></div>
-              <div class="field"><label class="flabel" for="last">Last name</label><input id="last" name="last" type="text" required autocomplete="family-name"></div>
+              <div class="field"><label class="flabel" for="first" data-fr="Prénom">First name</label><input id="first" name="first" type="text" required autocomplete="given-name"></div>
+              <div class="field"><label class="flabel" for="last" data-fr="Nom">Last name</label><input id="last" name="last" type="text" required autocomplete="family-name"></div>
             </div>
             <div class="field"><label class="flabel" for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
             <div class="field">
-              <label class="flabel" for="type">Project type</label>
+              <label class="flabel" for="type" data-fr="Type de projet">Project type</label>
               <select id="type" name="type">
-                <option value="">Select one</option>
-                <option>Wedding / private session</option>
-                <option>Corporate film</option>
-                <option>Social media content</option>
-                <option>Post-production / editing</option>
-                <option>2D motion design / 3D</option>
-                <option>Photography</option>
-                <option>Other</option>
+                <option value="" data-fr="Choisissez">Select one</option>
+                <option value="Wedding / private session" data-fr="Mariage / séance privée">Wedding / private session</option><option value="Corporate film" data-fr="Film corporate">Corporate film</option><option value="Podcast" data-fr="Podcast">Podcast</option><option value="Social media content" data-fr="Contenu pour les réseaux sociaux">Social media content</option><option value="Sports content" data-fr="Contenu sportif">Sports content</option><option value="Post-production / editing" data-fr="Post-production / montage">Post-production / editing</option><option value="2D motion design / 3D" data-fr="Motion design 2D / 3D">2D motion design / 3D</option><option value="Photography" data-fr="Photographie">Photography</option><option value="Other" data-fr="Autre">Other</option>
               </select>
             </div>
-            <div class="field"><label class="flabel" for="message">Message</label><textarea id="message" name="message" required placeholder="Dates, location, what you have in mind…"></textarea></div>
+            <div class="field"><label class="flabel" for="message">Message</label><textarea id="message" name="message" required placeholder="Dates, location, what you have in mind…" data-fr-placeholder="Dates, lieu, ce que vous avez en tête…"></textarea></div>
             <div class="ct-submit">
-              <button class="btn btn--solid" type="submit">Send message <span aria-hidden="true">→</span></button>
-              <p class="ct-note">Opens your email app with the message ready to send.</p>
+              <button class="btn btn--solid" type="submit"><span data-fr="Envoyer le message">Send message</span> <span aria-hidden="true">→</span></button>
+              <p class="ct-note" data-fr="Ouvre votre application e-mail avec le message prêt à envoyer.">Opens your email app with the message ready to send.</p>
             </div>
           </form>
         </div>
-
         <aside class="ct-side reveal d2">
-          <span class="label">Reach out directly</span>
+          <span class="label" data-fr="Me joindre directement">Reach out directly</span>
           <div class="side-rows">
             <a class="side-row" href="mailto:elwadi.nancy@gmail.com">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
@@ -87,11 +88,11 @@
             </a>
             <a class="side-row" href="tel:+33610361611">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></span>
-              <span class="sr-txt"><span class="sr-k">Phone · France</span><span class="sr-v">+33 6 10 36 16 11</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k" data-fr="Téléphone · France">Phone · France</span><span class="sr-v">+33 6 10 36 16 11</span></span><span class="sr-go">→</span>
             </a>
             <a class="side-row" href="tel:+96170951646">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></span>
-              <span class="sr-txt"><span class="sr-k">Phone · Lebanon</span><span class="sr-v">+961 70 95 16 46</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k" data-fr="Téléphone · Liban">Phone · Lebanon</span><span class="sr-v">+961 70 95 16 46</span></span><span class="sr-go">→</span>
             </a>
             <a class="side-row" href="https://www.linkedin.com/in/nancy-el-wadi-bb336426a/" target="_blank" rel="noopener">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span>
@@ -99,20 +100,18 @@
             </a>
             <a class="side-row" href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 17.3l2 3.4a2.4 2.4 0 002.1 1.3h13.3l-2.8-4.7zM22 17.4c0-.5-.1-.9-.4-1.3L13.8 2.6A2.4 2.4 0 0011.7 1.4H7.6l12 20.7 1.9-3.3c.4-.6.5-.9.5-1.4zM12.7 14.4L8.3 6.8l-4.4 7.6z"/></svg></span>
-              <span class="sr-txt"><span class="sr-k">3D portfolio</span><span class="sr-v">artstation.com/nancyelwadi</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k" data-fr="Portfolio 3D">3D portfolio</span><span class="sr-v">artstation.com/nancyelwadi</span></span><span class="sr-go">→</span>
             </a>
           </div>
-
-          <div class="loc-head"><span class="label">Where I'm based</span></div>
+          <div class="loc-head"><span class="label" data-fr="Où je suis basée">Where I'm based</span></div>
           <div class="loc-grid">
             <div class="loc-card"><span class="lc-k">Base 01</span><div class="lc-city">Paris</div><div class="lc-area">Villemomble, Île-de-France</div><div class="lc-country">France</div></div>
-            <div class="loc-card"><span class="lc-k">Base 02</span><div class="lc-city">Beirut</div><div class="lc-area">Available for shoots &amp; productions</div><div class="lc-country">Lebanon</div></div>
+            <div class="loc-card"><span class="lc-k">Base 02</span><div class="lc-city" data-fr="Beyrouth">Beirut</div><div class="lc-area" data-fr="Disponible pour tournages &amp; productions">Available for shoots &amp; productions</div><div class="lc-country" data-fr="Liban">Lebanon</div></div>
           </div>
         </aside>
       </div>
-
       <div class="ct-close reveal">
-        <p>Based in Paris &amp; Beirut · <span class="accent">for the love of storytelling knows no bounds.</span></p>
+        <p data-fr="Basée à Paris &amp; Beyrouth · <span class=&quot;accent&quot;>car l'amour du récit ne connaît pas de limites.</span>">Based in Paris &amp; Beirut · <span class="accent">for the love of storytelling knows no bounds.</span></p>
       </div>
     </section>
   </main>
@@ -120,14 +119,15 @@
   <footer class="foot">
     <div class="foot__in">
       <div class="foot__brand">
+        <svg class="flogo" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 26V6H26M74 6H94V26M94 74V94H86M14 94H6V74" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M32 66V26L68 66V26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><text x="50" y="94.5" dominant-baseline="central" text-anchor="middle" fill="currentColor" font-family="'LEMON MILK', Inter, sans-serif" font-weight="500" font-size="7.5" letter-spacing="1.2">EST. 2010</text></svg>
         <div class="fmark">NANCY EL WADI</div>
-        <div class="ftag">Content Creator · Videographer</div>
-        <p class="fline">Painting with light and weaving dreams into reality.</p>
+        <div class="ftag" data-fr="Créatrice de contenu · Vidéaste">Content Creator · Videographer</div>
+        <p class="fline" data-fr="Peindre avec la lumière et tisser des rêves en réalité.">Painting with light and weaving dreams into reality.</p>
       </div>
       <div class="foot__col">
-        <h5>Explore</h5>
-        <a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
-        <a href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener">3D Portfolio (ArtStation)</a>
+        <h5 data-fr="Explorer">Explore</h5>
+        <a href="work.html" data-fr="Projets">Work</a><a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
+        <a href="https://www.artstation.com/nancyelwadi" target="_blank" rel="noopener" data-fr="Portfolio 3D (ArtStation)">3D Portfolio (ArtStation)</a>
       </div>
       <div class="foot__col">
         <h5>Contact</h5>
@@ -135,10 +135,10 @@
         <a href="tel:+33610361611">+33 6 10 36 16 11</a>
         <a href="tel:+96170951646">+961 70 95 16 46</a>
         <a href="https://www.linkedin.com/in/nancy-el-wadi-bb336426a/" target="_blank" rel="noopener">LinkedIn</a>
-        <p>Paris, France · Beirut, Lebanon</p>
+        <p data-fr="Paris, France · Beyrouth, Liban">Paris, France · Beirut, Lebanon</p>
       </div>
     </div>
-    <div class="foot__legal"><span>© <span data-year>2026</span> Nancy EL WADI. All rights reserved.</span><span>Copyrights &amp; publishing rights reserved for studios</span></div>
+    <div class="foot__legal"><span data-fr="© <span data-year>2026</span> Nancy EL WADI. Tous droits réservés.">© <span data-year>2026</span> Nancy EL WADI. All rights reserved.</span><span data-fr="Droits d'auteur et de publication réservés aux studios">Copyrights &amp; publishing rights reserved for studios</span></div>
   </footer>
   <script src="assets/js/site.js"></script>
 </body>
