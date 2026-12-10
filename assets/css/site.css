@@ -567,3 +567,24 @@ main { position: relative; z-index: 2; }
 .p-hero:has(.p-hero__bg--about) .p-hero__scrim { background: linear-gradient(90deg, rgba(3, 42, 51, .92) 0%, rgba(3, 42, 51, .55) 50%, rgba(3, 42, 51, .1) 100%), linear-gradient(180deg, transparent 80%, var(--ink) 100%); }
 .p-hero__bg--about { opacity: .6; }
 @media (max-width: 900px) { .p-hero__bg--about { opacity: .3; } }
+
+/* V2.2: Cas d'Or badge next to the logo + Awards anchor */
+.nav__brand { display: flex; align-items: center; gap: 16px; z-index: 2; }
+/* --h = height of the N frame (about 88% of the logo). Everything is sized from it,
+   so CAS touches the top of the frame and AWARDED the bottom, in every header state. */
+.nav__award {
+  --h: 46px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  height: var(--h); padding-left: calc(var(--h) * .36); border-left: 1px solid rgba(250, 145, 52, .45);
+  font-family: var(--heading); text-transform: uppercase; line-height: .8;
+  transition: height .45s var(--ease), padding .45s var(--ease), border-color .3s;
+}
+.nav__award-stack { position: relative; display: flex; flex-direction: column; gap: calc(var(--h) * .155); font-size: calc(var(--h) * .315); font-weight: 700; letter-spacing: .06em; color: var(--peach); transition: font-size .45s var(--ease), gap .45s var(--ease); }
+.nav__award-sub { font-size: calc(var(--h) * .207); font-weight: 500; letter-spacing: .26em; color: rgba(255, 255, 255, .78); transition: font-size .45s var(--ease), color .3s; }
+.nav__star { position: absolute; left: calc(100% + var(--h) * .02); top: calc(var(--h) * .01); width: calc(var(--h) * .44); height: calc(var(--h) * .44); color: var(--peach); transition: transform .5s var(--ease); }
+.nav__award:hover { border-color: var(--peach); }
+.nav__award:hover .nav__award-sub { color: var(--white); }
+.nav__award:hover .nav__star { transform: rotate(72deg); }
+.nav.scrolled .nav__award { --h: 35px; }
+#awards { scroll-margin-top: calc(var(--nav-h) + 40px); }
+@media (max-width: 340px) { .nav__award { display: none; } }
