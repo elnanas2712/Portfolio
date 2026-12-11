@@ -608,3 +608,52 @@ main { position: relative; z-index: 2; }
 .eyebrow--section { font-size: clamp(16px, 1.9vw, 26px); letter-spacing: .2em; gap: 16px; margin-bottom: 18px; }
 .eyebrow--section::before { width: 40px; height: 2px; }
 .section__head .sq blockquote { font-size: clamp(15px, 1.45vw, 19px); }
+
+/* ---------- 3D projects: cover grid → project gallery → full-screen viewer ---------- */
+.r-3d { aspect-ratio: 4 / 3; cursor: pointer; }
+.card[data-project] h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tag3d { display: inline-block; padding: 5px 10px; border-radius: 999px; font-family: var(--heading); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.tag3d--game { background: var(--peach); color: var(--ink); }
+.tag3d--prod { border: 1px solid rgba(255, 255, 255, .55); color: var(--white); background: rgba(3, 42, 51, .45); }
+.card__count { position: absolute; top: 16px; right: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(3, 42, 51, .55); border: 1px solid rgba(255, 255, 255, .3); color: var(--white); backdrop-filter: blur(6px); transition: .4s var(--ease); }
+.card__count svg { width: 15px; height: 15px; }
+.card[data-project]:hover .card__count { background: var(--peach); border-color: var(--peach); color: var(--ink); }
+.card[data-project]:focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
+
+.pgal { position: fixed; inset: 0; z-index: 510; display: none; overflow-y: auto; background: rgba(2, 20, 24, .97); padding: clamp(70px, 9vh, 100px) var(--pad) 60px; }
+.pgal.open { display: block; }
+.pgal__in { max-width: 1300px; margin: 0 auto; }
+.pgal__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: clamp(22px, 4vh, 36px); }
+.pgal__head h3 { font-family: var(--heading); font-weight: 400; font-size: clamp(24px, 3vw, 40px); line-height: 1.1; }
+.pgal__head .tag3d { font-size: 10px; padding: 7px 12px; }
+.pgal__head p { width: 100%; font-size: 13px; color: var(--white-dim); }
+.pgal__grid { columns: 3 260px; column-gap: clamp(12px, 1.4vw, 20px); }
+.pgal__item { position: relative; display: block; width: 100%; overflow: hidden; break-inside: avoid; margin: 0 0 clamp(12px, 1.4vw, 20px); border-radius: 12px; background: var(--ink-2); padding: 0; border: 0; cursor: zoom-in; }
+.pgal__item img { display: block; width: 100%; height: auto; transition: transform 1s var(--ease); }
+.pgal__item:hover img { transform: scale(1.05); }
+.pgal__item:focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
+.pgal__close, .pview__close { position: fixed; top: 22px; right: 26px; z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(2, 20, 24, .6); color: #fff; font-size: 22px; cursor: pointer; transition: .3s; }
+.pgal__close:hover, .pview__close:hover, .pview__nav:hover { background: var(--peach); border-color: var(--peach); color: var(--ink); }
+
+.pview { position: fixed; inset: 0; z-index: 520; display: none; place-items: center; background: rgba(1, 12, 15, .98); padding: 70px clamp(16px, 7vw, 100px); }
+.pview.open { display: grid; }
+.pview__img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; border-radius: 8px; }
+.pview__nav { position: fixed; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .3); background: rgba(2, 20, 24, .6); color: #fff; cursor: pointer; transition: .3s; }
+.pview__nav svg { width: 20px; height: 20px; }
+.pview__prev { left: clamp(10px, 2vw, 30px); }
+.pview__next { right: clamp(10px, 2vw, 30px); }
+.pview__nav[hidden] { display: none; }
+.pview__count { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); font-family: var(--heading); font-size: 11px; letter-spacing: .24em; color: var(--white-dim); }
+@media (max-width: 760px) { .pview__nav { top: auto; bottom: 14px; transform: none; } .pview__count { bottom: 30px; } }
+
+/* 3D covers: hand-balanced masonry (natural image shapes, three columns) */
+.m3d { display: flex; align-items: flex-start; gap: clamp(14px, 1.6vw, 22px); }
+.m3d__col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 22px); }
+.m3d .card { cursor: pointer; }
+.m3d .card img { height: auto; }
+.m3d .card__info h3 { font-size: clamp(14px, 1.3vw, 18px); }
+@media (max-width: 760px) {
+  .m3d { flex-direction: column; align-items: stretch; }
+  .m3d__col { display: contents; }
+  .m3d .card { order: var(--o); }
+}
