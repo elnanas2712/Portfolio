@@ -1,6 +1,6 @@
 # Nancy EL WADI — Portfolio
 
-Personal portfolio website: Creative Director & Producer: production, videography, AI-augmented post-production and 2D/3D motion.
+Personal portfolio website: Creative Producer & Content Production Manager: production, videography, AI-augmented post-production and 2D/3D motion.
 
 Static site (HTML, CSS, JS; no build step), hosted on GitHub Pages.
 
