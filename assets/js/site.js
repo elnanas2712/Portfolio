@@ -30,12 +30,19 @@
   document.querySelectorAll('[data-band]').forEach(function (band) {
     var track = band.querySelector('.clients-track');
     if (!track) return;
-    Array.prototype.slice.call(track.children).forEach(function (item) {
-      var copy = item.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-      track.appendChild(copy);
-    });
+    var originals = Array.prototype.slice.call(track.children);
+    function cloneAll(items) {
+      items.forEach(function (item) {
+        var copy = item.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+        if (copy.hasAttribute('tabindex')) copy.setAttribute('tabindex', '-1');
+        track.appendChild(copy);
+      });
+    }
+    // A short set (few cards, wide screen) is repeated until it fills the band, so the loop never shows a gap
+    for (var n = 0; n < 6 && track.scrollWidth < band.clientWidth * 1.1; n++) cloneAll(originals);
+    cloneAll(Array.prototype.slice.call(track.children));
     var x = 0, last = 0, hover = false, anim = null;
     var speed = parseFloat(band.getAttribute('data-speed')) || 40; // px per second
     function half() { return track.scrollWidth / 2; }
@@ -145,10 +152,13 @@
     function close() { lb.classList.remove('open'); frame.innerHTML = ''; document.body.style.overflow = ''; }
     function text(root, sel) { var n = root && root.querySelector(sel); return n ? n.innerHTML : ''; }
     document.addEventListener('click', function (e) {
-      var el = e.target.closest('[data-yt]');
+      var el = e.target.closest('[data-yt], [data-embed]');
       if (!el) return;
       e.preventDefault();
       var id = el.getAttribute('data-yt');
+      // Instagram / TikTok cards give their full player URL in data-embed
+      var src = el.getAttribute('data-embed') ||
+        'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
       // Info comes from the card itself (or the feature row it belongs to)
       var card = el.closest('.feature') || el;
       var vertical = el.hasAttribute('data-vertical');
@@ -161,8 +171,7 @@
       var pitch = pitchEl ? pitchEl.innerHTML : '';
       wrapEl.classList.remove('is-photo');
       wrapEl.classList.toggle('is-vertical', vertical);
-      frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
-        '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>';
+      frame.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>';
       info.innerHTML =
         (img ? '<img class="lightbox__thumb" src="' + img.getAttribute('src') + '" alt="">' : '') +
         (label ? '<span class="label">' + label + '</span>' : '') +
