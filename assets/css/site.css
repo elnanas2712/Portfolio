@@ -600,3 +600,11 @@ main { position: relative; z-index: 2; }
 .masonry--cards figure.card { cursor: pointer; }
 .masonry--cards figure.card img { height: auto; }
 .masonry--cards .card__info h3 { font-size: clamp(14px, 1.3vw, 18px); }
+
+/* Home: a vertical (9:16) video sharing a row with landscape cards */
+@media (max-width: 900px) { .h-row--story { grid-column: span 12; aspect-ratio: 4 / 5; } }
+
+/* Work page: section names (Photography, Social media…) read larger than the quote above them */
+.eyebrow--section { font-size: clamp(16px, 1.9vw, 26px); letter-spacing: .2em; gap: 16px; margin-bottom: 18px; }
+.eyebrow--section::before { width: 40px; height: 2px; }
+.section__head .sq blockquote { font-size: clamp(15px, 1.45vw, 19px); }
