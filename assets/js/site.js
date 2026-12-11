@@ -169,6 +169,8 @@
       var where = text(card, '.card__where > span');
       var pitchEl = card.querySelector('[data-pitch]');
       var pitch = pitchEl ? pitchEl.innerHTML : '';
+      // Social media videos (Brendy's included, wherever it appears) show no 'notes coming soon' box
+      var noPitch = !!el.closest('#social') || /Brendy/i.test(title);
       wrapEl.classList.remove('is-photo');
       wrapEl.classList.toggle('is-vertical', vertical);
       frame.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>';
@@ -177,7 +179,7 @@
         (label ? '<span class="label">' + label + '</span>' : '') +
         (title ? '<h3>' + title + '</h3>' : '') +
         ((sub || where) ? '<p class="lightbox__sub">' + [sub, where].filter(Boolean).join(' · ') + '</p>' : '') +
-        '<p class="lightbox__pitch' + (pitch ? '' : ' is-placeholder') + '">' + (pitch || DICT[lang].pitch) + '</p>';
+        ((pitch || !noPitch) ? '<p class="lightbox__pitch' + (pitch ? '' : ' is-placeholder') + '">' + (pitch || DICT[lang].pitch) + '</p>' : '');
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
