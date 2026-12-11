@@ -203,7 +203,96 @@
     });
     lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
     lb.querySelector('.lightbox__close').addEventListener('click', close);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+  }
+
+  // 3D projects: cover card → project gallery (all images) → full-screen viewer
+  var pgal = document.querySelector('.pgal');
+  var pview = document.querySelector('.pview');
+  if (pgal && pview) {
+    var gHead = pgal.querySelector('.pgal__head');
+    var gGrid = pgal.querySelector('.pgal__grid');
+    var vImg = pview.querySelector('.pview__img');
+    var vCount = pview.querySelector('.pview__count');
+    var vPrev = pview.querySelector('.pview__prev');
+    var vNext = pview.querySelector('.pview__next');
+    var images = [], title = '', current = 0, lastCard = null, lastThumb = null;
+
+    function lock(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+    function openProject(card) {
+      lastCard = card;
+      images = (card.getAttribute('data-images') || '').split('|').filter(Boolean);
+      var h = card.querySelector('h3');
+      var tag = card.querySelector('.tag3d');
+      var meta = card.querySelector('.card__info p');
+      title = h ? h.firstChild.textContent.trim() : '';
+      gHead.innerHTML = '<h3>' + title + '</h3>' + (tag ? tag.outerHTML : '') + (meta ? '<p>' + meta.innerHTML + '</p>' : '');
+      // Thumbnail sizes ("900x506|…") reserve each image's shape so the masonry doesn't jump while loading
+      var sizes = (card.getAttribute('data-sizes') || '').split('|');
+      gGrid.innerHTML = images.map(function (src, i) {
+        var wh = (sizes[i] || '').split('x');
+        var dim = wh.length === 2 ? ' width="' + wh[0] + '" height="' + wh[1] + '"' : '';
+        return '<button class="pgal__item" type="button" data-i="' + i + '" aria-label="' + title + ' ' + (i + 1) + ' / ' + images.length + '">' +
+          '<img src="' + src.replace(/\.jpg$/, '-t.jpg') + '"' + dim + ' alt="' + title + ', image ' + (i + 1) + '" loading="lazy"></button>';
+      }).join('');
+      pgal.scrollTop = 0;
+      pgal.classList.add('open');
+      lock(true);
+      pgal.querySelector('.pgal__close').focus();
+    }
+    function closeProject() {
+      pgal.classList.remove('open');
+      lock(false);
+      if (lastCard) lastCard.focus();
+    }
+    function show(i) {
+      current = (i + images.length) % images.length;
+      vImg.src = images[current];
+      vImg.alt = title + ', image ' + (current + 1);
+      vCount.textContent = (current + 1) + ' / ' + images.length;
+      vPrev.hidden = vNext.hidden = images.length < 2;
+    }
+    function openViewer(i, btn) {
+      lastThumb = btn;
+      show(i);
+      pview.classList.add('open');
+      pview.querySelector('.pview__close').focus();
+    }
+    function closeViewer() {
+      pview.classList.remove('open');
+      vImg.removeAttribute('src');
+      if (lastThumb) lastThumb.focus();
+    }
+
+    document.querySelectorAll('[data-project]').forEach(function (card) {
+      card.addEventListener('click', function () { openProject(card); });
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(card); } });
+    });
+    gGrid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pgal__item');
+      if (btn) openViewer(+btn.getAttribute('data-i'), btn);
+    });
+    pgal.querySelector('.pgal__close').addEventListener('click', closeProject);
+    pgal.addEventListener('click', function (e) { if (e.target === pgal) closeProject(); });
+    pview.querySelector('.pview__close').addEventListener('click', closeViewer);
+    pview.addEventListener('click', function (e) { if (e.target === pview) closeViewer(); });
+    vPrev.addEventListener('click', function () { show(current - 1); });
+    vNext.addEventListener('click', function () { show(current + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (pview.classList.contains('open')) {
+        if (e.key === 'Escape') closeViewer();
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'ArrowRight') show(current + 1);
+      } else if (pgal.classList.contains('open') && e.key === 'Escape') closeProject();
+    });
+    // Swipe left/right on touch screens
+    var tx = null;
+    pview.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    pview.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
   }
 
   // Contact form → opens the visitor's email app with the message pre-filled
