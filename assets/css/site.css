@@ -662,3 +662,31 @@ main { position: relative; z-index: 2; }
   .m3d__col { display: contents; }
   .m3d .card { order: var(--o); }
 }
+
+/* Mobile/tablet: photo cards keep their own shape instead of a 16:9 strip (no cropped heads, no tiny tiles) */
+@media (max-width: 900px) {
+  .work-grid > .card[data-photo].h-row { height: auto; aspect-ratio: auto; }
+  .work-grid > .card[data-photo].h-row img { display: block; height: auto; max-height: 82svh; object-position: 50% 25%; }
+  .work-grid > .card[data-photo].h-row.c-3 { aspect-ratio: 4 / 5; }
+  .work-grid > .card[data-photo].h-row.c-3 img { height: 100%; max-height: none; }
+  .card__info .label { letter-spacing: .22em; line-height: 1.6; }
+}
+@media (max-width: 700px) {
+  .work-grid > .card[data-photo].h-row.c-2, .work-grid > .card[data-photo].h-row.c-3 { grid-column: span 12; aspect-ratio: auto; }
+  .work-grid > .card[data-photo].h-row.c-3 img { height: auto; max-height: 82svh; }
+}
+
+/* Home hero on phones/tablets: portrait in full colour, smaller, sitting above the buttons and contact info */
+@media (max-width: 900px) {
+  .hero__copy { display: contents; }
+  .hero__copy > *, .hero__portrait { position: relative; z-index: 2; }
+  .hero__meta { order: 1; } .hero h1 { order: 2; } .hero__roles { order: 3; }
+  .hero__portrait { order: 4; position: relative; right: auto; bottom: auto; opacity: 1; justify-self: start; align-self: start;
+    width: min(56vw, 260px); margin-top: 30px; padding: 0 12px 12px 0; display: block; }
+  .hero__portrait img { width: 100%; }
+  .hero__portrait::before { width: calc(100% - 12px); }
+  .hero__ctas { order: 5; margin-top: 30px; } .hero__contact { order: 6; margin-top: 30px; }
+}
+
+/* Windows: dark scrollbar that matches the site (Mac/phones use overlay scrollbars and ignore this) */
+html { color-scheme: dark; scrollbar-color: rgba(250, 145, 52, .45) #021c22; }
