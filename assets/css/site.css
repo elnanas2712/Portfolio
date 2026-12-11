@@ -213,6 +213,11 @@ main { position: relative; z-index: 2; }
 .section__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(36px, 6vh, 64px); }
 .section__head .lead { margin-top: 16px; }
 .section--alt { background: var(--ink-deep); }
+.crafts { position: relative; isolation: isolate; overflow: hidden; }
+.crafts::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/crafts-bg.jpg") 70% 30% / cover no-repeat; opacity: .14;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%, #000 85%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 45%, #000 85%, transparent 100%); }
 .big-num { font-family: var(--heading); font-size: clamp(70px, 12vw, 160px); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(250, 145, 52, .45); }
 
 /* stats strip */
