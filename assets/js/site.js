@@ -8,6 +8,11 @@
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = now; });
   }
 
+  // The header logo takes you home through the logo intro again (index.html reads this flag)
+  document.querySelectorAll('.nav__mark').forEach(function (a) {
+    a.addEventListener('click', function () { try { sessionStorage.setItem('nIntroReplay', '1'); } catch (e) {} });
+  });
+
   // Nav: shrink on scroll
   var nav = document.querySelector('.nav');
   function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 40); }
@@ -189,8 +194,8 @@
 
   // Language switch (EN / FR). French text lives in data-fr attributes next to the English.
   var DICT = {
-    en: { pitch: 'Project notes coming soon: a short pitch of what I did on this project will appear here.', close: 'Close video' },
-    fr: { pitch: 'Notes du projet à venir : un court résumé de ce que j\'ai réalisé sur ce projet apparaîtra ici.', close: 'Fermer la vidéo' }
+    en: { close: 'Close video' },
+    fr: { close: 'Fermer la vidéo' }
   };
   var lang = 'en';
   try { lang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'); } catch (e) {}
@@ -289,8 +294,6 @@
       var where = text(card, '.card__where > span');
       var pitchEl = card.querySelector('[data-pitch]');
       var pitch = pitchEl ? pitchEl.innerHTML : '';
-      // Social media videos (Brendy's included, wherever it appears) show no 'notes coming soon' box
-      var noPitch = !!el.closest('#social') || /Brendy/i.test(title);
       wrapEl.classList.remove('is-photo');
       wrapEl.classList.toggle('is-vertical', vertical);
       frame.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>';
@@ -299,7 +302,8 @@
         (label ? '<span class="label">' + label + '</span>' : '') +
         (title ? '<h3>' + title + '</h3>' : '') +
         ((sub || where) ? '<p class="lightbox__sub">' + [sub, where].filter(Boolean).join(' · ') + '</p>' : '') +
-        ((pitch || !noPitch) ? '<p class="lightbox__pitch' + (pitch ? '' : ' is-placeholder') + '">' + (pitch || DICT[lang].pitch) + '</p>' : '');
+        // a project note shows only when the card has one (a data-pitch element); no placeholder box
+        (pitch ? '<p class="lightbox__pitch">' + pitch + '</p>' : '');
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     });

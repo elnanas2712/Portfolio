@@ -5,11 +5,60 @@
    fx-c3 project cards tilt into place in 3D, and tilt under the mouse
    fx-d  a soft peach light follows the cursor ("Painting with light")
    fx-e  sections slide over one another like cards
+   fx-h  the footer finale: the logo lands in the middle of the screen, then the name, title and details follow
    People who ask their system for reduced motion get none of them. */
 (function () {
   var body = document.body;
+
+  /* ---------- Logo intro (home, first visit in this tab): the N draws itself, then the page opens ---------- */
+  var html = document.documentElement, intro = document.querySelector('.intro');
+  var introDone = !(intro && html.classList.contains('intro-on'));
+  var afterIntro = [];
+  function whenIntroDone(fn) { if (introDone) fn(); else afterIntro.push(fn); }
+  if (!introDone) {
+    // Viewfinder: at the hand-off, four HTML corners are laid exactly over the logo's drawn corners, then glide
+    // (transform only) to just outside the header logo (left) and the last header control, the menu button or
+    // "Let's talk" (right); the bottom corners sit the same distance from the bottom. Sizes are in px, measured now.
+    var vfs = intro.querySelectorAll('.intro__vf');
+    var placeViewfinder = function () {
+      var lg = intro.querySelector('.intro__logo').getBoundingClientRect(), u = lg.width / 100;
+      var W = document.documentElement.clientWidth, H = window.innerHeight, gap = 8, size = 40;   // keep in step with the 40px in fx.css (vfGo)
+      var mark = document.querySelector('.nav__logo') || document.querySelector('.nav__mark');
+      var mr = mark ? mark.getBoundingClientRect() : { left: 24, top: 24 }, right = 0;
+      document.querySelectorAll('.nav a, .nav button').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.right <= W && r.right > right) right = r.right;
+      });
+      if (!right) right = W - mr.left;
+      var L = Math.max(4, mr.left - gap), T = Math.max(4, mr.top - gap), R = Math.min(W - 4, right + gap), B = H - T;
+      // start boxes = the logo's corner strokes (square caps included): [x, y, w, h] in logo units
+      var start = [[4, 4, 24, 24], [72, 4, 24, 24], [84, 72, 12, 24], [4, 72, 12, 24]];
+      var end = [[L, T], [R - size, T], [R - size, B - size], [L, B - size]];
+      vfs.forEach(function (el, k) {
+        var a = start[k], x = lg.left + a[0] * u, y = lg.top + a[1] * u;
+        el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--w0:' + a[2] * u + 'px;--h0:' + a[3] * u + 'px;--b0:' + 4 * u + 'px;' +
+          '--tx:' + (end[k][0] - x) + 'px;--ty:' + (end[k][1] - y) + 'px;';
+      });
+    };
+    var closeT;
+    var open = function () {
+      clearTimeout(closeT);
+      if (html.classList.contains('intro-out')) return;
+      placeViewfinder();
+      void intro.offsetWidth;   // lay the corners down where the logo's corners are before they start to move
+      html.classList.add('intro-out', 'intro-reveal');
+      try { sessionStorage.setItem('nIntro', '1'); } catch (e) {}
+      // the home intro starts while the transition is still running
+      setTimeout(function () { introDone = true; afterIntro.splice(0).forEach(function (fn) { fn(); }); }, 600);
+      setTimeout(function () { html.classList.remove('intro-on', 'intro-out'); intro.remove(); }, 2700);
+      setTimeout(function () { html.classList.remove('intro-reveal'); }, 2700);
+    };
+    closeT = setTimeout(open, 2500);
+    intro.addEventListener('click', open);          // a click or tap skips it
+    window.addEventListener('keydown', open, { once: true });
+  }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    body.classList.remove('fx-a', 'fx-b', 'fx-c3', 'fx-d', 'fx-e');
+    body.classList.remove('fx-a', 'fx-b', 'fx-c3', 'fx-d', 'fx-e', 'fx-h');
     return;
   }
   function on(k) { return body.classList.contains(k); }
@@ -26,7 +75,30 @@
       var m = document.createElement('span'); m.className = 'fx-mask';
       s.parentNode.insertBefore(m, s); m.appendChild(s);
     });
-    requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.add('fx-go'); }); });
+    whenIntroDone(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.add('fx-go'); }); }); });
+  }
+
+  /* ---------- H. footer finale ---------- */
+  var foot = document.querySelector('.foot');
+  if (on('fx-h') && foot && 'IntersectionObserver' in window) {
+    // The name is split into letters that settle one after another (it has no translation, so this is done once)
+    var mark = foot.querySelector('.fmark');
+    if (mark) {
+      var n = 0, txt = mark.textContent.trim();
+      mark.setAttribute('aria-label', txt);
+      mark.innerHTML = txt.split(' ').map(function (w) {
+        return '<span class="fx-fw" aria-hidden="true">' + w.split('').map(function (ch) {
+          return '<span class="fx-fl" style="--i:' + (n++) + '">' + ch + '</span>';
+        }).join('') + '</span>';
+      }).join(' ');
+    }
+    // Plays when the footer comes up, and again the next time after it has gone back down out of view
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio >= .3) foot.classList.add('fx-in');
+        else if (!e.isIntersecting && e.boundingClientRect.top > 0) foot.classList.remove('fx-in');
+      });
+    }, { threshold: [0, .3] }).observe(foot);
   }
 
   /* ---------- B. words light up + count-up ---------- */
