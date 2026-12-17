@@ -13,11 +13,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=21">
-  <link rel="stylesheet" href="assets/css/fx.css?v=2">
+  <link rel="stylesheet" href="assets/css/site.css?v=22">
+  <link rel="stylesheet" href="assets/css/fx.css?v=8">
   <link rel="stylesheet" href="assets/css/tl.css?v=3">
+  <!-- Logo intro: once per visit (per browser tab) and again after a click on the header logo; never for people who ask for reduced motion -->
+  <script>try { var replay = sessionStorage.getItem('nIntroReplay'); sessionStorage.removeItem('nIntroReplay'); if ((replay || !sessionStorage.getItem('nIntro') || /[?&]intro=/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro-on'); setTimeout(function () { document.documentElement.classList.remove('intro-on'); }, 6000); } } catch (e) {}</script>
 </head>
-<body class="fx-a fx-b fx-c3 fx-d fx-e fx-g fx-g-film">
+<body class="fx-a fx-b fx-c3 fx-d fx-e fx-g fx-g-film fx-h">
+  <div class="intro" aria-hidden="true">
+    <svg class="intro__logo" viewBox="0 0 100 100"><g class="intro__frame" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M6 26V6H26"/><path d="M74 6H94V26"/><path d="M94 74V94H86"/><path d="M14 94H6V74"/></g><g class="intro__nt"><path class="n" d="M32 66V26L68 66V26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/><text x="50" y="94.5" dominant-baseline="central" text-anchor="middle" fill="currentColor" font-family="'LEMON MILK', Inter, sans-serif" font-weight="500" font-size="7.5" letter-spacing="1.2">EST. 2010</text></g></svg>
+    <i class="intro__vf vf1"></i><i class="intro__vf vf2"></i><i class="intro__vf vf3"></i><i class="intro__vf vf4"></i>
+  </div>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
@@ -183,8 +189,8 @@
   </footer>
 
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Video player"><button class="lightbox__close" aria-label="Close video" data-fr-aria="Fermer la vidéo">×</button><div class="lightbox__wrap"><div class="lightbox__frame"></div><div class="lightbox__info"></div></div></div>
-  <script src="assets/js/site.js?v=12"></script>
-  <script src="assets/js/fx.js?v=2"></script>
+  <script src="assets/js/site.js?v=14"></script>
+  <script src="assets/js/fx.js?v=8"></script>
   <script src="assets/js/tl.js?v=5"></script>
 </body>
 </html>
