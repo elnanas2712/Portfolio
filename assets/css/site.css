@@ -791,3 +791,9 @@ html { color-scheme: dark; scrollbar-color: rgba(250, 145, 52, .45) #021c22; }
 .about-txt p strong { color: var(--white); font-weight: 500; }
 .about-txt p.about-punch { margin-top: 30px; padding-left: 18px; border-left: 2px solid var(--peach); font-family: var(--heading); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.4; color: var(--white); }
 .about-punch em { color: var(--peach); }
+
+/* About: the two 3D workflows, highlighted */
+.skill__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.skill__tags span { padding: 7px 12px; border-radius: 20px; border: 1px solid rgba(250, 145, 52, .5); background: var(--peach-soft); color: var(--white); font-family: var(--heading); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.skill p.skill__more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.skill p strong { color: var(--white); font-weight: 500; }
