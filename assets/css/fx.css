@@ -33,11 +33,12 @@ body.fx-b .fx-w { opacity: var(--o, .16); transition: opacity .25s linear; }
 body.fx-b .section .h-lg.reveal, body.fx-b .section .lead.reveal { opacity: 1; transform: none; }
 
 /* ---------- C. 3D project cards ---------- */
+/* (the ComAve photo wall and the 3D projects use the same cards in other layouts) */
 /* each card has its own perspective, centred on itself: a perspective on the whole grid
    pulled cards far from the grid's centre (long single column on phones) over their neighbours */
-body.fx-c3 .work-grid .card.reveal { opacity: var(--co, 0); transform: perspective(1200px) translate3d(0, var(--cy, 80px), var(--cz, -220px)) rotateX(var(--crx, 28deg)) rotateY(var(--try, 0deg)) rotateX(var(--trx, 0deg)); transform-style: preserve-3d; transition: none; will-change: transform; }
-body.fx-c3 .work-grid .card::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: radial-gradient(40% 50% at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .22), transparent 70%); opacity: var(--glare, 0); transition: opacity .4s var(--ease); }
-body.fx-c3 .work-grid .card:hover { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(250, 145, 52, .4); }
+body.fx-c3 .work-grid .card.reveal, body.fx-c3 .masonry--cards .card.reveal, body.fx-c3 .m3d .card.reveal { opacity: var(--co, 0); transform: perspective(1200px) translate3d(0, var(--cy, 80px), var(--cz, -220px)) rotateX(var(--crx, 28deg)) rotateY(var(--try, 0deg)) rotateX(var(--trx, 0deg)); transform-style: preserve-3d; transition: none; will-change: transform; }
+body.fx-c3 .work-grid .card::before, body.fx-c3 .masonry--cards .card::before, body.fx-c3 .m3d .card::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: radial-gradient(40% 50% at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .22), transparent 70%); opacity: var(--glare, 0); transition: opacity .4s var(--ease); }
+body.fx-c3 .work-grid .card:hover, body.fx-c3 .masonry--cards .card:hover, body.fx-c3 .m3d .card:hover { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(250, 145, 52, .4); }
 
 /* ---------- D. Light that follows the cursor ---------- */
 .fx-light { position: fixed; left: 0; top: 0; width: 760px; height: 760px; margin: -380px 0 0 -380px; z-index: 98; pointer-events: none; border-radius: 50%;
