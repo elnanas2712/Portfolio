@@ -130,15 +130,17 @@
     counted = true;
     stats.forEach(function (b, i) {
       var target = parseInt(b.textContent, 10);
-      if (isNaN(target)) { // the ∞ sign spins in instead
-        b.animate([{ opacity: 0, transform: 'rotate(-180deg) scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 1400, delay: 300, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      var suffix = b.textContent.replace(/^\d+/, ''); // keeps the ° of 360°
+      if (isNaN(target)) { // the ∞ sign spins in, words (Paris) rise in
+        var spin = b.textContent.trim() === '∞';
+        b.animate([{ opacity: 0, transform: spin ? 'rotate(-180deg) scale(.4)' : 'translateY(40%)' }, { opacity: 1, transform: 'none' }], { duration: 1400, delay: 300, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
         return;
       }
       var t0 = null, dur = 1600 + i * 150;
       function step(t) {
         if (!t0) t0 = t;
         var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
-        b.textContent = Math.round(target * e);
+        b.textContent = Math.round(target * e) + suffix;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
