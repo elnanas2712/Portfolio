@@ -49,7 +49,12 @@
     drop.addEventListener('focusout', function (e) { if (!drop.contains(e.relatedTarget)) setOpen(false); });
   });
 
-  // Bands ("Worked with" logos, equipment): auto-scroll, pause on hover, arrows at the edges
+  // Bands ("Worked with" logos, equipment, video bands): a slow endless drift that
+  // - slows to a crawl (never stops) while the pointer is over it, and shows both arrows,
+  // - follows a sideways two-finger trackpad swipe or a finger swipe on phones (up/down still scrolls the page),
+  // - glides on after a swipe, then resumes drifting,
+  // - slightly enlarges the item nearest the middle.
+  var canHover = window.matchMedia('(hover: hover)').matches;
   document.querySelectorAll('[data-band]').forEach(function (band) {
     var track = band.querySelector('.clients-track');
     if (!track) return;
@@ -66,31 +71,118 @@
     // A short set (few cards, wide screen) is repeated until it fills the band, so the loop never shows a gap
     for (var n = 0; n < 6 && track.scrollWidth < band.clientWidth * 1.1; n++) cloneAll(originals);
     cloneAll(Array.prototype.slice.call(track.children));
-    var x = 0, last = 0, hover = false, anim = null;
+    var items = Array.prototype.slice.call(track.children);
+
     var speed = parseFloat(band.getAttribute('data-speed')) || 40; // px per second
+    var SLOW = 0.15;            // drift speed while hovered, as a share of normal speed
+    var RESUME_AFTER = 1200;    // ms of calm after a swipe before the drift comes back
+    var x = 0, last = 0, anim = null;
+    var hover = false, factor = 1;   // factor eases toward 1 (normal) or SLOW (hovered)
+    var glide = 0;                   // px per second left over from a swipe, fades out
+    var lastTouch = 0;               // time of the last swipe or arrow click
+    var drag = null, moved = false;  // finger swipe state
+    var centered = null;
+
     function half() { return track.scrollWidth / 2; }
     function wrap() { var h = half(); if (!h) return; while (x <= -h) x += h; while (x > 0) x -= h; }
+
+    // Item centres, measured once and again on resize (offsetLeft ignores the moving transform)
+    var centres = [];
+    function measure() { centres = items.map(function (el) { return el.offsetLeft + el.offsetWidth / 2; }); }
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    function markCentre() {
+      var mid = band.clientWidth / 2 - x, best = null, bestD = Infinity;
+      for (var i = 0; i < centres.length; i++) {
+        var d = Math.abs(centres[i] - mid);
+        if (d < bestD) { bestD = d; best = items[i]; }
+      }
+      if (best !== centered) {
+        if (centered) centered.classList.remove('is-center');
+        if (best) best.classList.add('is-center');
+        centered = best;
+      }
+    }
+
     function frame(t) {
       var dt = last ? Math.min((t - last) / 1000, .1) : 0; last = t;
+      factor += ((hover ? SLOW : 1) - factor) * Math.min(dt * 4, 1);
       if (anim) {
         var p = Math.min((t - anim.start) / anim.dur, 1), e = 1 - Math.pow(1 - p, 3);
         x = anim.from + anim.by * e;
         if (p >= 1) anim = null;
-      } else if (!hover && !reduceMotion) {
-        x -= speed * dt;
+      } else if (!drag) {
+        if (glide) {
+          x += glide * dt;
+          glide *= Math.pow(0.04, dt);           // fades to almost nothing in about a second
+          if (Math.abs(glide) < 5) glide = 0;
+        }
+        var calm = performance.now() - lastTouch > RESUME_AFTER;
+        if (calm && !reduceMotion) x -= speed * factor * dt;
       }
       wrap();
       track.style.transform = 'translate3d(' + x + 'px,0,0)';
+      markCentre();
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    band.addEventListener('mouseenter', function () { hover = true; });
-    band.addEventListener('mouseleave', function () { hover = false; });
+
+    // Mouse / trackpad pointer over the band: slow down and show the arrows
+    if (canHover) {
+      band.addEventListener('mouseenter', function () { hover = true; band.classList.add('is-hover'); });
+      band.addEventListener('mouseleave', function () { hover = false; band.classList.remove('is-hover'); });
+    }
+
+    // Two-finger sideways trackpad swipe (or shift + mouse wheel). Up/down is left to the page.
+    band.addEventListener('wheel', function (e) {
+      var dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+      if (!dx || Math.abs(dx) < Math.abs(e.deltaY) && !e.shiftKey) return;
+      e.preventDefault();
+      if (e.deltaMode === 1) dx *= 16;           // some mice report lines, not pixels
+      anim = null; glide = 0;
+      x -= dx;
+      lastTouch = performance.now();
+    }, { passive: false });
+
+    // Finger swipe on phones and tablets. The band only takes sideways swipes (CSS touch-action: pan-y).
+    band.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || e.target.closest('.band-arrow')) return;
+      drag = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, lastT: performance.now(), v: 0 };
+      moved = false; anim = null; glide = 0;
+      lastTouch = performance.now();
+    });
+    band.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var now = performance.now(), dx = e.clientX - drag.lastX;
+      if (!moved && Math.abs(e.clientX - drag.startX) > 8) { moved = true; try { band.setPointerCapture(e.pointerId); } catch (err) {} }
+      x += dx;
+      var dtm = Math.max(now - drag.lastT, 1);
+      drag.v = drag.v * 0.6 + (dx / dtm * 1000) * 0.4;   // smoothed speed, px per second
+      drag.lastX = e.clientX; drag.lastT = now;
+      lastTouch = now;
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (moved && performance.now() - drag.lastT < 120) glide = Math.max(-2500, Math.min(2500, drag.v));
+      drag = null;
+      lastTouch = performance.now();
+      if (moved) setTimeout(function () { moved = false; }, 400);
+    }
+    band.addEventListener('pointerup', endDrag);
+    band.addEventListener('pointercancel', endDrag);
+    // A swipe that ends on a card must not open it
+    band.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+
     band.querySelectorAll('[data-dir]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var dir = parseFloat(btn.getAttribute('data-dir'));
         var step = Math.max(band.clientWidth * 0.55, 220);
+        glide = 0;
         anim = { start: performance.now(), dur: 650, from: x, by: -dir * step };
+        lastTouch = performance.now();
       });
     });
   });
