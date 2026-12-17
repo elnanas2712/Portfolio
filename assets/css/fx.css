@@ -54,3 +54,82 @@ body.fx-e main > section.section--alt, body.fx-e main > section.clients { backgr
 body.fx-e main > section.cta { background: radial-gradient(70% 90% at 50% 100%, rgba(250, 145, 52, .18), transparent 70%), var(--ink-deep); }
 body.fx-e main { overflow-x: clip; }
 
+
+/* ---------- H. footer finale: everything centered, the logo lands mid-screen, then name, title and details ---------- */
+body.fx-h .foot { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+body.fx-h .foot::before { content: ""; position: absolute; left: 50%; top: 34%; width: min(90vw, 760px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(250, 145, 52, .16), transparent); opacity: 0; scale: .6; transition: opacity 1.6s .2s, scale 2s .2s cubic-bezier(.2, .7, .2, 1); }
+body.fx-h .foot.fx-in::before { opacity: 1; scale: 1; }
+body.fx-h .foot__in { position: relative; width: 100%; grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; justify-items: center; text-align: center; column-gap: clamp(40px, 6vw, 96px); row-gap: 48px; }
+body.fx-h .foot__brand { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; }
+body.fx-h .foot__brand .fline { margin-left: auto; margin-right: auto; }
+body.fx-h .foot__col { min-width: 0; }
+@media (max-width: 760px) { body.fx-h .foot__in { grid-template-columns: minmax(0, 1fr); row-gap: 36px; } }
+
+/* the logo rises in from below, a little small, and its frame and N draw themselves */
+body.fx-h .foot__brand .flogo { width: clamp(96px, 12vw, 130px); height: auto; aspect-ratio: 1; overflow: visible;
+  opacity: 0; translate: 0 22vh; scale: .55; rotate: -8deg; transition: opacity .9s, translate 1.3s cubic-bezier(.16, 1, .3, 1), scale 1.3s cubic-bezier(.16, 1, .3, 1), rotate 1.3s cubic-bezier(.16, 1, .3, 1); }
+body.fx-h .foot__brand .flogo path { stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 1.3s .5s cubic-bezier(.65, 0, .35, 1); }
+body.fx-h .foot__brand .flogo path + path { transition-delay: .85s; }
+body.fx-h .foot__brand .flogo text { opacity: 0; transition: opacity .6s 1.6s; }
+body.fx-h .foot.fx-in .flogo { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+body.fx-h .foot.fx-in .flogo path { stroke-dashoffset: 0; }
+body.fx-h .foot.fx-in .flogo text { opacity: 1; }
+
+/* the name: letters come up out of a blur one after another */
+body.fx-h .fx-fw { display: inline-block; white-space: nowrap; }
+body.fx-h .fx-fl { display: inline-block; opacity: 0; translate: 0 .6em; filter: blur(8px);
+  transition: opacity .7s, translate .9s cubic-bezier(.16, 1, .3, 1), filter .8s; transition-delay: calc(1s + var(--i) * 45ms); }
+body.fx-h .foot.fx-in .fx-fl { opacity: 1; translate: 0 0; filter: blur(0); }
+
+/* the title tightens its letter spacing as it appears, then the line and the columns follow */
+body.fx-h .ftag { opacity: 0; letter-spacing: .7em; transition: opacity 1s 1.6s, letter-spacing 1.4s 1.5s cubic-bezier(.16, 1, .3, 1); }
+body.fx-h .foot.fx-in .ftag { opacity: 1; letter-spacing: .3em; }
+body.fx-h .fline, body.fx-h .foot__col, body.fx-h .foot__legal { opacity: 0; translate: 0 24px; transition: opacity .9s, translate 1s cubic-bezier(.16, 1, .3, 1); }
+body.fx-h .fline { transition-delay: 2s; }
+body.fx-h .foot__col { transition-delay: 2.25s; }
+body.fx-h .foot__col + .foot__col { transition-delay: 2.4s; }
+body.fx-h .foot__legal { transition-delay: 2.6s; }
+body.fx-h .foot.fx-in .fline, body.fx-h .foot.fx-in .foot__col, body.fx-h .foot.fx-in .foot__legal { opacity: 1; translate: 0 0; }
+body.fx-h .foot__legal { justify-content: center; text-align: center; }
+
+/* ---------- Logo intro (home): the frame then the N draw themselves; then the N fades, the frame's four corners glide out to
+   frame the page like a camera viewfinder, and the dark screen dissolves. Only opacity and transforms move, for smooth frames. ---------- */
+.intro { display: none; }
+html.intro-on, html.intro-on body { overflow: hidden; }
+html.intro-on .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9996; cursor: pointer; --ls: clamp(120px, 22vw, 190px); }
+/* the dark screen and its glow are two layers so each can fade on its own */
+.intro::before, .intro::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.intro::before { background: var(--ink-deep); }
+.intro::after { background: radial-gradient(60% 60% at 50% 50%, rgba(250, 145, 52, .10), transparent 70%); }
+.intro__logo { width: var(--ls); height: auto; aspect-ratio: 1; overflow: visible; color: var(--peach); animation: introIn 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+.intro__logo path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: introDraw 1.1s cubic-bezier(.65, 0, .35, 1) .25s forwards; }
+.intro__logo .n { animation-delay: .75s; }
+.intro__logo text { opacity: 0; animation: introFade .6s ease 1.55s forwards; }
+@keyframes introIn { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+@keyframes introDraw { to { stroke-dashoffset: 0; } }
+@keyframes introFade { to { opacity: 1; } }
+
+/* the hand-off: the N and "EST. 2010" melt away together (their group fades, their own draw-in stays as it is) */
+.intro__nt { transform-box: fill-box; transform-origin: 50% 50%; transition: opacity .6s cubic-bezier(.4, 0, .2, 1), scale .8s cubic-bezier(.4, 0, .2, 1), filter .6s; }
+html.intro-out .intro__nt { opacity: 0; scale: .94; filter: blur(2px); }
+/* the drawn corners hand over to four HTML corners laid exactly on top of them (same place, size and thickness) */
+html.intro-out .intro__frame { opacity: 0; }
+@property --bw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.intro__vf { display: none; position: fixed; box-sizing: border-box; border: 0 solid var(--peach); width: var(--w0); height: var(--h0); --bw: var(--b0); will-change: translate, opacity; }
+html.intro-out .intro__vf { display: block; }
+.vf1 { border-top-width: var(--bw); border-left-width: var(--bw); }
+.vf2 { border-top-width: var(--bw); border-right-width: var(--bw); }
+.vf3 { border-bottom-width: var(--bw); border-right-width: var(--bw); }
+.vf4 { border-bottom-width: var(--bw); border-left-width: var(--bw); }
+/* they glide out on one long, soft ease, settling to a fine 40px corner on the way, hold a beat around the layout, then fade */
+html.intro-out .intro__vf { animation: vfGo 1.35s cubic-bezier(.65, 0, .25, 1) .15s both, vfFade .55s ease-out 2.05s both; }
+@keyframes vfGo { from { translate: 0 0; width: var(--w0); height: var(--h0); --bw: var(--b0); } to { translate: var(--tx) var(--ty); width: 40px; height: 40px; --bw: 2px; } }
+@keyframes vfFade { from { opacity: 1; } to { opacity: 0; } }
+/* the dark screen dissolves while they travel, the glow a little earlier */
+html.intro-out .intro::after { opacity: 0; transition: opacity .7s ease-out; }
+html.intro-out .intro::before { opacity: 0; transition: opacity 1.1s cubic-bezier(.4, 0, .2, 1) .3s; }
+html.intro-out .intro { cursor: default; pointer-events: none; }
+/* the page underneath comes forward gently (transform and opacity only: no blur, which would cost frames) */
+html.intro-reveal main { animation: introSettle 1.6s cubic-bezier(.22, 1, .36, 1) .2s both; }
+@keyframes introSettle { from { scale: 1.03; opacity: .5; } to { scale: 1; opacity: 1; } }

@@ -543,7 +543,6 @@ main { position: relative; z-index: 2; }
 .lightbox__info h3 { font-family: var(--heading); font-weight: 400; font-size: clamp(17px, 1.8vw, 24px); line-height: 1.2; }
 .lightbox__sub { font-size: 13px; color: var(--white-dim); }
 .lightbox__pitch { grid-column: 1 / -1; margin-top: 8px; padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, .2); font-size: 13.5px; color: var(--white-dim); line-height: 1.6; }
-.lightbox__pitch.is-placeholder { font-style: italic; color: var(--white-mute); }
 @media (max-width: 760px) {
   .lightbox__wrap.is-vertical { flex-direction: column; }
   .lightbox__wrap.is-vertical .lightbox__frame { max-height: 60vh; width: auto; height: 60vh; }
