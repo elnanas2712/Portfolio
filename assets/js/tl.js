@@ -1,0 +1,141 @@
+/* Film-strip timeline (home and Work pages; turned on by body.fx-g fx-g-film in the HTML).
+   Each section is a frame on the strip; a selection frame and a playhead follow the scroll,
+   a timecode counts like an editing suite. Horizontal along the bottom on desktop,
+   vertical on the left on phones (see tl.css). On Work, the chapters come from the Work menu. */
+(function () {
+  var body = document.body, root = document.documentElement;
+  var FPS = 25, PX_PER_FRAME = 3;          // 3px of scroll = 1 frame of "film"
+  var NAMES = {
+    en: { hero: 'Intro', foot: 'End credits', play: 'Go to' },
+    fr: { hero: 'Intro', foot: 'Générique', play: 'Aller à' }
+  };
+
+  if (!body.classList.contains('fx-g')) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var tl = document.createElement('aside');
+  tl.className = 'tl';
+  tl.setAttribute('aria-label', 'Page timeline');
+  tl.innerHTML =
+    '<div class="tl__top"><i class="tl__rec"></i><span class="tl__tc">00:00:00:00</span></div>' +
+    '<div class="tl__body"><div class="tl__ruler"></div><div class="tl__strip"><div class="tl__track"></div></div><div class="tl__gate"><span class="tl__gname"></span></div><div class="tl__playhead"><b></b></div></div>' +
+    '<div class="tl__bottom"><span class="tl__v">V1</span><span class="tl__name"></span></div>';
+  body.appendChild(tl);
+  var track = tl.querySelector('.tl__track'), strip = tl.querySelector('.tl__strip');
+  var tc = tl.querySelector('.tl__tc'), nameEl = tl.querySelector('.tl__name');
+  var gate = tl.querySelector('.tl__gate'), gname = tl.querySelector('.tl__gname');
+
+  var clips = [], docH = 0;
+  function lang() { return root.lang === 'fr' ? 'fr' : 'en'; }
+  // A section that is one of the Work categories takes its name and number from the Work menu
+  function chapter(el) {
+    if (!el.id) return null;
+    var a = document.querySelector('.drop a[href$="#' + el.id + '"]');
+    if (!a) return null;
+    var num = a.querySelector('i'), name = a.querySelector('span');
+    return { num: num ? num.textContent.trim() : '', label: name ? name.textContent.trim() : '' };
+  }
+  function labelFor(el) {
+    var n = NAMES[lang()];
+    if (el.querySelector('blockquote') && !el.querySelector('h1, h2')) return '';
+    if (el.classList.contains('hero') || el.classList.contains('page-hero') || el.classList.contains('p-hero')) return n.hero;
+    if (el.tagName === 'FOOTER') return n.foot;
+    var lab = el.querySelector('.eyebrow, .clients-label, .label');
+    var h = el.querySelector('h1, h2');
+    var t = (lab && lab.textContent.trim()) || (h && h.textContent.trim()) || el.getAttribute('aria-label') || '';
+    return t.length > 26 ? t.slice(0, 24) + '…' : t;
+  }
+
+  function layout() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('main > section, footer'))
+      .filter(function (el) { return el.offsetHeight > 0 && !el.classList.contains('fx-words'); });
+    docH = root.scrollHeight;
+    active = -1;
+    track.innerHTML = '';
+    // sections with no name of their own (a quote, a decorative band) are folded into the clip before them
+    var parts = [];
+    els.forEach(function (el) {
+      var top = el.getBoundingClientRect().top + window.scrollY, h = el.offsetHeight;
+      var ch = chapter(el), label = ch ? ch.label : labelFor(el);
+      if (!label && parts.length) { parts[parts.length - 1].h = top + h - parts[parts.length - 1].top; return; }
+      parts.push({ el: el, top: top, h: h, label: label, num: ch ? ch.num : '' });
+    });
+    clips = parts.map(function (part, i) {
+      var el = part.el, top = part.top, h = part.h, label = part.label;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tl__clip' + (part.num ? ' is-chapter' : '');
+      // start and length along the strip: CSS reads them as top/height (vertical) or left/width (horizontal)
+      b.style.setProperty('--s', (top / docH * 100) + '%');
+      b.style.setProperty('--l', (h / docH * 100) + '%');
+      b.innerHTML = '<span class="tl__num">' + (part.num || '') + '</span><span class="tl__lbl">' + label + '</span>';
+      b.setAttribute('aria-label', NAMES[lang()].play + ' ' + label);
+      var img = el.querySelector('.hero__portrait img, .card img, .feature__media img, img[src$=".jpg"]');
+      if (img) b.style.setProperty('--img', 'url("' + (img.currentSrc || img.src) + '")');
+      b.addEventListener('click', function () { window.scrollTo({ top: Math.max(0, top - 60), behavior: reduce ? 'auto' : 'smooth' }); });
+      track.appendChild(b);
+      return { el: el, btn: b, top: top, h: h, label: label, num: part.num };
+    });
+  }
+
+  function fmt(f) {
+    var ff = f % FPS, s = Math.floor(f / FPS), ss = s % 60, mm = Math.floor(s / 60) % 60, hh = Math.floor(s / 3600);
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return p(hh) + ':' + p(mm) + ':' + p(ss) + ':' + p(ff);
+  }
+
+  // Show while scrolling, fade out after a moment of calm (stays while hovered)
+  var hideT = null, hovered = false, lastY = window.scrollY;
+  function wake() {
+    tl.classList.add('is-on');
+    clearTimeout(hideT);
+    hideT = setTimeout(function () { if (!hovered) tl.classList.remove('is-on'); }, 1800);
+  }
+  tl.addEventListener('mouseenter', function () { hovered = true; tl.classList.add('is-on'); });
+  tl.addEventListener('mouseleave', function () { hovered = false; wake(); });
+  // A hover zone along the left edge brings it back without scrolling
+  document.addEventListener('mousemove', function (e) { if ((e.clientX < 30 || e.clientY > window.innerHeight - 40) && window.scrollY > 40) wake(); }, { passive: true });
+
+  var active = -1;
+  function tick() {
+    if (!body.classList.contains('fx-g')) { requestAnimationFrame(tick); return; }
+    var y = window.scrollY, vh = window.innerHeight, max = Math.max(1, docH - vh);
+    if (Math.abs(root.scrollHeight - docH) > 4) layout();
+    var p = Math.min(Math.max(y / max, 0), 1);
+    var pos = y + vh * p;                            // the point of the page the playhead stands on
+    var rel = pos / docH;
+    if (Math.abs(y - lastY) > 1) { if (y > 40) wake(); lastY = y; }
+    if (y <= 40 && !hovered) tl.classList.remove('is-on');
+
+    tc.textContent = fmt(Math.round(y / PX_PER_FRAME));
+    tl.style.setProperty('--p', rel.toFixed(5));
+    tl.style.setProperty('--sy', (-y / 5).toFixed(1) + 'px');
+
+    var a = 0;
+    for (var i = 0; i < clips.length; i++) if (pos >= clips[i].top) a = i;
+    if (a !== active && clips[a]) {
+      if (clips[active]) clips[active].btn.classList.remove('is-active');
+      clips[a].btn.classList.add('is-active');
+      nameEl.textContent = clips[a].label;
+      gname.innerHTML = (clips[a].num ? '<i>' + clips[a].num + '</i>' : '') + clips[a].label;
+      gate.style.setProperty('--s', (clips[a].top / docH * 100) + '%');
+      gate.style.setProperty('--l', (clips[a].h / docH * 100) + '%');
+      active = a;
+    }
+    // progress inside the active clip fills it like a render bar
+    if (clips[a]) clips[a].btn.style.setProperty('--fill', Math.min(Math.max((pos - clips[a].top) / clips[a].h, 0), 1).toFixed(3));
+    for (var j = 0; j < clips.length; j++) {
+      if (j !== a) clips[j].btn.style.setProperty('--fill', j < a ? 1 : 0);
+      clips[j].btn.classList.toggle('is-past', j < a);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setTimeout(function () { layout(); active = -1; }, 30); });
+  });
+  layout();
+  requestAnimationFrame(tick);
+  window.fxTimeline = { layout: function () { setTimeout(function () { layout(); active = -1; }, 30); } };
+})();
