@@ -26,6 +26,29 @@
     });
   }
 
+  // Desktop "Work" dropdown: a click on Work opens or closes the list of sections (it no longer reloads the page)
+  document.querySelectorAll('.nav__drop').forEach(function (drop) {
+    var toggle = drop.querySelector('.nav__link');
+    function setOpen(on) {
+      drop.classList.toggle('open', on);
+      toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    setOpen(false);
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      setOpen(!drop.classList.contains('open'));
+    });
+    // Picking a section, clicking elsewhere, pressing Escape or tabbing away closes it
+    drop.querySelectorAll('.drop a').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('click', function (e) { if (!drop.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drop.classList.contains('open')) { setOpen(false); toggle.focus(); }
+    });
+    drop.addEventListener('focusout', function (e) { if (!drop.contains(e.relatedTarget)) setOpen(false); });
+  });
+
   // Bands ("Worked with" logos, equipment): auto-scroll, pause on hover, arrows at the edges
   document.querySelectorAll('[data-band]').forEach(function (band) {
     var track = band.querySelector('.clients-track');
