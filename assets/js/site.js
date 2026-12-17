@@ -279,6 +279,7 @@
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-yt], [data-embed]');
       if (!el) return;
+      wrapEl.classList.remove('is-post');
       e.preventDefault();
       var id = el.getAttribute('data-yt');
       // Instagram / TikTok cards give their full player URL in data-embed
@@ -307,13 +308,31 @@
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
+    // LinkedIn post: the real post, full screen; a click on it opens LinkedIn in a new tab
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-li]');
+      if (!el) return;
+      e.preventDefault();
+      var url = el.getAttribute('href');
+      var fr = document.documentElement.lang === 'fr';
+      wrapEl.classList.remove('is-photo');
+      wrapEl.classList.add('is-vertical', 'is-post');
+      frame.innerHTML = '<div class="li-post"><iframe src="' + el.getAttribute('data-li') + '" title="LinkedIn post" scrolling="no"></iframe></div>';
+      info.innerHTML =
+        '<span class="label">' + (fr ? 'Publication LinkedIn' : 'LinkedIn post') + '</span>' +
+        '<h3>' + (fr ? '2 Cas d\'Or à Montréal' : '2 Cas d\'Or in Montréal') + '</h3>' +
+        '<p class="lightbox__sub">' + text(el, '.li-card__meta') + '</p>' +
+        '<a class="btn btn--solid li-post__btn" href="' + url + '" target="_blank" rel="noopener"><span>' + (fr ? 'Voir sur LinkedIn' : 'View on LinkedIn') + '</span> <span aria-hidden="true">↗</span></a>';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
     // Photos: open full screen with the photo's info on the right
     function openPhoto(fig) {
       var img = fig.querySelector('img');
       var label = text(fig, '.card__info .label');
       var title = text(fig, '.card__info h3');
       var sub = text(fig, '.card__info p');
-      wrapEl.classList.remove('is-vertical');
+      wrapEl.classList.remove('is-vertical', 'is-post');
       wrapEl.classList.add('is-photo');
       frame.innerHTML = '<img src="' + img.getAttribute('src') + '" alt="' + (img.getAttribute('alt') || '') + '">';
       info.innerHTML =
