@@ -146,7 +146,7 @@
   }
 
   /* ---------- C. 3D cards ---------- */
-  var cards = on('fx-c3') ? Array.prototype.slice.call(document.querySelectorAll('.work-grid .card')) : [];
+  var cards = on('fx-c3') ? Array.prototype.slice.call(document.querySelectorAll('.work-grid .card, .masonry--cards .card, .m3d .card')) : [];
   if (hover) cards.forEach(function (c) {
     c.addEventListener('mousemove', function (e) {
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
