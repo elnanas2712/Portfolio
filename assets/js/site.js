@@ -256,6 +256,11 @@
     document.addEventListener('mouseover', function (e) {
       ring.classList.toggle('hover', !!e.target.closest('a, button, .card, .tile, input, textarea, select'));
     });
+    // A touch screen on a device that also has a mouse (tablet, touch laptop): hide it while a finger is used
+    window.addEventListener('pointerdown', function (e) {
+      document.documentElement.classList.toggle('touched', e.pointerType !== 'mouse');
+    }, { passive: true });
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') document.documentElement.classList.remove('touched'); }, { passive: true });
   }
 
   // Video lightbox (YouTube) with the project's title, thumbnail and pitch

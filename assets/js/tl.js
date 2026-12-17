@@ -71,7 +71,10 @@
       b.setAttribute('aria-label', NAMES[lang()].play + ' ' + label);
       var img = el.querySelector('.hero__portrait img, .card img, .feature__media img, img[src$=".jpg"]');
       if (img) b.style.setProperty('--img', 'url("' + (img.currentSrc || img.src) + '")');
-      b.addEventListener('click', function () { window.scrollTo({ top: Math.max(0, top - 60), behavior: reduce ? 'auto' : 'smooth' }); });
+      b.addEventListener('click', function (e) {
+        if (dragged) { e.preventDefault(); return; }   // the end of a drag is not a click
+        window.scrollTo({ top: Math.max(0, top - 60), behavior: reduce ? 'auto' : 'smooth' });
+      });
       track.appendChild(b);
       return { el: el, btn: b, top: top, h: h, label: label, num: part.num };
     });
@@ -85,15 +88,53 @@
 
   // Show while scrolling, fade out after a moment of calm (stays while hovered)
   var hideT = null, hovered = false, lastY = window.scrollY;
+  var touchUI = window.matchMedia('(hover: none)').matches;
   function wake() {
     tl.classList.add('is-on');
     clearTimeout(hideT);
-    hideT = setTimeout(function () { if (!hovered) tl.classList.remove('is-on'); }, 1800);
+    // a finger needs a little longer to reach the strip than a mouse
+    hideT = setTimeout(function () { if (!hovered) tl.classList.remove('is-on'); }, touchUI ? 3000 : 1800);
   }
   tl.addEventListener('mouseenter', function () { hovered = true; tl.classList.add('is-on'); });
   tl.addEventListener('mouseleave', function () { hovered = false; wake(); });
+
+  // Scrub: press on the strip and drag, the page follows like a scrollbar handle.
+  // Along the strip from left to right (desktop) or top to bottom (phones), start = top of the page, end = bottom.
+  var stripBody = tl.querySelector('.tl__body'), drag = null, dragged = false;
+  function horizontal() { return getComputedStyle(tl).flexDirection === 'row'; }
+  function scrubTo(e) {
+    var r = stripBody.getBoundingClientRect(), f = horizontal()
+      ? (e.clientX - r.left) / r.width
+      : (e.clientY - r.top) / r.height;
+    f = Math.min(Math.max(f, 0), 1);
+    var max = Math.max(0, root.scrollHeight - window.innerHeight);
+    window.scrollTo({ top: f * max, behavior: 'instant' });
+  }
+  stripBody.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    dragged = false;
+    hovered = true; tl.classList.add('is-on', 'is-scrubbing');
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!dragged && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 5) return;
+    if (!dragged) { dragged = true; try { stripBody.setPointerCapture(e.pointerId); } catch (err) {} }
+    e.preventDefault();
+    scrubTo(e);
+  }, { passive: false });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    drag = null;
+    tl.classList.remove('is-scrubbing');
+    if (e && e.pointerType !== 'mouse') hovered = false;   // a finger leaves no hover behind
+    wake();
+    setTimeout(function () { dragged = false; }, 0);      // let the click that follows see the drag
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   // A hover zone along the left edge brings it back without scrolling
-  document.addEventListener('mousemove', function (e) { if ((e.clientX < 30 || e.clientY > window.innerHeight - 40) && window.scrollY > 40) wake(); }, { passive: true });
+  document.addEventListener('mousemove', function (e) { if (window.scrollY > 40 && (horizontal() ? e.clientY > window.innerHeight - 110 : e.clientX < 70)) wake(); }, { passive: true });
 
   var active = -1;
   function tick() {
