@@ -38,7 +38,7 @@ body {
 }
 ::selection { background: var(--peach); color: var(--ink); }
 a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 em { font-style: italic; color: var(--peach); }
 
 /* ---------- shared atoms ---------- */
@@ -410,8 +410,9 @@ main { position: relative; z-index: 2; }
 .drop a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; font-family: var(--heading); font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--white-dim); transition: .25s var(--ease); }
 .drop a i { font-style: normal; color: var(--peach); font-size: 9px; letter-spacing: .1em; opacity: .8; }
 .drop a:hover { background: var(--peach-soft); color: var(--white); padding-left: 18px; }
-.nav__drop:hover .drop, .nav__drop:focus-within .drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.nav__drop:hover .caret, .nav__drop:focus-within .caret { transform: translateY(1px) rotate(225deg); }
+/* Opens on click (see site.js), not on hover */
+.nav__drop.open .drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav__drop.open .caret { transform: translateY(1px) rotate(225deg); }
 
 /* ---------- Language switch ---------- */
 .lang { display: inline-flex; align-items: center; padding: 3px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 30px; }
