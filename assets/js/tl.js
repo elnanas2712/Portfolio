@@ -88,13 +88,30 @@
 
   // Show while scrolling, fade out after a moment of calm (stays while hovered)
   var hideT = null, hovered = false, lastY = window.scrollY;
-  var touchUI = window.matchMedia('(hover: none)').matches;
+  var mobileMQ = window.matchMedia('(hover: none), (max-width: 820px)');
+  var quietUntil = 0, bandHold = false;
   function wake() {
+    if (bandHold || performance.now() < quietUntil) return;
     tl.classList.add('is-on');
     clearTimeout(hideT);
-    // a finger needs a little longer to reach the strip than a mouse
-    hideT = setTimeout(function () { if (!hovered) tl.classList.remove('is-on'); }, touchUI ? 3000 : 1800);
+    // on phones it steps aside quickly once the scroll stops
+    hideT = setTimeout(function () { if (!hovered) tl.classList.remove('is-on'); }, mobileMQ.matches ? 900 : 1800);
   }
+  function hideNow() {
+    clearTimeout(hideT);
+    hovered = false;
+    tl.classList.remove('is-on');
+    quietUntil = performance.now() + 300;   // the tap itself may nudge the page: don't bring it straight back
+  }
+  // Phones: a tap anywhere else on the screen hides it at once, and so does swiping the clients band
+  window.addEventListener('pointerdown', function (e) {
+    if (!mobileMQ.matches || tl.contains(e.target)) return;
+    if (e.target.closest('[data-band]')) bandHold = true;
+    hideNow();
+  }, true);
+  function releaseBand() { if (bandHold) { bandHold = false; quietUntil = performance.now() + 300; } }
+  window.addEventListener('pointerup', releaseBand, true);
+  window.addEventListener('pointercancel', releaseBand, true);
   tl.addEventListener('mouseenter', function () { hovered = true; tl.classList.add('is-on'); });
   tl.addEventListener('mouseleave', function () { hovered = false; wake(); });
 
