@@ -1,0 +1,148 @@
+/* =====================================================================
+   Film-strip timeline (home + Work). body.fx-g turns it on,
+   body.fx-g-film gives it the film-strip look: the strip stays still and a
+   selection frame travels down it, one clip (chapter) at a time.
+   ===================================================================== */
+.tl { display: none; }
+body.fx-g .tl {
+  display: flex; flex-direction: column; gap: 10px;
+  position: fixed; left: clamp(14px, 1.8vw, 30px); top: 50%; z-index: 120;
+  height: min(62vh, 540px); width: 34px;
+  transform: translate(-22px, -50%); opacity: 0; pointer-events: none;
+  transition: opacity .5s var(--ease), transform .6s var(--ease);
+  font-family: var(--heading);
+}
+body.fx-g .tl.is-on { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+body.fx-g .tl::before { content: ""; position: absolute; inset: -12px -10px -10px -10px; z-index: -1; border-radius: 12px;
+  background: rgba(2, 22, 27, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .07); }
+
+/* timecode + rec */
+.tl__top { position: relative; height: 14px; width: 120px; }
+.tl__top > * { position: absolute; left: 0; top: 0; }
+.tl__rec { width: 7px; height: 7px; top: 3px; border-radius: 50%; background: var(--peach); box-shadow: 0 0 10px var(--peach-glow); animation: tlrec 1.4s steps(2, jump-none) infinite; }
+@keyframes tlrec { 50% { opacity: .2; } }
+.tl__tc { left: 14px !important; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; letter-spacing: .06em; color: var(--white); white-space: nowrap; margin-top: -1px; font-variant-numeric: tabular-nums; }
+
+/* body: ruler + strip + gate + playhead */
+.tl__body { position: relative; flex: 1; display: flex; gap: 4px; }
+.tl__ruler { width: 8px; flex: none;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .45) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .18) 0 1px, transparent 1px 6px);
+  background-size: 8px 30px, 4px 6px; background-repeat: repeat-y; background-position: 0 var(--sy, 0), 4px var(--sy, 0);
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.tl__strip { position: relative; width: 20px; flex: none; }
+.tl__track { position: absolute; inset: 0; }
+
+.tl__clip { position: absolute; left: 0; right: 0; top: var(--s, 0); height: var(--l, 0); padding: 0; margin: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: 3px; background: rgba(2, 28, 34, .7);
+  box-shadow: inset 0 0 0 1px rgba(2, 28, 34, .9);
+  transition: border-color .35s var(--ease), background .35s var(--ease), filter .5s var(--ease); }
+.tl__clip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fill, 0) * 100%); border-radius: 2px;
+  background: linear-gradient(180deg, rgba(250, 145, 52, .15), rgba(250, 145, 52, .55)); }
+.tl__clip:hover { border-color: rgba(255, 255, 255, .55); }
+.tl__clip.is-active { border-color: var(--peach); }
+.tl__num { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font-size: 7px; letter-spacing: .05em; color: var(--white-mute); }
+.tl__clip.is-active .tl__num { color: var(--white); }
+.tl__lbl { position: absolute; left: calc(100% + 16px); top: 50%; transform: translate(-6px, -50%); white-space: nowrap;
+  font-size: 9px; letter-spacing: .26em; text-transform: uppercase; color: var(--white-dim);
+  padding: 5px 9px; border-radius: 5px; background: rgba(2, 22, 27, .82); border: 1px solid rgba(255, 255, 255, .08);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity .35s var(--ease), transform .35s var(--ease); pointer-events: none; }
+.tl__clip.is-active .tl__lbl { opacity: 1; transform: translate(0, -50%); color: var(--peach); border-color: rgba(250, 145, 52, .45); top: calc(var(--fill, .5) * 100%); }
+.tl:hover .tl__lbl { opacity: .6; transform: translate(0, -50%); }
+.tl:hover .tl__clip:hover .tl__lbl, .tl:hover .tl__clip.is-active .tl__lbl { opacity: 1; }
+
+.tl__playhead { position: absolute; left: -4px; width: 46px; top: calc(var(--p, 0) * 100%); height: 1px; background: var(--peach);
+  box-shadow: 0 0 8px var(--peach-glow); pointer-events: none; z-index: 3; }
+.tl__playhead b { position: absolute; left: -2px; top: -5px; border: 5px solid transparent; border-left: 7px solid var(--peach); }
+.tl__gate { display: none; }
+
+.tl__bottom { height: 14px; font-size: 8px; letter-spacing: .3em; color: var(--white-mute); }
+.tl__name { display: none; }
+
+/* ---------- film look: still strip, a selection frame travels down it ---------- */
+body.fx-g-film .tl { width: 40px; }
+body.fx-g-film .tl__ruler { display: none; }
+body.fx-g-film .tl__strip { width: 40px; border-radius: 4px; background: #050d0f; }
+body.fx-g-film .tl__strip::before, body.fx-g-film .tl__strip::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 3px, rgba(255, 255, 255, .5) 3px 7px, transparent 7px 11px); }
+body.fx-g-film .tl__strip::before { left: 2px; }
+body.fx-g-film .tl__strip::after { right: 2px; }
+body.fx-g-film .tl__clip { left: 9px; right: 9px; border-radius: 2px; border: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .8);
+  background: #0d1a1d var(--img, linear-gradient(160deg, #0a4450, #021c22)) center / cover;
+  filter: grayscale(1) brightness(.5) sepia(.3); }
+body.fx-g-film .tl__clip + .tl__clip { border-top: 2px solid #050d0f; }
+body.fx-g-film .tl__clip::before { display: none; }
+body.fx-g-film .tl__clip:hover { filter: grayscale(.4) brightness(.8); }
+body.fx-g-film .tl__clip.is-active { filter: none; }
+/* clips already played stay a little lit, the ones to come stay dark */
+body.fx-g-film .tl__clip.is-past { filter: grayscale(.6) brightness(.7) sepia(.4); }
+body.fx-g-film .tl__num { top: 3px; font-size: 7px; color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+body.fx-g-film .tl__clip.is-active .tl__lbl { display: none; }
+body.fx-g-film .tl__lbl { left: calc(100% + 26px); }
+
+/* the selection frame wraps the current chapter and slides to the next one */
+body.fx-g-film .tl__gate { display: block; position: absolute; left: -4px; width: 48px; top: var(--s, 0); height: var(--l, 0); z-index: 2; pointer-events: none;
+  border: 1.5px solid var(--peach); border-radius: 5px; box-shadow: 0 0 14px var(--peach-glow), inset 0 0 10px rgba(250, 145, 52, .25);
+  transition: top .6s var(--ease), height .6s var(--ease); }
+body.fx-g-film .tl__gate::before, body.fx-g-film .tl__gate::after { content: ""; position: absolute; left: 50%; width: 10px; margin-left: -5px; height: 3px; background: var(--peach); border-radius: 2px; }
+body.fx-g-film .tl__gate::before { top: -2px; }
+body.fx-g-film .tl__gate::after { bottom: -2px; }
+.tl__gname { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  font-size: 9px; letter-spacing: .26em; text-transform: uppercase; color: var(--peach);
+  padding: 5px 9px; border-radius: 5px; background: rgba(2, 22, 27, .85); border: 1px solid rgba(250, 145, 52, .45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.tl__gname i { font-style: normal; color: var(--white-mute); margin-right: 8px; }
+/* the playhead runs inside the frame, top to bottom of the chapter */
+body.fx-g-film .tl__playhead { left: 4px; width: 32px; opacity: .9; }
+body.fx-g-film .tl__playhead b { left: -9px; }
+
+@media (max-width: 820px) {
+  body.fx-g .tl { left: 6px; height: 50vh; }
+  .tl__ruler, .tl__tc, .tl__num { display: none; }
+  .tl__strip { width: 12px; }
+  .tl__lbl, .tl__gname { font-size: 8px; padding: 4px 7px; }
+  body.fx-g-film .tl, body.fx-g-film .tl__strip { width: 26px; }
+  body.fx-g-film .tl__clip { left: 7px; right: 7px; }
+  body.fx-g-film .tl__gate { width: 32px; }
+  body.fx-g-film .tl__playhead { width: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl__rec { animation: none; } body.fx-g .tl, body.fx-g .tl__gate, .tl__lbl, .tl__clip { transition: none !important; } }
+
+/* =====================================================================
+   Desktop: the film strip lies horizontally along the bottom of the screen.
+   The selection frame and the playhead travel from left to right.
+   (Phones keep the vertical strip on the left.)
+   ===================================================================== */
+@media (min-width: 821px) {
+  body.fx-g-film .tl { left: 50%; top: auto; bottom: 20px; width: min(60vw, 860px); height: 54px;
+    flex-direction: row; align-items: center; gap: 14px; transform: translate(-50%, 30px); }
+  body.fx-g-film .tl.is-on { transform: translate(-50%, 0); }
+  body.fx-g-film .tl::before { inset: -10px -14px; }
+  body.fx-g-film .tl__top { flex: none; width: 96px; }
+  body.fx-g-film .tl__body { flex: 1; height: 100%; }
+  body.fx-g-film .tl__strip { width: 100%; height: 100%; }
+  body.fx-g-film .tl__strip::before, body.fx-g-film .tl__strip::after { left: 0; right: 0; width: auto; top: 2px; bottom: auto; height: 5px;
+    background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(255, 255, 255, .5) 3px 7px, transparent 7px 11px); }
+  body.fx-g-film .tl__strip::after { top: auto; bottom: 2px; }
+  body.fx-g-film .tl__clip { top: 9px; bottom: 9px; height: auto; left: var(--s, 0); width: var(--l, 0); right: auto; }
+  body.fx-g-film .tl__clip + .tl__clip { border-top: 0; border-left: 2px solid #050d0f; }
+  body.fx-g-film .tl__num { left: 4px; top: 3px; transform: none; }
+  body.fx-g-film .tl__lbl { left: 50%; top: auto; bottom: calc(100% + 24px); transform: translate(-50%, 6px); }
+  body.fx-g-film .tl:hover .tl__lbl { transform: translate(-50%, 0); }
+  body.fx-g-film .tl:hover .tl__clip:not(:hover) .tl__lbl { opacity: 0; }
+
+  body.fx-g-film .tl__gate { top: -4px; bottom: -4px; height: auto; left: var(--s, 0); width: var(--l, 0); transition: left .6s var(--ease), width .6s var(--ease); }
+  body.fx-g-film .tl__gate::before, body.fx-g-film .tl__gate::after { top: 50%; left: -2px; width: 3px; height: 12px; margin: -6px 0 0; }
+  body.fx-g-film .tl__gate::after { left: auto; right: -2px; bottom: auto; }
+  body.fx-g-film .tl__gname { left: 50%; top: auto; bottom: calc(100% + 12px); transform: translateX(-50%); }
+
+  body.fx-g-film .tl__playhead { top: -4px; bottom: -4px; height: auto; width: 1px; left: calc(var(--p, 0) * 100%); }
+  body.fx-g-film .tl__playhead b { left: -5px; top: -7px; border: 5px solid transparent; border-top: 7px solid var(--peach); border-bottom: 0; }
+  body.fx-g-film .tl__bottom { flex: none; height: auto; }
+}
+
+/* keyboard users: tabbing into the strip shows it */
+body.fx-g .tl:focus-within { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+@media (min-width: 821px) { body.fx-g-film .tl:focus-within { transform: translate(-50%, 0); } }
