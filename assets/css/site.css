@@ -87,7 +87,9 @@ em { font-style: italic; color: var(--peach); }
   transition: width .3s var(--ease), height .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
 }
 #cursor-ring.hover { width: 58px; height: 58px; border-color: var(--peach); background: var(--peach-soft); }
-@media (hover: none), (pointer: coarse) { #cursor-dot, #cursor-ring { display: none; } }
+/* never on the phone layout (narrow window, or a touch screen), nor once a finger has touched the screen */
+@media (hover: none), (pointer: coarse), (max-width: 820px) { #cursor-dot, #cursor-ring { display: none; } }
+html.touched #cursor-dot, html.touched #cursor-ring { display: none; }
 
 /* ---------- nav ---------- */
 .nav {
