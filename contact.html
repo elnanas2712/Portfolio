@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=39">
+  <link rel="stylesheet" href="assets/css/site.css?v=40">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -61,8 +61,10 @@
             <div class="eyebrow label reveal" data-fr="Lancer un projet">Start a project</div>
             <h2 class="h-md reveal d1" data-fr="Racontez-moi <em>votre histoire.</em>">Tell me about <em>your story.</em></h2>
           </div>
-          <div class="form-msg" role="status" data-fr="Votre application e-mail devrait s'ouvrir avec votre message prêt. Sinon, écrivez à elwadi.nancy@gmail.com.">Your email app should open with your message ready. If it doesn't, write to elwadi.nancy@gmail.com.</div>
-          <form id="contact-form" class="reveal d2">
+          <div class="form-msg" role="alert" data-fr="Votre message n'a pas pu être envoyé. Réessayez, ou écrivez-moi à <a href=&quot;mailto:elwadi.nancy@gmail.com&quot;>elwadi.nancy@gmail.com</a>. Votre texte est toujours là.">Your message couldn't be sent. Please try again, or write to me at <a href="mailto:elwadi.nancy@gmail.com">elwadi.nancy@gmail.com</a>. Your text is still here.</div>
+          <!-- data-key: the Web3Forms access key (public by design); it delivers the form to Nancy's mailbox -->
+          <form id="contact-form" class="reveal d2" data-key="c60125fb-e4ea-4d24-8d8b-fdbc51db2ce9">
+            <input class="ct-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field"><label class="flabel" for="company" data-fr="Entreprise">Company</label><input id="company" name="company" type="text" placeholder="Studio, brand or agency (optional)" data-fr-placeholder="Studio, marque ou agence (facultatif)" autocomplete="organization"></div>
             <div class="field-row">
               <div class="field"><label class="flabel" for="first" data-fr="Prénom">First name</label><input id="first" name="first" type="text" required autocomplete="given-name"></div>
@@ -78,37 +80,50 @@
             </div>
             <div class="field"><label class="flabel" for="message">Message</label><textarea id="message" name="message" required placeholder="Dates, location, what you have in mind…" data-fr-placeholder="Dates, lieu, ce que vous avez en tête…"></textarea></div>
             <div class="ct-submit">
-              <button class="btn btn--solid" type="submit"><span data-fr="Envoyer le message">Send message</span> <span aria-hidden="true">→</span></button>
-              <p class="ct-note" data-fr="Ouvre votre application e-mail avec le message prêt à envoyer.">Opens your email app with the message ready to send.</p>
+              <button class="btn btn--solid" type="submit"><span class="ct-idle" data-fr="Envoyer le message">Send message</span><span class="ct-busy" data-fr="Envoi en cours…">Sending…</span> <span aria-hidden="true">→</span></button>
+              <details class="ct-priv">
+                <summary><span data-fr="Uniquement pour vous répondre.">Only used to reply to you.</span> <u data-fr="Confidentialité">Privacy</u></summary>
+                <p data-fr="Vos informations me servent uniquement à répondre à votre message. Il m'est transmis par e-mail via un service de formulaire, Web3Forms. Pour faire supprimer vos informations, écrivez-moi à elwadi.nancy@gmail.com.">I only use your details to answer your message. It reaches me by email through a form service, Web3Forms. To have your details deleted, write to me at elwadi.nancy@gmail.com.</p>
+              </details>
             </div>
           </form>
         </div>
         <aside class="ct-side reveal d2">
           <span class="label" data-fr="Me joindre directement">Reach out directly</span>
           <div class="side-rows">
-            <a class="side-row" href="mailto:elwadi.nancy@gmail.com">
+            <a class="side-row" data-copy="elwadi.nancy@gmail.com" href="mailto:elwadi.nancy@gmail.com">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-              <span class="sr-txt"><span class="sr-k">Email</span><span class="sr-v">elwadi.nancy@gmail.com</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k">Email</span><span class="sr-v">elwadi.nancy@gmail.com</span></span><span class="sr-go"><span class="sr-do" data-fr="Écrire">Write</span><span class="sr-ok" aria-hidden="true" data-fr="Copié ✓">Copied ✓</span></span>
             </a>
-            <a class="side-row" href="tel:+33610361611">
+            <a class="side-row" data-copy="+33610361611" href="tel:+33610361611">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></span>
-              <span class="sr-txt"><span class="sr-k" data-fr="Téléphone · France">Phone · France</span><span class="sr-v">+33 6 10 36 16 11</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k" data-fr="Téléphone · France">Phone · France</span><span class="sr-v">+33 6 10 36 16 11</span></span><span class="sr-go"><span class="sr-do" data-fr="Appeler">Call</span><span class="sr-ok" aria-hidden="true" data-fr="Copié ✓">Copied ✓</span></span>
             </a>
-            <a class="side-row" href="tel:+96170951646">
+            <a class="side-row" data-copy="+96170951646" href="tel:+96170951646">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></span>
-              <span class="sr-txt"><span class="sr-k" data-fr="Téléphone · Liban">Phone · Lebanon</span><span class="sr-v">+961 70 95 16 46</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k" data-fr="Téléphone · Liban">Phone · Lebanon</span><span class="sr-v">+961 70 95 16 46</span></span><span class="sr-go"><span class="sr-do" data-fr="Appeler">Call</span><span class="sr-ok" aria-hidden="true" data-fr="Copié ✓">Copied ✓</span></span>
             </a>
             <a class="side-row" href="https://www.linkedin.com/in/nancy-el-wadi-bb336426a/" target="_blank" rel="noopener">
               <span class="sr-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span>
-              <span class="sr-txt"><span class="sr-k">LinkedIn</span><span class="sr-v">Nancy EL WADI</span></span><span class="sr-go">→</span>
+              <span class="sr-txt"><span class="sr-k">LinkedIn</span><span class="sr-v">Nancy EL WADI</span></span><span class="sr-go"><span class="sr-do" data-fr="Voir ↗">View ↗</span></span>
             </a>
           </div>
           <div class="loc-head"><span class="label" data-fr="Où je suis basée">Where I'm based</span></div>
           <div class="loc-grid">
             <div class="loc-card"><span class="lc-k">Base 01</span><div class="lc-city">Paris</div><div class="lc-area">Villemomble, Île-de-France</div><div class="lc-country">France</div></div>
-            <div class="loc-card"><span class="lc-k" data-fr="Partout ailleurs">Everywhere else</span><div class="lc-city" data-fr="Monde entier">Worldwide</div><div class="lc-area" data-fr="Disponible pour tournages &amp; productions">Available for shoots &amp; productions</div><div class="lc-country">Riyadh · Dubai · Amsterdam · London</div></div>
+            <div class="loc-card"><span class="lc-k" data-fr="Partout ailleurs">Everywhere else</span><div class="lc-city" data-fr="Monde entier">Worldwide</div><div class="lc-area" data-fr="Disponible pour tournages &amp; productions">Available for shoots &amp; productions</div><div class="lc-country"><span data-fr="Beyrouth · Émirats · Riyad · Qatar · Londres">Beirut · UAE · Riyadh · Qatar · London</span></div></div>
           </div>
         </aside>
+      </div>
+      <!-- Takes the form's place once the message has left: the visitor's own words, as a quote -->
+      <div class="ct-thanks" hidden tabindex="-1" role="status">
+        <i class="ct-c c1"></i><i class="ct-c c2"></i><i class="ct-c c3"></i><i class="ct-c c4"></i>
+        <div class="ct-t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3.1 3.1 6-6.6"/></svg><span data-fr="Message envoyé">Message sent</span></div>
+        <blockquote class="ct-quote"></blockquote>
+        <div class="ct-by"></div>
+        <h2 class="ct-t2" data-fr="Merci pour votre message.">Thank you for your message.</h2>
+        <p class="ct-t3"><span data-fr="Je vous réponds très vite à">I'll get back to you shortly at</span> <strong class="ct-mail"></strong></p>
+        <button class="btn btn--ghost ct-t4" type="button" data-fr="Écrire un autre message">Write another message</button>
       </div>
       <div class="ct-close reveal">
         <p data-fr="Basée à Paris · Projets dans le monde entier · <span class=&quot;accent&quot;>car l'amour du récit ne connaît pas de limites.</span>">Based in Paris · Working worldwide · <span class="accent">for the love of storytelling knows no bounds.</span></p>
@@ -139,6 +154,6 @@
     </div>
     <div class="foot__legal"><span data-fr="© <span data-year>2026</span> Nancy EL WADI. Tous droits réservés.">© <span data-year>2026</span> Nancy EL WADI. All rights reserved.</span><span data-fr="Droits d'auteur et de publication réservés aux studios">Copyrights &amp; publishing rights reserved for studios</span></div>
   </footer>
-  <script src="assets/js/site.js?v=17"></script>
+  <script src="assets/js/site.js?v=18"></script>
 </body>
 </html>
