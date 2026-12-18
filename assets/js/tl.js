@@ -105,16 +105,15 @@
   var hideT = null, hovered = false, lastY = window.scrollY;
   var mobileMQ = window.matchMedia('(hover: none), (max-width: 820px)');
   var quietUntil = 0, bandHold = false, touching = false;
-  // on phones it steps aside 0.6 s after the page has come to rest (finger lifted, glide over)
+  // on phones it stays 2.5 s after the page has come to rest (finger lifted, glide over): time to reach for it
   function scheduleHide() {
     clearTimeout(hideT);
-    hideT = setTimeout(function () { if (drag) { scheduleHide(); return; } if (!hovered && !touching) tl.classList.remove('is-on'); }, mobileMQ.matches ? 600 : 1800);
+    hideT = setTimeout(function () { if (drag) { scheduleHide(); return; } if (!hovered && !touching) tl.classList.remove('is-on'); }, mobileMQ.matches ? 2500 : 1800);
   }
-  // Home: the portrait plays first. The band waits until the page itself starts to move (computer), or until the
-  // picture has left the screen (phones, where the band would sit on top of it).
+  // Home: the portrait plays first. The band waits until the page itself starts to move.
   var pinned = document.querySelector('.hero-pin');
   function quietTop() {
-    var v = pinned && parseFloat(pinned.getAttribute(mobileMQ.matches ? 'data-gone' : 'data-moves'));
+    var v = pinned && parseFloat(pinned.getAttribute('data-moves'));
     return Math.max(40, v || 0);
   }
   function wake() {
@@ -135,11 +134,20 @@
     if (e.target.closest && e.target.closest('[data-band]')) { bandHold = true; hideNow(); return; }
     touching = true;
     clearTimeout(hideT);
+    var t = e.touches[0]; tap = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, at: performance.now(), el: e.target } : null;
   }, { passive: true, capture: true });
-  function touchEnd() {
+  // a simple tap on the page (not on a link or a button) brings the band back
+  var tap = null;
+  function tapped(e) {
+    var t = tap, c = e.changedTouches && e.changedTouches[0]; tap = null;
+    if (!t || e.type !== 'touchend' || !c || performance.now() - t.at > 500 || Math.abs(c.clientX - t.x) + Math.abs(c.clientY - t.y) > 12) return false;
+    return window.scrollY > quietTop() && !(t.el.closest && t.el.closest('a, button, input, textarea, select, label, iframe, video, [role="button"], .nav, .lightbox, .pgal'));
+  }
+  function touchEnd(e) {
     if (bandHold) { bandHold = false; quietUntil = performance.now() + 300; }
     if (!touching) return;
     touching = false;
+    if (tapped(e)) wake();
     if (tl.classList.contains('is-on')) scheduleHide();
   }
   window.addEventListener('touchend', touchEnd, { passive: true, capture: true });
@@ -191,12 +199,21 @@
   }, { passive: false });
   // a finger anywhere else on the page stops a glide that is still settling
   window.addEventListener('touchstart', function (e) { if (!tl.contains(e.target)) target = null; }, { passive: true, capture: true });
+  // a finger is wider than the strip: a touch just beside a frame counts for that frame
+  function clipAt(e) {
+    var h = horizontal();
+    for (var i = 0; i < clips.length; i++) {
+      var r = clips[i].btn.getBoundingClientRect();
+      if (h ? e.clientX >= r.left && e.clientX < r.right : e.clientY >= r.top && e.clientY < r.bottom) return clips[i].btn;
+    }
+    return null;
+  }
   tl.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || drag) return;
     if (e.pointerType === 'mouse' && !stripBody.contains(e.target)) return;
     target = null;
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId, max: Math.max(0, root.scrollHeight - window.innerHeight),
-      clip: e.target.closest('.tl__clip') };
+      clip: e.target.closest('.tl__clip') || (e.pointerType !== 'mouse' ? clipAt(e) : null) };
     dragged = false;
     hovered = true; tl.classList.add('is-on', 'is-scrubbing');
   });
@@ -215,7 +232,7 @@
     if (touch) hovered = false;   // a finger leaves no hover behind
     wake();
     // taking the touch also cancels the phone's own click, so a simple tap on a frame is passed on here
-    if (touch && owned && !dragged && clip && e && e.type === 'pointerup') clip.click();
+    if (touch && !dragged && clip && e && e.type === 'pointerup') clip.click();
     owned = false;
     setTimeout(function () { dragged = false; }, 0);      // let the click that follows see the drag
   }
@@ -233,7 +250,10 @@
     var pos = y + vh * p;                            // the point of the page the playhead stands on
     var rel = pos / docH;
     if (Math.abs(y - lastY) > 1) { if (y > quiet) wake(); lastY = y; }
-    if (y <= quiet && !drag && (quiet > 40 || !hovered)) { hovered = false; tl.classList.remove('is-on'); }
+    if (y <= quiet && !drag && (quiet > 40 || !hovered)) {
+      hovered = false; tl.classList.remove('is-on');
+      if (quiet > 40 && active !== -1) { requestAnimationFrame(tick); return; }   // out of sight: nothing to update
+    }
 
     tc.textContent = fmt(Math.round(y / PX_PER_FRAME));
     tl.style.setProperty('--p', rel.toFixed(5));
@@ -259,7 +279,9 @@
     requestAnimationFrame(tick);
   }
 
-  window.addEventListener('resize', layout);
+  // on phones the address bar folding away also fires resize, several times, right as the first scroll starts
+  var layW = window.innerWidth;
+  window.addEventListener('resize', function () { if (mobileMQ.matches && window.innerWidth === layW) return; layW = window.innerWidth; layout(); });
   window.addEventListener('load', layout);
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { setTimeout(function () { layout(); active = -1; }, 30); });

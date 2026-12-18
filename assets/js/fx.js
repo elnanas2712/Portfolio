@@ -178,13 +178,19 @@
   var sections = on('fx-e') ? Array.prototype.slice.call(document.querySelectorAll('main > section:not(.hero)')) : [];
 
   /* ---------- one frame loop for all of them ---------- */
+  // written only when it changes: on a phone every write makes the whole hero restyle
+  var heroNow = {}, heroH = hero ? hero.offsetHeight : 1;
+  if (hero && 'ResizeObserver' in window) new ResizeObserver(function () { heroH = hero.offsetHeight || 1; }).observe(hero);
+  function heroSet(k, v) { if (heroNow[k] !== v) { heroNow[k] = v; hero.style.setProperty(k, v); } }
   function tick() {
     var y = window.scrollY;
 
     if (hero && on('fx-a')) {
-      hero.style.setProperty('--hp', clamp((y - (hero.parentNode.offsetHeight > hero.offsetHeight + 2 && hero.parentNode.classList.contains('hero-pin') ? hero.parentNode.offsetHeight - hero.offsetHeight : 0)) / hero.offsetHeight, 0, 1).toFixed(4));
-      hero.style.setProperty('--mx', (mx / window.innerWidth - .5).toFixed(3));
-      hero.style.setProperty('--my', (my / vh - .5).toFixed(3));
+      // the home hero is held in place first (portrait.js): it only starts to leave after that
+      var pinned = hero.parentNode.classList.contains('hero-pin') ? +hero.parentNode.getAttribute('data-moves') || 0 : 0;
+      heroSet('--hp', clamp((y - pinned) / heroH, 0, 1).toFixed(4));
+      heroSet('--mx', (mx / window.innerWidth - .5).toFixed(3));
+      heroSet('--my', (my / vh - .5).toFixed(3));
     }
 
     wordTargets.forEach(function (el) {
