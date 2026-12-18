@@ -888,3 +888,14 @@ html[lang="fr"] .ct-quote::before { content: "\00AB"; font-size: 1.7em; top: -.2
 @keyframes ctGlow { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes ctCorner { from { opacity: 0; transform: translate(var(--cx), var(--cy)); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ct-thanks, .ct-thanks *, .ct-thanks::before, .ct-quote::before, .ct-quote::after { animation: none !important; } .ct-t1 circle, .ct-t1 path { stroke-dashoffset: 0; } .ct-grid { transition: none; } }
+
+/* ---------- home portrait: photo → quads + pixels on scroll (portrait.js) ---------- */
+.hero-pin{position:relative}.hero-pin .hero{position:sticky;isolation:isolate}
+.hero__back{position:absolute;z-index:0;left:-4%;top:0;bottom:0;width:72%;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 62%,transparent),linear-gradient(0deg,transparent,#000 24%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero__back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;opacity:.22}
+body.fx-a .hero__back{opacity:0}body.fx-a.fx-go .hero__back{opacity:1;transition:opacity 2s .6s}
+.hero__fx{position:absolute;max-width:none;pointer-events:none}
+.hero__portrait::before{border-color:rgba(250,145,52,calc(.55*var(--out,1)))!important}
+@media(max-width:900px){.hero__back{left:0;width:100%;bottom:auto;height:min(64svh,560px)}.hero .hero__portrait{z-index:1}}
+/* the glow drifts with the mouse: it reaches past the edges so its border never shows */
+.hero__glow { inset: -20px; }
