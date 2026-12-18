@@ -1,7 +1,7 @@
 /* Film-strip timeline (home, Work and About; turned on by body.fx-g fx-g-film in the HTML).
    Each section is a frame on the strip; a selection frame and a playhead follow the scroll,
    a timecode counts like an editing suite. Horizontal along the bottom on desktop,
-   vertical on the left on phones (see tl.css). On Work, the chapters come from the Work menu;
+   vertical on the right on phones, under the thumb (see tl.css). On Work, the chapters come from the Work menu;
    on About, they are the career chapters listed in the page's hidden .tl-chapters list. */
 (function () {
   var body = document.body, root = document.documentElement;
@@ -115,7 +115,7 @@
   var pinned = document.querySelector('.hero-pin');
   function quietTop() {
     var v = pinned && parseFloat(pinned.getAttribute('data-moves'));
-    return Math.max(40, v || 0);
+    return Math.max(1, v || 0);
   }
   function wake() {
     if (bandHold || performance.now() < quietUntil) return;
@@ -144,6 +144,25 @@
     if (!t || e.type !== 'touchend' || !c || performance.now() - t.at > 500 || Math.abs(c.clientX - t.x) + Math.abs(c.clientY - t.y) > 12) return false;
     return window.scrollY > quietTop() && !(t.el.closest && t.el.closest('a, button, input, textarea, select, label, iframe, video, [role="button"], .nav, .lightbox, .pgal'));
   }
+  // While a finger scrolls, iPhones report the page position one step behind what is on screen. The finger says where
+  // the page really is, so the band shows up with the movement and not after it.
+  var pull = null, PAN = 10;                              // PAN: px the finger travels before the page starts to follow
+  window.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    pull = mobileMQ.matches && e.touches.length === 1 && !tl.contains(e.target) ? { x: t.clientX, y: t.clientY, from: window.scrollY, at: window.scrollY, moving: false } : null;
+  }, { passive: true, capture: true });
+  window.addEventListener('touchmove', function (e) {
+    if (!pull) return;
+    var t = e.touches[0], dy = pull.y - t.clientY;
+    if (e.touches.length > 1 || (!pull.moving && Math.abs(t.clientX - pull.x) > Math.abs(dy) + 4)) { pull = null; return; }   // a pinch, or a sideways swipe
+    if (window.scrollY !== pull.from) pull.moving = true;                     // the page does follow this finger
+    pull.at = Math.max(0, pull.from + (Math.abs(dy) > PAN ? dy - (dy > 0 ? PAN : -PAN) : 0));
+  }, { passive: true, capture: true });
+  ['touchend', 'touchcancel'].forEach(function (n) { window.addEventListener(n, function () { pull = null; }, { passive: true, capture: true }); });
+  // the phone cancels the pointer at the very moment it starts to scroll the page with this finger
+  window.addEventListener('pointercancel', function (e) { if (pull && e.pointerType === 'touch') pull.moving = true; }, { passive: true, capture: true });
+  function liveY() { return pull && pull.moving ? pull.at : window.scrollY; }
+
   function touchEnd(e) {
     if (bandHold) { bandHold = false; quietUntil = performance.now() + 300; }
     if (!touching) return;
@@ -270,8 +289,8 @@
   }
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
-  // A hover zone along the left edge brings it back without scrolling
-  document.addEventListener('mousemove', function (e) { if (window.scrollY > quietTop() && (horizontal() ? e.clientY > window.innerHeight - 110 : e.clientX < 70)) wake(); }, { passive: true });
+  // A hover zone along the bottom (or right) edge brings it back without scrolling
+  document.addEventListener('mousemove', function (e) { if (window.scrollY > quietTop() && (horizontal() ? e.clientY > window.innerHeight - 110 : e.clientX > window.innerWidth - 70)) wake(); }, { passive: true });
 
   var active = -1;
   function tick() {
@@ -281,10 +300,11 @@
     var p = Math.min(Math.max(y / max, 0), 1);
     var rel = shown !== null ? shown : (y + vh * p) / docH;   // under a finger the playhead is where the finger is
     var pos = rel * docH;                            // the point of the page the playhead stands on
-    if (Math.abs(y - lastY) > 1) { if (y > quiet) wake(); lastY = y; }
-    if (y <= quiet && !drag && shown === null && (quiet > 40 || !hovered)) {
+    var ly = liveY();                                // where the page is on screen right now
+    if (Math.abs(ly - lastY) > 1) { if (ly > quiet) wake(); lastY = ly; }
+    if (ly <= quiet && !drag && shown === null && (quiet > 1 || !hovered)) {
       hovered = false; tl.classList.remove('is-on');
-      if (quiet > 40 && active !== -1) { requestAnimationFrame(tick); return; }   // out of sight: nothing to update
+      if (quiet > 1 && active !== -1) { requestAnimationFrame(tick); return; }   // out of sight: nothing to update
     }
 
     tc.textContent = fmt(Math.round(y / PX_PER_FRAME));
