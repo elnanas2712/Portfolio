@@ -899,3 +899,15 @@ body.fx-a .hero__back{opacity:0}body.fx-a.fx-go .hero__back{opacity:1;transition
 @media(max-width:900px){.hero__back{left:0;width:100%;bottom:auto;height:min(64svh,560px)}.hero .hero__portrait{z-index:1}}
 /* the glow drifts with the mouse: it reaches past the edges so its border never shows */
 .hero__glow { inset: -20px; }
+@media (max-width: 900px) {
+  /* no opening zoom on phones, so the photo and the animation that takes over from it match exactly */
+  body.fx-a .hero-pin .hero__portrait img { scale: 1; }
+  body.fx-a.fx-go .hero-pin .hero__portrait img { transition: clip-path 1s var(--ease) .1s; }
+  body.fx-a .hero-pin .hero__portrait { translate: none; }   /* no script-driven drift while a finger scrolls: it trembled on iPhone */
+  .hero-pin .hero { padding-top: calc(var(--nav-h) + 22px); }
+  .hero-pin .hero.is-held { position: fixed; left: 0; width: 100%; }   /* portrait.js: perfectly still while the quads and pixels play */
+  .hero-pin .hero__portrait { width: min(56vw, 260px, 36svh); margin-top: 22px; }
+  .hero-pin .hero__meta { margin-bottom: 24px; } .hero-pin .hero__roles { margin-top: 20px; }
+}
+@media (max-width: 820px) { body.fx-g .tl.is-on { transition-duration: .18s; }   /* phones: the timeline is there as soon as the page moves */
+  body.fx-g .tl::after { content: ""; position: absolute; inset: -16px -22px -16px -10px; z-index: -1; } }   /* and easier to grab: a wider, invisible touch area */
