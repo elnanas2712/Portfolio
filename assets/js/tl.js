@@ -49,7 +49,7 @@
 
   function layout() {
     // never rebuild the strip under a finger: removing the touched frame would cut the drag
-    if (drag || typeof target === 'number') { relayout = true; return; }
+    if (drag || typeof target === 'number' || typeof shown === 'number') { relayout = true; return; }
     relayout = false;
     var els = Array.prototype.slice.call(document.querySelectorAll('main > section, main > .hero-pin, footer'))
       .filter(function (el) { return el.offsetHeight > 0 && !el.classList.contains('fx-words'); });
@@ -105,10 +105,11 @@
   var hideT = null, hovered = false, lastY = window.scrollY;
   var mobileMQ = window.matchMedia('(hover: none), (max-width: 820px)');
   var quietUntil = 0, bandHold = false, touching = false;
-  // on phones it stays 2.5 s after the page has come to rest (finger lifted, glide over): time to reach for it
+  // on phones it stays 4 s: while the page still glides after a flick, iPhones keep every touch for themselves
+  // (the site gets no event), so the strip must still be there once the glide is really over
   function scheduleHide() {
     clearTimeout(hideT);
-    hideT = setTimeout(function () { if (drag) { scheduleHide(); return; } if (!hovered && !touching) tl.classList.remove('is-on'); }, mobileMQ.matches ? 2500 : 1800);
+    hideT = setTimeout(function () { if (drag) { scheduleHide(); return; } if (!hovered && !touching) tl.classList.remove('is-on'); }, mobileMQ.matches ? 4000 : 1800);
   }
   // Home: the portrait plays first. The band waits until the page itself starts to move.
   var pinned = document.querySelector('.hero-pin');
@@ -160,45 +161,82 @@
   // Along the strip from left to right (desktop) or top to bottom (phones), start = top of the page, end = bottom.
   var stripBody = tl.querySelector('.tl__body'), drag = null, dragged = false;
   function horizontal() { return getComputedStyle(tl).flexDirection === 'row'; }
-  // A finger drags a short strip for a very long page (about 30px of page per px of finger), so for touch the
-  // page glides toward the finger instead of jumping to it: no shaking.
-  var target = null, glideY = 0, glideLast = 0;
+  // A finger drags a short strip for a very long page (about 30px of page per px of finger). So with a finger the
+  // strip and the page are separate: the playhead, the frame and the name sit exactly under the finger (shown),
+  // and the page glides after them.
+  var target = null, shown = null, glideY = 0, glideLast = 0;
   function jump(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
+  function stopGlide() { target = null; shown = null; }
   function glide(t) {
     if (target === null) return;
-    var dt = Math.min((t - glideLast) / 1000, .05); glideLast = t;
+    var dt = Math.min(Math.max(t - glideLast, 0) / 1000, .05); glideLast = t;
     glideY += (target - glideY) * (1 - Math.exp(-dt * 12));
     if (Math.abs(target - glideY) < 1) {
       glideY = target;
-      if (!drag) { jump(glideY); target = null; return; }
+      if (!drag) { jump(glideY); stopGlide(); return; }
     }
     jump(glideY);
     requestAnimationFrame(glide);
   }
-  function scrubTo(e) {
-    var r = stripBody.getBoundingClientRect(), f = horizontal()
-      ? (e.clientX - r.left) / r.width
-      : (e.clientY - r.top) / r.height;
-    f = Math.min(Math.max(f, 0), 1);
-    var y = f * drag.max;
-    if (e.pointerType === 'mouse' || reduce) { target = null; jump(y); return; }
+  function glideTo(y) {
+    if (reduce) { jump(y); if (!drag) stopGlide(); return; }
     var idle = target === null;
     target = y;
     if (idle) { glideY = window.scrollY; glideLast = performance.now(); requestAnimationFrame(glide); }
   }
-  // Touch: the strip takes the whole gesture, otherwise the phone scrolls the page at the same time and the two
-  // fight. If the phone is already scrolling (the touch cannot be taken), the strip lets go instead.
-  var owned = false;
+  function along(pt, r, h) {
+    var f = h ? (pt.clientX - r.left) / r.width : (pt.clientY - r.top) / r.height;
+    return Math.min(Math.max(f, 0), 1);
+  }
+  function pageMax() { return Math.max(0, root.scrollHeight - window.innerHeight); }
+
+  // Finger: touch events only. Pointer events are cancelled by the phone as soon as it thinks of scrolling.
+  var SLACK = 1.5;                                        // px a resting finger may tremble without moving anything
+  function myTouch(e) {
+    for (var i = 0; i < e.changedTouches.length; i++) if (drag && e.changedTouches[i].identifier === drag.id) return e.changedTouches[i];
+    return null;
+  }
   tl.addEventListener('touchstart', function (e) {
-    owned = e.cancelable && e.touches.length === 1;
-    if (owned) e.preventDefault();
+    if (e.cancelable) e.preventDefault();                 // the strip takes the whole gesture
+    if (drag) return;
+    var t = e.changedTouches[0], h = horizontal();
+    stopGlide();
+    jump(window.scrollY);                                 // stops a tap's smooth scroll that is still running
+    // the strip is measured once: the address bar folding away must not shift it under the finger
+    drag = { touch: true, id: t.identifier, x: t.clientX, y: t.clientY, h: h, rect: stripBody.getBoundingClientRect(),
+      at: h ? t.clientX : t.clientY, max: pageMax(), clip: clipAt(t) };
+    dragged = false;
+    tl.classList.add('is-on', 'is-scrubbing');
   }, { passive: false });
   tl.addEventListener('touchmove', function (e) {
     if (e.cancelable) e.preventDefault();
-    else if (drag) { target = null; endDrag(); }
+    var t = myTouch(e);
+    if (!t) return;
+    if (!dragged && Math.abs(t.clientX - drag.x) + Math.abs(t.clientY - drag.y) < 5) return;
+    dragged = true;
+    var v = drag.h ? t.clientX : t.clientY;
+    if (v > drag.at + SLACK) drag.at = v - SLACK;
+    else if (v < drag.at - SLACK) drag.at = v + SLACK;
+    shown = along({ clientX: drag.at, clientY: drag.at }, drag.rect, drag.h);
+    // Touched while the page was still gliding, the phone may keep the scroll for itself. The strip follows the
+    // finger all the same, and the page joins it when the finger lifts, so the two never fight.
+    if (e.cancelable) glideTo(shown * drag.max);
   }, { passive: false });
+  function touchDone(e) {
+    if (!myTouch(e)) return;
+    if (e.cancelable) e.preventDefault();
+    var d = drag;
+    drag = null;
+    tl.classList.remove('is-scrubbing');
+    wake(); scheduleHide();
+    if (dragged) glideTo(shown * d.max);
+    else if (d.clip && e.type === 'touchend') d.clip.click();   // a simple tap on a frame goes to its section
+    dragged = false;
+  }
+  tl.addEventListener('touchend', touchDone, { passive: false });
+  tl.addEventListener('touchcancel', touchDone, { passive: false });
   // a finger anywhere else on the page stops a glide that is still settling
-  window.addEventListener('touchstart', function (e) { if (!tl.contains(e.target)) target = null; }, { passive: true, capture: true });
+  window.addEventListener('touchstart', function (e) { if (!drag && !tl.contains(e.target)) stopGlide(); }, { passive: true, capture: true });
   // a finger is wider than the strip: a touch just beside a frame counts for that frame
   function clipAt(e) {
     var h = horizontal();
@@ -208,32 +246,26 @@
     }
     return null;
   }
+  // Mouse: the page follows directly
   tl.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0 || drag) return;
-    if (e.pointerType === 'mouse' && !stripBody.contains(e.target)) return;
-    target = null;
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, max: Math.max(0, root.scrollHeight - window.innerHeight),
-      clip: e.target.closest('.tl__clip') || (e.pointerType !== 'mouse' ? clipAt(e) : null) };
+    if (e.pointerType !== 'mouse' || e.button !== 0 || drag || !stripBody.contains(e.target)) return;
+    stopGlide();
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, max: pageMax() };
     dragged = false;
     hovered = true; tl.classList.add('is-on', 'is-scrubbing');
   });
   window.addEventListener('pointermove', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag || drag.touch || e.pointerId !== drag.id) return;
     if (!dragged && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 5) return;
     if (!dragged) { dragged = true; try { tl.setPointerCapture(e.pointerId); } catch (err) {} }
     e.preventDefault();
-    scrubTo(e);
+    jump(along(e, stripBody.getBoundingClientRect(), horizontal()) * drag.max);
   }, { passive: false });
   function endDrag(e) {
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    var clip = drag.clip, touch = !e || e.pointerType !== 'mouse';
+    if (!drag || drag.touch || e.pointerId !== drag.id) return;
     drag = null;
     tl.classList.remove('is-scrubbing');
-    if (touch) hovered = false;   // a finger leaves no hover behind
     wake();
-    // taking the touch also cancels the phone's own click, so a simple tap on a frame is passed on here
-    if (touch && !dragged && clip && e && e.type === 'pointerup') clip.click();
-    owned = false;
     setTimeout(function () { dragged = false; }, 0);      // let the click that follows see the drag
   }
   window.addEventListener('pointerup', endDrag);
@@ -247,10 +279,10 @@
     var y = window.scrollY, vh = window.innerHeight, max = Math.max(1, docH - vh), quiet = quietTop();
     if (relayout || Math.abs(root.scrollHeight - docH) > 4) layout();
     var p = Math.min(Math.max(y / max, 0), 1);
-    var pos = y + vh * p;                            // the point of the page the playhead stands on
-    var rel = pos / docH;
+    var rel = shown !== null ? shown : (y + vh * p) / docH;   // under a finger the playhead is where the finger is
+    var pos = rel * docH;                            // the point of the page the playhead stands on
     if (Math.abs(y - lastY) > 1) { if (y > quiet) wake(); lastY = y; }
-    if (y <= quiet && !drag && (quiet > 40 || !hovered)) {
+    if (y <= quiet && !drag && shown === null && (quiet > 40 || !hovered)) {
       hovered = false; tl.classList.remove('is-on');
       if (quiet > 40 && active !== -1) { requestAnimationFrame(tick); return; }   // out of sight: nothing to update
     }
