@@ -39,7 +39,7 @@
   function labelFor(el) {
     var n = NAMES[lang()];
     if (el.querySelector('blockquote') && !el.querySelector('h1, h2')) return '';
-    if (el.classList.contains('hero') || el.classList.contains('page-hero') || el.classList.contains('p-hero')) return n.hero;
+    if (el.matches('.hero, .hero-pin') || el.classList.contains('page-hero') || el.classList.contains('p-hero')) return n.hero;
     if (el.tagName === 'FOOTER') return n.foot;
     var lab = el.querySelector('.eyebrow, .clients-label, .label');
     var h = el.querySelector('h1, h2');
@@ -51,7 +51,7 @@
     // never rebuild the strip under a finger: removing the touched frame would cut the drag
     if (drag || typeof target === 'number') { relayout = true; return; }
     relayout = false;
-    var els = Array.prototype.slice.call(document.querySelectorAll('main > section, footer'))
+    var els = Array.prototype.slice.call(document.querySelectorAll('main > section, main > .hero-pin, footer'))
       .filter(function (el) { return el.offsetHeight > 0 && !el.classList.contains('fx-words'); });
     docH = root.scrollHeight;
     active = -1;
@@ -109,6 +109,13 @@
   function scheduleHide() {
     clearTimeout(hideT);
     hideT = setTimeout(function () { if (drag) { scheduleHide(); return; } if (!hovered && !touching) tl.classList.remove('is-on'); }, mobileMQ.matches ? 600 : 1800);
+  }
+  // Home: the portrait plays first. The band waits until the page itself starts to move (computer), or until the
+  // picture has left the screen (phones, where the band would sit on top of it).
+  var pinned = document.querySelector('.hero-pin');
+  function quietTop() {
+    var v = pinned && parseFloat(pinned.getAttribute(mobileMQ.matches ? 'data-gone' : 'data-moves'));
+    return Math.max(40, v || 0);
   }
   function wake() {
     if (bandHold || performance.now() < quietUntil) return;
@@ -215,18 +222,18 @@
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
   // A hover zone along the left edge brings it back without scrolling
-  document.addEventListener('mousemove', function (e) { if (window.scrollY > 40 && (horizontal() ? e.clientY > window.innerHeight - 110 : e.clientX < 70)) wake(); }, { passive: true });
+  document.addEventListener('mousemove', function (e) { if (window.scrollY > quietTop() && (horizontal() ? e.clientY > window.innerHeight - 110 : e.clientX < 70)) wake(); }, { passive: true });
 
   var active = -1;
   function tick() {
     if (!body.classList.contains('fx-g')) { requestAnimationFrame(tick); return; }
-    var y = window.scrollY, vh = window.innerHeight, max = Math.max(1, docH - vh);
+    var y = window.scrollY, vh = window.innerHeight, max = Math.max(1, docH - vh), quiet = quietTop();
     if (relayout || Math.abs(root.scrollHeight - docH) > 4) layout();
     var p = Math.min(Math.max(y / max, 0), 1);
     var pos = y + vh * p;                            // the point of the page the playhead stands on
     var rel = pos / docH;
-    if (Math.abs(y - lastY) > 1) { if (y > 40) wake(); lastY = y; }
-    if (y <= 40 && !hovered) tl.classList.remove('is-on');
+    if (Math.abs(y - lastY) > 1) { if (y > quiet) wake(); lastY = y; }
+    if (y <= quiet && !drag && (quiet > 40 || !hovered)) { hovered = false; tl.classList.remove('is-on'); }
 
     tc.textContent = fmt(Math.round(y / PX_PER_FRAME));
     tl.style.setProperty('--p', rel.toFixed(5));

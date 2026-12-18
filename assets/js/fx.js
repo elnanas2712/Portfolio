@@ -182,7 +182,7 @@
     var y = window.scrollY;
 
     if (hero && on('fx-a')) {
-      hero.style.setProperty('--hp', clamp(y / hero.offsetHeight, 0, 1).toFixed(4));
+      hero.style.setProperty('--hp', clamp((y - (hero.parentNode.offsetHeight > hero.offsetHeight + 2 && hero.parentNode.classList.contains('hero-pin') ? hero.parentNode.offsetHeight - hero.offsetHeight : 0)) / hero.offsetHeight, 0, 1).toFixed(4));
       hero.style.setProperty('--mx', (mx / window.innerWidth - .5).toFixed(3));
       hero.style.setProperty('--my', (my / vh - .5).toFixed(3));
     }
