@@ -26,8 +26,14 @@
       var open = document.body.classList.toggle('menu-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.querySelectorAll('.mobile-menu a').forEach(function (a) {
-      a.addEventListener('click', function () { document.body.classList.remove('menu-open'); });
+    // "Work" opens or closes the list of sections, as on a computer; every other link closes the menu
+    var mmWork = document.querySelector('.mm-work'), mmSub = document.querySelector('.mm-sub');
+    if (mmWork && mmSub) mmWork.addEventListener('click', function (e) {
+      e.preventDefault();
+      mmWork.setAttribute('aria-expanded', mmSub.classList.toggle('open') ? 'true' : 'false');
+    });
+    document.querySelectorAll('.mobile-menu a:not(.mm-work)').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); });
     });
   }
 
@@ -88,6 +94,16 @@
     var drag = null, moved = false;  // finger swipe state
     var centered = null;
 
+    // data-hold: the band waits on its first card until it is on screen, then starts to drift
+    var waiting = band.hasAttribute('data-hold') && 'IntersectionObserver' in window;
+    if (waiting) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        seen.disconnect(); waiting = false; lastTouch = performance.now();
+      }, { threshold: 0.5 });
+      seen.observe(band);
+    }
+
     function half() { return track.scrollWidth / 2; }
     function wrap() { var h = half(); if (!h) return; while (x <= -h) x += h; while (x > 0) x -= h; }
 
@@ -124,7 +140,7 @@
           if (Math.abs(glide) < 5) glide = 0;
         }
         var calm = performance.now() - lastTouch > RESUME_AFTER;
-        if (calm && !reduceMotion) x -= speed * factor * dt;
+        if (calm && !waiting && !reduceMotion) x -= speed * factor * dt;
       }
       wrap();
       track.style.transform = 'translate3d(' + x + 'px,0,0)';
