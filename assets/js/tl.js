@@ -26,7 +26,7 @@
   var tc = tl.querySelector('.tl__tc'), nameEl = tl.querySelector('.tl__name');
   var gate = tl.querySelector('.tl__gate'), gname = tl.querySelector('.tl__gname');
 
-  var clips = [], docH = 0;
+  var clips = [], docH = 0, relayout = false;
   function lang() { return root.lang === 'fr' ? 'fr' : 'en'; }
   // A section that is one of the Work categories takes its name and number from the Work menu
   function chapter(el) {
@@ -48,6 +48,9 @@
   }
 
   function layout() {
+    // never rebuild the strip under a finger: removing the touched frame would cut the drag
+    if (drag || typeof target === 'number') { relayout = true; return; }
+    relayout = false;
     var els = Array.prototype.slice.call(document.querySelectorAll('main > section, footer'))
       .filter(function (el) { return el.offsetHeight > 0 && !el.classList.contains('fx-words'); });
     docH = root.scrollHeight;
@@ -142,33 +145,71 @@
   // Along the strip from left to right (desktop) or top to bottom (phones), start = top of the page, end = bottom.
   var stripBody = tl.querySelector('.tl__body'), drag = null, dragged = false;
   function horizontal() { return getComputedStyle(tl).flexDirection === 'row'; }
+  // A finger drags a short strip for a very long page (about 30px of page per px of finger), so for touch the
+  // page glides toward the finger instead of jumping to it: no shaking.
+  var target = null, glideY = 0, glideLast = 0;
+  function jump(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
+  function glide(t) {
+    if (target === null) return;
+    var dt = Math.min((t - glideLast) / 1000, .05); glideLast = t;
+    glideY += (target - glideY) * (1 - Math.exp(-dt * 12));
+    if (Math.abs(target - glideY) < 1) {
+      glideY = target;
+      if (!drag) { jump(glideY); target = null; return; }
+    }
+    jump(glideY);
+    requestAnimationFrame(glide);
+  }
   function scrubTo(e) {
     var r = stripBody.getBoundingClientRect(), f = horizontal()
       ? (e.clientX - r.left) / r.width
       : (e.clientY - r.top) / r.height;
     f = Math.min(Math.max(f, 0), 1);
-    var max = Math.max(0, root.scrollHeight - window.innerHeight);
-    window.scrollTo({ top: f * max, behavior: 'instant' });
+    var y = f * drag.max;
+    if (e.pointerType === 'mouse' || reduce) { target = null; jump(y); return; }
+    var idle = target === null;
+    target = y;
+    if (idle) { glideY = window.scrollY; glideLast = performance.now(); requestAnimationFrame(glide); }
   }
-  stripBody.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  // Touch: the strip takes the whole gesture, otherwise the phone scrolls the page at the same time and the two
+  // fight. If the phone is already scrolling (the touch cannot be taken), the strip lets go instead.
+  var owned = false;
+  tl.addEventListener('touchstart', function (e) {
+    owned = e.cancelable && e.touches.length === 1;
+    if (owned) e.preventDefault();
+  }, { passive: false });
+  tl.addEventListener('touchmove', function (e) {
+    if (e.cancelable) e.preventDefault();
+    else if (drag) { target = null; endDrag(); }
+  }, { passive: false });
+  // a finger anywhere else on the page stops a glide that is still settling
+  window.addEventListener('touchstart', function (e) { if (!tl.contains(e.target)) target = null; }, { passive: true, capture: true });
+  tl.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || drag) return;
+    if (e.pointerType === 'mouse' && !stripBody.contains(e.target)) return;
+    target = null;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, max: Math.max(0, root.scrollHeight - window.innerHeight),
+      clip: e.target.closest('.tl__clip') };
     dragged = false;
     hovered = true; tl.classList.add('is-on', 'is-scrubbing');
   });
   window.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     if (!dragged && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 5) return;
-    if (!dragged) { dragged = true; try { stripBody.setPointerCapture(e.pointerId); } catch (err) {} }
+    if (!dragged) { dragged = true; try { tl.setPointerCapture(e.pointerId); } catch (err) {} }
     e.preventDefault();
     scrubTo(e);
   }, { passive: false });
   function endDrag(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
+    var clip = drag.clip, touch = !e || e.pointerType !== 'mouse';
     drag = null;
     tl.classList.remove('is-scrubbing');
-    if (e && e.pointerType !== 'mouse') hovered = false;   // a finger leaves no hover behind
+    if (touch) hovered = false;   // a finger leaves no hover behind
     wake();
+    // taking the touch also cancels the phone's own click, so a simple tap on a frame is passed on here
+    if (touch && owned && !dragged && clip && e && e.type === 'pointerup') clip.click();
+    owned = false;
     setTimeout(function () { dragged = false; }, 0);      // let the click that follows see the drag
   }
   window.addEventListener('pointerup', endDrag);
@@ -180,7 +221,7 @@
   function tick() {
     if (!body.classList.contains('fx-g')) { requestAnimationFrame(tick); return; }
     var y = window.scrollY, vh = window.innerHeight, max = Math.max(1, docH - vh);
-    if (Math.abs(root.scrollHeight - docH) > 4) layout();
+    if (relayout || Math.abs(root.scrollHeight - docH) > 4) layout();
     var p = Math.min(Math.max(y / max, 0), 1);
     var pos = y + vh * p;                            // the point of the page the playhead stands on
     var rel = pos / docH;

@@ -150,23 +150,32 @@
       lastTouch = performance.now();
     }, { passive: false });
 
-    // Finger swipe on phones and tablets. The band only takes sideways swipes (CSS touch-action: pan-y).
+    // Finger swipe on phones and tablets. The first few pixels decide: sideways moves the band only,
+    // up/down scrolls the page only, never both at once.
     band.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' || e.target.closest('.band-arrow')) return;
-      drag = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, lastT: performance.now(), v: 0 };
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastT: performance.now(), v: 0 };
       moved = false; anim = null; glide = 0;
       lastTouch = performance.now();
     });
     band.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       var now = performance.now(), dx = e.clientX - drag.lastX;
-      if (!moved && Math.abs(e.clientX - drag.startX) > 8) { moved = true; try { band.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (!moved) {
+        var ax = Math.abs(e.clientX - drag.startX), ay = Math.abs(e.clientY - drag.startY);
+        if (Math.max(ax, ay) < 6) return;
+        if (ay >= ax) { drag = null; return; }   // the page's scroll
+        moved = true;
+        dx = 0; drag.lastX = e.clientX;          // start from here, no jump
+        try { band.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       x += dx;
       var dtm = Math.max(now - drag.lastT, 1);
       drag.v = drag.v * 0.6 + (dx / dtm * 1000) * 0.4;   // smoothed speed, px per second
       drag.lastX = e.clientX; drag.lastT = now;
       lastTouch = now;
     });
+    band.addEventListener('touchmove', function (e) { if (drag && moved && e.cancelable) e.preventDefault(); }, { passive: false });
     function endDrag(e) {
       if (!drag || e.pointerId !== drag.id) return;
       if (moved && performance.now() - drag.lastT < 120) glide = Math.max(-2500, Math.min(2500, drag.v));
@@ -259,6 +268,7 @@
       requestAnimationFrame(loop);
     })();
     document.addEventListener('mouseover', function (e) {
+      document.documentElement.classList.toggle('over-frame', e.target.tagName === 'IFRAME');
       ring.classList.toggle('hover', !!e.target.closest('a, button, .card, .tile, input, textarea, select'));
     });
     // A touch screen on a device that also has a mouse (tablet, touch laptop): hide it while a finger is used
@@ -308,7 +318,7 @@
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
-    // LinkedIn post: the real post, full screen; a click on it opens LinkedIn in a new tab
+    // LinkedIn post: the real post, full screen; its own links and cookie buttons work
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-li]');
       if (!el) return;

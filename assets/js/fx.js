@@ -22,7 +22,7 @@
     var vfs = intro.querySelectorAll('.intro__vf');
     var placeViewfinder = function () {
       var lg = intro.querySelector('.intro__logo').getBoundingClientRect(), u = lg.width / 100;
-      var W = document.documentElement.clientWidth, H = window.innerHeight, gap = 8, size = 40;   // keep in step with the 40px in fx.css (vfGo)
+      var box = intro.getBoundingClientRect(), W = box.width, H = box.height, gap = 8;
       var mark = document.querySelector('.nav__logo') || document.querySelector('.nav__mark');
       var mr = mark ? mark.getBoundingClientRect() : { left: 24, top: 24 }, right = 0;
       document.querySelectorAll('.nav a, .nav button').forEach(function (el) {
@@ -33,11 +33,14 @@
       var L = Math.max(4, mr.left - gap), T = Math.max(4, mr.top - gap), R = Math.min(W - 4, right + gap), B = H - T;
       // start boxes = the logo's corner strokes (square caps included): [x, y, w, h] in logo units
       var start = [[4, 4, 24, 24], [72, 4, 24, 24], [84, 72, 12, 24], [4, 72, 12, 24]];
-      var end = [[L, T], [R - size, T], [R - size, B - size], [L, B - size]];
+      // Each corner is held by its outer edges (right/bottom for the right/bottom ones), so whatever its size
+      // the arms stay outside the controls: on iPhone the menu button was crossed by a corner that had not grown.
+      var rightSide = [0, 1, 1, 0], bottomSide = [0, 0, 1, 1];
       vfs.forEach(function (el, k) {
         var a = start[k], x = lg.left + a[0] * u, y = lg.top + a[1] * u;
-        el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--w0:' + a[2] * u + 'px;--h0:' + a[3] * u + 'px;--b0:' + 4 * u + 'px;' +
-          '--tx:' + (end[k][0] - x) + 'px;--ty:' + (end[k][1] - y) + 'px;';
+        var w = a[2] * u, h = a[3] * u, r = rightSide[k], b = bottomSide[k];
+        el.style.cssText = (r ? 'right:' + (W - x - w) : 'left:' + x) + 'px;' + (b ? 'bottom:' + (H - y - h) : 'top:' + y) + 'px;--w0:' + a[2] * u + 'px;--h0:' + a[3] * u + 'px;--b0:' + 4 * u + 'px;' +
+          '--tx:' + (r ? R - x - w : L - x) + 'px;--ty:' + (b ? B - y - h : T - y) + 'px;';
       });
     };
     var closeT;
