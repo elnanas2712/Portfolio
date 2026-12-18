@@ -451,24 +451,103 @@
   }
 
   // Contact form → opens the visitor's email app with the message pre-filled
+  // Email and phone rows: the link opens the mail or call app (on phones, straight to the call). On a computer, which may
+  // have no such app, the address or number is copied as well, and the row says so.
+  if (canHover && navigator.clipboard) document.querySelectorAll('[data-copy]').forEach(function (row) {
+    var t;
+    row.addEventListener('click', function () {
+      navigator.clipboard.writeText(row.getAttribute('data-copy')).then(function () {
+        row.classList.add('is-copied');
+        clearTimeout(t); t = setTimeout(function () { row.classList.remove('is-copied'); }, 2200);
+      }, function () {});
+    });
+  });
+
+  // Contact form: sent from the page itself (Web3Forms delivers it to the mailbox), then the form gives way
+  // to a thank-you with the visitor's message shown as a quote.
   var form = document.querySelector('#contact-form');
   if (form) {
+    var grid = document.querySelector('.ct-grid'), thanks = document.querySelector('.ct-thanks');
+    var fail = document.querySelector('.form-msg'), sending = false;
+    // The "message sent" sound. Browsers only allow sound after a click, so it is made ready when "Send message"
+    // is pressed (the file is fetched as soon as someone starts on the form) and played once the message has left.
+    var SOUND_DB = -16;                     // loudness against the original file, in decibels
+    var audio = null, bytes = null, chime = null;
+    var fetchSound = function () {
+      if (!bytes) bytes = fetch('assets/sfx/message-sent.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; });
+      return bytes;
+    };
+    form.addEventListener('focusin', fetchSound, { once: true });
+    var readySound = function () {
+      try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume(); } catch (e) { audio = null; return; }
+      if (!chime) fetchSound().then(function (b) { if (b && !chime) audio.decodeAudioData(b.slice(0), function (d) { chime = d; }, function () {}); });
+    };
+    var ding = function (wait) {
+      if (!audio || !chime || audio.state !== 'running') return;
+      var src = audio.createBufferSource(), vol = audio.createGain();
+      src.buffer = chime;
+      vol.gain.value = Math.pow(10, SOUND_DB / 20);
+      src.connect(vol); vol.connect(audio.destination);
+      src.start(audio.currentTime + wait);
+    };
+    var showThanks = function (name, email, message) {
+      // textContent only: what the visitor typed is never read as HTML
+      var quote = thanks.querySelector('.ct-quote'), parts = message.split(/(\s+)/), n = 0;
+      var words = parts.filter(function (w) { return w.trim(); }).length;
+      var step = Math.min(70, 2200 / Math.max(words, 1));   // a long message does not take longer than a short one
+      quote.textContent = '';
+      quote.classList.toggle('is-long', message.length > 220);
+      quote.classList.toggle('is-xlong', message.length > 700);
+      parts.forEach(function (w) {
+        if (!w.trim()) { quote.appendChild(document.createTextNode(w)); return; }
+        var s = document.createElement('span');
+        s.textContent = w; s.style.animationDelay = Math.round(1400 + step * n++) + 'ms';
+        quote.appendChild(s);
+      });
+      thanks.style.setProperty('--after', Math.round(1700 + step * words) + 'ms');
+      thanks.querySelector('.ct-by').textContent = name;
+      thanks.querySelector('.ct-mail').textContent = email;
+      grid.classList.add('is-leaving');
+      setTimeout(function () {
+        grid.hidden = true; thanks.hidden = false;
+        var r = thanks.getBoundingClientRect(), room = Math.max(90, (window.innerHeight - r.height) / 2);
+        window.scrollTo({ top: window.scrollY + r.top - room, behavior: 'instant' });
+        thanks.focus({ preventScroll: true });
+        ding(reduceMotion ? 0 : .72);   // as the check mark is drawn
+      }, reduceMotion ? 0 : 500);
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var d = new FormData(form);
-      var name = ((d.get('first') || '') + ' ' + (d.get('last') || '')).trim();
-      var subject = 'Project enquiry' + (d.get('type') ? ' — ' + d.get('type') : '') + (name ? ' from ' + name : '');
-      var body = [
-        'Name: ' + name,
-        'Company: ' + (d.get('company') || '-'),
-        'Email: ' + (d.get('email') || ''),
-        'Project type: ' + (d.get('type') || '-'),
-        '',
-        d.get('message') || ''
-      ].join('\n');
-      window.location.href = 'mailto:elwadi.nancy@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      var msg = document.querySelector('.form-msg');
-      if (msg) msg.classList.add('show');
+      if (sending) return;
+      var d = new FormData(form), get = function (k) { return String(d.get(k) || '').trim(); };
+      var name = (get('first') + ' ' + get('last')).trim(), email = get('email'), message = get('message');
+      sending = true;
+      readySound();
+      fail.classList.remove('show');
+      form.classList.add('is-sending');
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        signal: stop ? stop.signal : undefined,
+        body: JSON.stringify({
+          access_key: form.getAttribute('data-key'),
+          subject: 'Project enquiry' + (get('type') ? ' — ' + get('type') : '') + ' from ' + name,
+          from_name: name, name: name, email: email, replyto: email,
+          company: get('company') || '-', project_type: get('type') || '-', message: message,
+          botcheck: !!d.get('botcheck')
+        })
+      }).then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.success) throw new Error('not sent'); }); })
+        .then(function () { showThanks(name, email, message); })
+        .catch(function () { fail.classList.add('show'); fail.scrollIntoView({ block: 'center' }); })
+        .then(function () { clearTimeout(timer); sending = false; form.classList.remove('is-sending'); });
+    });
+    thanks.querySelector('button').addEventListener('click', function () {
+      form.querySelector('#message').value = '';
+      thanks.hidden = true; grid.hidden = false; grid.classList.remove('is-leaving');
+      document.querySelector('.ct-form-head').scrollIntoView({ block: 'center', behavior: 'instant' });
+      form.querySelector('#message').focus({ preventScroll: true });
     });
   }
 })();
