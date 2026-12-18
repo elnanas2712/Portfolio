@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=43">
+  <link rel="stylesheet" href="assets/css/site.css?v=45">
   <link rel="stylesheet" href="assets/css/fx.css?v=12">
   <link rel="stylesheet" href="assets/css/tl.css?v=7">
 </head>
@@ -39,8 +39,8 @@
     </div>
   </header>
   <div class="mobile-menu">
-    <a href="index.html" data-fr="Accueil">Home</a><a href="work.html" data-fr="Projets">Work</a>
-    <div class="mm-sub"><a href="work.html#photography" data-fr="Photographie">Photography</a><a href="work.html#heart" data-fr="Au plus près de mon cœur">Closest to my heart</a><a href="work.html#corporate" data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</a><a href="work.html#social" data-fr="Réseaux sociaux">Social media</a><a href="work.html#brendys" data-fr="Food · Brendy's">Food · Brendy's</a><a href="work.html#comave" data-fr="ComAve · Football">ComAve · Football</a><a href="work.html#three-d" data-fr="3D">3D</a></div>
+    <a href="index.html" data-fr="Accueil">Home</a><a class="mm-work" href="work.html" aria-expanded="false" aria-controls="mm-sub"><span data-fr="Projets">Work</span><span class="caret" aria-hidden="true"></span></a>
+    <div class="mm-sub" id="mm-sub"><div class="mm-sub__in"><div class="mm-sub__box"><a href="work.html#photography"><i>01</i><span data-fr="Photographie">Photography</span></a><a href="work.html#heart"><i>02</i><span data-fr="Au plus près de mon cœur">Closest to my heart</span></a><a href="work.html#corporate"><i>03</i><span data-fr="Corporate &amp; podcasts">Corporate &amp; podcasts</span></a><a href="work.html#social"><i>04</i><span data-fr="Réseaux sociaux">Social media</span></a><a href="work.html#brendys"><i>05</i><span data-fr="Food · Brendy's">Food · Brendy's</span></a><a href="work.html#comave"><i>06</i><span data-fr="ComAve · Football">ComAve · Football</span></a><a href="work.html#three-d"><i>07</i><span data-fr="3D">3D</span></a></div></div></div>
     <a href="work.html#awards" data-fr="Distinctions">Awards</a><a href="about.html" data-fr="À propos">About</a><a href="contact.html" data-fr="Parlons-en">Let's talk</a>
     <div class="mm-meta"><a href="mailto:elwadi.nancy@gmail.com">elwadi.nancy@gmail.com</a><br>Paris · Worldwide</div>
   </div>
@@ -164,12 +164,12 @@
           <a class="card c-6 r-wide reveal" href="https://www.youtube.com/watch?v=hogx9Ebq0dc&amp;t=816s" data-yt="hogx9Ebq0dc">
             <img src="assets/img/yt/hogx9Ebq0dc.jpg" width="1280" height="720" alt="Julien Rateau in conversation on the Unplugged set" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label" data-fr="Unplugged · Épisode 9">Unplugged · Episode 9</span><h3>Julien Rateau</h3><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Au Google Studio Paris">At Google Studio Paris</span></span><span data-pitch hidden data-fr="Google nous a confié son studio parisien, et j&#39;ai dirigé le plateau de cet épisode : caméras, lumière, son et équipe, sur une installation professionnelle de niveau TV. Un environnement broadcast complet, piloté de l&#39;installation au dernier clap : le type de plateau que j&#39;ai l&#39;habitude de mener.">Google opened its Paris studio to us, and I directed the set for this episode: cameras, lighting, sound and crew, on a professional TV-grade setup. A full broadcast environment run from setup to wrap, the kind of professional set I am used to leading.</span></div>
+            <div class="card__info"><span class="label" data-fr="Unplugged · Épisode 9">Unplugged · Episode 9</span><h3>Julien Rateau</h3><p data-fr="+285K vues">+285K views</p><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Au Google Studio Paris">At Google Studio Paris</span></span><span data-pitch hidden data-fr="Google nous a confié son studio parisien, et j&#39;ai dirigé le plateau de cet épisode : caméras, lumière, son et équipe, sur une installation professionnelle de niveau TV. Un environnement broadcast complet, piloté de l&#39;installation au dernier clap : le type de plateau que j&#39;ai l&#39;habitude de mener.">Google opened its Paris studio to us, and I directed the set for this episode: cameras, lighting, sound and crew, on a professional TV-grade setup. A full broadcast environment run from setup to wrap, the kind of professional set I am used to leading.</span></div>
           </a>
           <a class="card c-6 r-wide d1 reveal" href="https://www.youtube.com/watch?v=pphXz-vT7ho" data-yt="pphXz-vT7ho">
             <img src="assets/img/yt/pphXz-vT7ho.jpg" width="1280" height="720" alt="Hussam Al-Marzouk in conversation on the Unplugged set" loading="lazy">
             <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label" data-fr="Unplugged · Épisode 22">Unplugged · Episode 22</span><h3>Hussam Al-Marzouk</h3><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Au studio Unplugged de Riyad">At Unplugged Studio Riyadh</span></span></div>
+            <div class="card__info"><span class="label" data-fr="Unplugged · Épisode 22">Unplugged · Episode 22</span><h3>Hussam Al-Marzouk</h3><p data-fr="+372K vues">+372K views</p><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Au studio Unplugged de Riyad">At Unplugged Studio Riyadh</span></span></div>
           </a>
         </div>
         <div class="work-grid unp-360">
@@ -247,32 +247,61 @@
         <div class="section__head">
           <div>
             <figure class="sq reveal"><blockquote data-fr="Faites simple. Faites mémorable. Donnez envie de regarder.">Make it simple. Make it memorable. Make it inviting to look at.</blockquote><cite>Leo Burnett</cite></figure>
-            <div class="eyebrow eyebrow--section label reveal" data-fr="Réseaux sociaux">Social media</div>
+            <div class="eyebrow eyebrow--section label reveal"><span data-fr="Réseaux sociaux">Social media</span><span class="eyebrow__views" data-fr="+18,5 millions de vues">+18.5 Million views</span></div>
             <h2 class="h-lg reveal d1" data-fr="Des histoires verticales, <em>faites pour arrêter le scroll.</em>">Vertical stories, <em>built to stop the scroll.</em></h2>
           </div>
           <span class="big-num reveal" aria-hidden="true">04</span>
         </div>
-        <div class="work-grid">
-          <a class="card c-3 r-story reveal" href="https://youtube.com/shorts/0nmaYQ_V7cI" data-yt="0nmaYQ_V7cI" data-vertical>
-            <img src="assets/img/short-rudy.jpg?v=2" width="675" height="1200" alt="Podcast Rudy Turinay guest under a Quality neon sign" loading="lazy">
-            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Motion design</span><h3>Podcast Rudy Turinay</h3><p>Agence Victoria</p></div>
-          </a>
-          <a class="card c-3 r-story d1 reveal" href="https://youtube.com/shorts/EhIhQzVVAWA" data-yt="EhIhQzVVAWA" data-vertical>
-            <img src="assets/img/short-kevin.jpg?v=2" width="405" height="720" alt="Kevin Mayer social video" loading="lazy">
-            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label">Branding · Initiv</span><h3>Kevin Mayer</h3><p>Agence Victoria</p><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Montpellier, France">Montpellier, France</span></span></div>
-          </a>
-          <a class="card c-3 r-story d2 reveal" href="https://youtube.com/shorts/jPsIpPlfQlA" data-yt="jPsIpPlfQlA" data-vertical>
-            <img src="assets/img/short-david.jpg?v=2" width="405" height="720" alt="Podcast David Laroche social video" loading="lazy">
-            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label" data-fr="Motion design · contenu IA">Motion design · AI content</span><h3>Podcast David Laroche</h3></div>
-          </a>
-          <a class="card c-3 r-story d3 reveal" href="https://youtube.com/shorts/redcNH5NRBE" data-yt="redcNH5NRBE" data-vertical>
-            <img src="assets/img/short-sofia.jpg?v=2" width="405" height="720" alt="Sofia in Paris themed social video" loading="lazy">
-            <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-            <div class="card__info"><span class="label" data-fr="Création de thème · branding">Theme creation · Branding</span><h3 data-fr="Sofia à Paris">Sofia in Paris</h3><p>Paris School of Business</p></div>
-          </a>
+        <div class="band vband vband--lg reveal" data-band data-hold data-speed="38">
+          <div class="clients-marquee"><div class="clients-track">
+            <a class="card vcard vcard--story" href="https://www.instagram.com/reel/DP1ZGeLjK2L/" data-embed="https://www.instagram.com/reel/DP1ZGeLjK2L/embed/" data-vertical>
+              <img src="assets/img/social-elodie-novanuit.jpg" width="720" height="1280" alt="Élodie Gossuin in a white jumper, talking on a blue sofa" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Contenu de marque · Instagram">Brand content · Instagram</span><h3>Élodie Gossuin</h3><p data-fr="Novanuit · +1M vues">Novanuit · +1M views</p></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://www.tiktok.com/@creteilsoleil/video/7509804042508422422" data-embed="https://www.tiktok.com/player/v1/7509804042508422422?autoplay=1&amp;description=1" data-vertical>
+              <img src="assets/img/social-creteil-soleil.jpg" width="720" height="1280" alt="Customer of the month interviewed in the Créteil Soleil shopping centre" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Micro-trottoir · TikTok">Street interview · TikTok</span><h3>Créteil Soleil</h3><p data-fr="+1,8M vues">+1.8M views</p></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://www.tiktok.com/@belleepineofficiel/video/7377422580891929889" data-embed="https://www.tiktok.com/player/v1/7377422580891929889?autoplay=1&amp;description=1" data-vertical>
+              <img src="assets/img/social-belle-epine.jpg" width="720" height="1280" alt="Lyna Mahyem and Hanaé on stage at the Belle Épine shopping centre" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Showcase · TikTok">Showcase · TikTok</span><h3>Lyna Mahyem</h3><p data-fr="Belle Épine · +1,2M vues">Belle Épine · +1.2M views</p></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://www.instagram.com/reel/DWk5fh1tV2H/" data-embed="https://www.instagram.com/reel/DWk5fh1tV2H/embed/" data-vertical>
+              <img src="assets/img/social-brendys.jpg" width="720" height="1280" alt="Brendy's Café counter, a waitress in a red apron looking surprised" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Tendances virales · Instagram">Viral trends · Instagram</span><h3>Brendy's</h3><p data-fr="+5,5M vues">+5.5M views</p></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://www.tiktok.com/@parisschoolofbusiness/video/7511735440509046038" data-embed="https://www.tiktok.com/player/v1/7511735440509046038?autoplay=1&amp;description=1" data-vertical>
+              <img src="assets/img/social-psb.jpg" width="540" height="960" alt="Student with a microphone under stone arches in Paris" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Vie étudiante · TikTok">Student life · TikTok</span><h3>Paris School of Business</h3><p data-fr="+1,1M vues">+1.1M views</p></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://youtube.com/shorts/0nmaYQ_V7cI" data-yt="0nmaYQ_V7cI" data-vertical>
+              <img src="assets/img/short-rudy.jpg?v=2" width="675" height="1200" alt="Podcast Rudy Turinay guest under a Quality neon sign" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label">Motion design</span><h3>Podcast Rudy Turinay</h3><p>Agence Victoria</p></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://youtube.com/shorts/EhIhQzVVAWA" data-yt="EhIhQzVVAWA" data-vertical>
+              <img src="assets/img/short-kevin.jpg?v=2" width="405" height="720" alt="Kevin Mayer social video" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label">Branding · Initiv</span><h3>Kevin Mayer</h3><p>Agence Victoria</p><span class="card__where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr="Montpellier, France">Montpellier, France</span></span></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://youtube.com/shorts/jPsIpPlfQlA" data-yt="jPsIpPlfQlA" data-vertical>
+              <img src="assets/img/short-david.jpg?v=2" width="405" height="720" alt="Podcast David Laroche social video" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Motion design · contenu IA">Motion design · AI content</span><h3>Podcast David Laroche</h3></div>
+            </a>
+            <a class="card vcard vcard--story" href="https://youtube.com/shorts/redcNH5NRBE" data-yt="redcNH5NRBE" data-vertical>
+              <img src="assets/img/short-sofia.jpg?v=2" width="405" height="720" alt="Sofia in Paris themed social video" loading="lazy">
+              <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+              <div class="card__info"><span class="label" data-fr="Création de thème · branding">Theme creation · Branding</span><h3 data-fr="Sofia à Paris">Sofia in Paris</h3><p>Paris School of Business</p></div>
+            </a>
+          </div></div>
+          <div class="band-edge band-edge--l"><button class="band-arrow" type="button" data-dir="-1" aria-label="Previous" data-fr-aria="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+          <div class="band-edge band-edge--r"><button class="band-arrow" type="button" data-dir="1" aria-label="Next" data-fr-aria="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
         </div>
       </div>
     </section>
@@ -293,7 +322,7 @@
             <a class="card vcard vcard--story" href="https://www.instagram.com/reel/DWtDXgMti-g/" data-embed="https://www.instagram.com/reel/DWtDXgMti-g/embed/" data-vertical>
               <img src="assets/img/brendys-reels.jpg?v=2" width="720" height="1280" alt="Crispy chicken burger held in a black-gloved hand" loading="lazy">
               <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-              <div class="card__info"><span class="label" data-fr="Esthétique food · Instagram">Food aesthetics · Instagram</span><h3>Brendy's</h3><p data-fr="Agence Victoria · +660K vues">Agence Victoria · +660K views</p></div>
+              <div class="card__info"><span class="label" data-fr="Esthétique food · Instagram">Food aesthetics · Instagram</span><h3>Brendy's</h3><p data-fr="Agence Victoria · +606K vues">Agence Victoria · +606K views</p></div>
             </a>
             <a class="card vcard vcard--story" href="https://www.instagram.com/reel/DV8_L77t-y0/" data-embed="https://www.instagram.com/reel/DV8_L77t-y0/embed/" data-vertical>
               <img src="assets/img/brendys-reel.jpg" width="720" height="1280" alt="Brendy's smash burger with a black bun" loading="lazy">
@@ -308,12 +337,12 @@
             <a class="card vcard vcard--story" href="https://www.instagram.com/reel/DUV_a3nihkI/" data-embed="https://www.instagram.com/reel/DUV_a3nihkI/embed/" data-vertical>
               <img src="assets/img/brendys-reel-3.jpg" width="720" height="1280" alt="Bowl of crispy chicken salad" loading="lazy">
               <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-              <div class="card__info"><span class="label" data-fr="Esthétique food · Instagram">Food aesthetics · Instagram</span><h3>Brendy's</h3><p>Agence Victoria</p></div>
+              <div class="card__info"><span class="label" data-fr="Esthétique food · Instagram">Food aesthetics · Instagram</span><h3>Brendy's</h3><p data-fr="Agence Victoria · +318K vues">Agence Victoria · +318K views</p></div>
             </a>
             <a class="card vcard vcard--story" href="https://www.tiktok.com/@brendyscafe/video/7563661105130687766" data-embed="https://www.tiktok.com/player/v1/7563661105130687766?autoplay=1&amp;description=1" data-vertical>
               <img src="assets/img/brendys-tiktok.jpg" width="900" height="1200" alt="Hand typing on a phone keyboard: Chez Brendy's, chaque…" loading="lazy">
               <span class="card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-              <div class="card__info"><span class="label" data-fr="Tendances virales · TikTok">Viral trends · TikTok</span><h3>Brendy's</h3><p data-fr="+2,4M vues">+2.4M views</p></div>
+              <div class="card__info"><span class="label" data-fr="Tendances virales · TikTok">Viral trends · TikTok</span><h3>Brendy's</h3><p data-fr="+2,3M vues">+2.3M views</p></div>
             </a>
           </div></div>
           <div class="band-edge band-edge--l"><button class="band-arrow" type="button" data-dir="-1" aria-label="Previous" data-fr-aria="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -491,7 +520,7 @@
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Video player"><button class="lightbox__close" aria-label="Close video" data-fr-aria="Fermer la vidéo">×</button><div class="lightbox__wrap"><div class="lightbox__frame"></div><div class="lightbox__info"></div></div></div>
   <div class="pgal" role="dialog" aria-modal="true" aria-label="Project gallery" data-fr-aria="Galerie du projet"><button class="pgal__close" aria-label="Close project" data-fr-aria="Fermer le projet">×</button><div class="pgal__in"><div class="pgal__head"></div><div class="pgal__grid"></div></div></div>
   <div class="pview" role="dialog" aria-modal="true" aria-label="Photo viewer" data-fr-aria="Visionneuse photo"><button class="pview__close" aria-label="Back to project" data-fr-aria="Retour au projet">×</button><button class="pview__nav pview__prev" aria-label="Previous image" data-fr-aria="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><img class="pview__img" alt=""><button class="pview__nav pview__next" aria-label="Next image" data-fr-aria="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button><div class="pview__count"></div></div>
-  <script src="assets/js/site.js?v=18"></script>
+  <script src="assets/js/site.js?v=19"></script>
   <script src="assets/js/fx.js?v=14"></script>
   <script src="assets/js/tl.js?v=11"></script>
 </body>
