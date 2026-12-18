@@ -1,7 +1,8 @@
-/* Film-strip timeline (home and Work pages; turned on by body.fx-g fx-g-film in the HTML).
+/* Film-strip timeline (home, Work and About; turned on by body.fx-g fx-g-film in the HTML).
    Each section is a frame on the strip; a selection frame and a playhead follow the scroll,
    a timecode counts like an editing suite. Horizontal along the bottom on desktop,
-   vertical on the left on phones (see tl.css). On Work, the chapters come from the Work menu. */
+   vertical on the left on phones (see tl.css). On Work, the chapters come from the Work menu;
+   on About, they are the career chapters listed in the page's hidden .tl-chapters list. */
 (function () {
   var body = document.body, root = document.documentElement;
   var FPS = 25, PX_PER_FRAME = 3;          // 3px of scroll = 1 frame of "film"
@@ -54,7 +55,15 @@
     track.innerHTML = '';
     // sections with no name of their own (a quote, a decorative band) are folded into the clip before them
     var parts = [];
-    els.forEach(function (el) {
+    // Career mode (About): the strip holds the chapters listed in .tl-chapters, shared evenly over the whole page
+    var career = document.querySelectorAll('.tl-chapters li');
+    if (career.length) {
+      Array.prototype.forEach.call(career, function (li, i) {
+        parts.push({ el: li, top: i / career.length * docH, h: docH / career.length,
+          label: li.textContent.trim(), num: li.getAttribute('data-num') || '', img: li.getAttribute('data-img'), frac: i / career.length });
+      });
+    }
+    if (!career.length) els.forEach(function (el) {
       var top = el.getBoundingClientRect().top + window.scrollY, h = el.offsetHeight;
       var ch = chapter(el), label = ch ? ch.label : labelFor(el);
       if (!label && parts.length) { parts[parts.length - 1].h = top + h - parts[parts.length - 1].top; return; }
@@ -69,11 +78,14 @@
       b.style.setProperty('--l', (h / docH * 100) + '%');
       b.innerHTML = '<span class="tl__num">' + (part.num || '') + '</span><span class="tl__lbl">' + label + '</span>';
       b.setAttribute('aria-label', NAMES[lang()].play + ' ' + label);
-      var img = el.querySelector('.hero__portrait img, .card img, .feature__media img, img[src$=".jpg"]');
+      var img = part.img ? { src: new URL(part.img, document.baseURI).href } : el.querySelector('.hero__portrait img, .card img, .feature__media img, img[src$=".jpg"]');
       if (img) b.style.setProperty('--img', 'url("' + (img.currentSrc || img.src) + '")');
       b.addEventListener('click', function (e) {
         if (dragged) { e.preventDefault(); return; }   // the end of a drag is not a click
-        window.scrollTo({ top: Math.max(0, top - 60), behavior: reduce ? 'auto' : 'smooth' });
+        var to = part.frac != null
+          ? part.frac * Math.max(0, root.scrollHeight - window.innerHeight) + 2   // career chapter: its share of the scroll
+          : Math.max(0, top - 60);
+        window.scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
       });
       track.appendChild(b);
       return { el: el, btn: b, top: top, h: h, label: label, num: part.num };
@@ -89,31 +101,42 @@
   // Show while scrolling, fade out after a moment of calm (stays while hovered)
   var hideT = null, hovered = false, lastY = window.scrollY;
   var mobileMQ = window.matchMedia('(hover: none), (max-width: 820px)');
-  var quietUntil = 0, bandHold = false;
+  var quietUntil = 0, bandHold = false, touching = false;
+  // on phones it steps aside 0.6 s after the page has come to rest (finger lifted, glide over)
+  function scheduleHide() {
+    clearTimeout(hideT);
+    hideT = setTimeout(function () { if (drag) { scheduleHide(); return; } if (!hovered && !touching) tl.classList.remove('is-on'); }, mobileMQ.matches ? 600 : 1800);
+  }
   function wake() {
     if (bandHold || performance.now() < quietUntil) return;
     tl.classList.add('is-on');
-    clearTimeout(hideT);
-    // on phones it steps aside quickly once the scroll stops
-    hideT = setTimeout(function () { if (!hovered) tl.classList.remove('is-on'); }, mobileMQ.matches ? 900 : 1800);
+    scheduleHide();
   }
   function hideNow() {
     clearTimeout(hideT);
     hovered = false;
     tl.classList.remove('is-on');
-    quietUntil = performance.now() + 300;   // the tap itself may nudge the page: don't bring it straight back
   }
-  // Phones: a tap anywhere else on the screen hides it at once, and so does swiping the clients band
-  window.addEventListener('pointerdown', function (e) {
+  // Phones: a finger on the screen keeps the band where it is (shown while scrolling, never hidden by the
+  // touch itself). Only swiping the clients band hides it, so the logos can be seen.
+  // Touch events, not pointer events: iOS cancels the pointer as soon as a scroll starts.
+  window.addEventListener('touchstart', function (e) {
     if (!mobileMQ.matches || tl.contains(e.target)) return;
-    if (e.target.closest('[data-band]')) bandHold = true;
-    hideNow();
-  }, true);
-  function releaseBand() { if (bandHold) { bandHold = false; quietUntil = performance.now() + 300; } }
-  window.addEventListener('pointerup', releaseBand, true);
-  window.addEventListener('pointercancel', releaseBand, true);
-  tl.addEventListener('mouseenter', function () { hovered = true; tl.classList.add('is-on'); });
-  tl.addEventListener('mouseleave', function () { hovered = false; wake(); });
+    if (e.target.closest && e.target.closest('[data-band]')) { bandHold = true; hideNow(); return; }
+    touching = true;
+    clearTimeout(hideT);
+  }, { passive: true, capture: true });
+  function touchEnd() {
+    if (bandHold) { bandHold = false; quietUntil = performance.now() + 300; }
+    if (!touching) return;
+    touching = false;
+    if (tl.classList.contains('is-on')) scheduleHide();
+  }
+  window.addEventListener('touchend', touchEnd, { passive: true, capture: true });
+  window.addEventListener('touchcancel', touchEnd, { passive: true, capture: true });
+  // a real mouse only: phones fire mouseenter on a tap and never the mouseleave, which would pin the band on
+  tl.addEventListener('mouseenter', function () { if (mobileMQ.matches) return; hovered = true; tl.classList.add('is-on'); });
+  tl.addEventListener('mouseleave', function () { if (mobileMQ.matches) return; hovered = false; wake(); });
 
   // Scrub: press on the strip and drag, the page follows like a scrollbar handle.
   // Along the strip from left to right (desktop) or top to bottom (phones), start = top of the page, end = bottom.
