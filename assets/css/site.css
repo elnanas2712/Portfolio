@@ -383,7 +383,21 @@ main { position: relative; z-index: 2; }
 .foot__in { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
 .fmark { font-family: var(--heading); font-weight: 400; font-size: clamp(28px, 4vw, 48px); letter-spacing: .1em; line-height: 1; }
 .ftag { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--peach); margin-top: 14px; }
-.fline { color: var(--white-mute); font-size: 13px; margin-top: 20px; max-width: 34ch; font-style: italic; font-family: var(--heading); }
+/* the motto: three small dots on a hairline */
+.fmotto { position: relative; display: flex; width: min(600px, 100%); margin: 36px 0 0; padding: 0; list-style: none; font-family: var(--heading); font-size: 11px; letter-spacing: .2em; line-height: 1.6; text-transform: uppercase; text-align: center; color: var(--white-dim); }
+.fmotto::before { content: ""; position: absolute; left: 16.67%; right: 16.67%; top: 2px; height: 1px; background: rgba(250, 145, 52, .35); transform-origin: 0 50%; }
+.fmotto li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.fmotto li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--peach); }
+.fmotto em { font-weight: 700; }
+/* Work and Contact: the footer is set to the left, so each dot sits above the first letter of its words */
+body:not(.fx-h) .fmotto { width: min(470px, 100%); letter-spacing: .13em; text-align: left; }
+body:not(.fx-h) .fmotto::before { left: 0; right: 33.33%; }
+body:not(.fx-h) .fmotto li { align-items: flex-start; }
+@media (max-width: 560px) {
+  .ftag { max-width: 72vw; line-height: 1.7; }          /* clear of the film strip on the left edge */
+  .fmotto { width: min(300px, 76vw); font-size: 10px; letter-spacing: .16em; }
+  .fmotto span { width: min-content; }
+}
 .foot__col h5 { font-family: var(--heading); font-size: 9px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--white-mute); margin-bottom: 16px; }
 .foot__col a, .foot__col p { display: block; font-size: 13px; color: var(--white-dim); line-height: 2; transition: .3s; }
 .foot__col a:hover { color: var(--peach); }
@@ -709,6 +723,14 @@ main { position: relative; z-index: 2; }
   .m3d .card { order: var(--o); }
 }
 
+/* ComAve photos: three columns that end on the same line. Each column's photos add up to 5.53, 5.53 and 5.75 times its
+   width, so the third is made slightly narrower: nothing is cropped and no hole is left at the bottom */
+.m3d--comave { --g: clamp(14px, 1.6vw, 22px); }
+@media (min-width: 761px) {
+  .m3d--comave .m3d__col { flex: 0 0 calc((100% - 1.826 * var(--g)) / 2.9614); }
+  .m3d--comave .m3d__col:last-child { flex: 1 1 0; }
+}
+
 /* Mobile/tablet: photo cards keep their own shape instead of a 16:9 strip (no cropped heads, no tiny tiles) */
 @media (max-width: 900px) {
   .work-grid > .card[data-photo].h-row { height: auto; aspect-ratio: auto; }
@@ -791,9 +813,11 @@ html { color-scheme: dark; scrollbar-color: rgba(250, 145, 52, .45) #021c22; }
   .cta--photo .hero__ctas { justify-content: center; }
 }
 
-/* Hero title "Every frame. Every pixel. Every polygon.": three lines, each on one line */
+/* Hero title "Every polygon. Every pixel. Every frame.": three lines, each on one line */
 .hero h1.h-xl { font-size: clamp(38px, 6.2vw, 92px); line-height: 1.02; }
 .hero h1 .fx-mask, .hero h1 > span { white-space: nowrap; }
+.hero h1 em { font-weight: 700; }
+@media (min-width: 901px) { .hero h1.h-xl { font-size: clamp(38px, 5.6vw, 92px); } [lang="fr"] .hero h1.h-xl { font-size: clamp(36px, 5vw, 84px); } }
 .hero h1 .fx-mask:nth-child(3) > span { transition-delay: .28s; }
 @media (min-width: 901px) {
   .cta--photo .cta__bg { left: auto; right: 0; width: 72%; object-position: 62% 30%; }

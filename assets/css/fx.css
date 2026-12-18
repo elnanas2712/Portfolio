@@ -68,7 +68,6 @@ body.fx-h .foot::before { content: ""; position: absolute; left: 50%; top: 34%; 
 body.fx-h .foot.fx-in::before { opacity: 1; scale: 1; }
 body.fx-h .foot__in { position: relative; width: 100%; grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; justify-items: center; text-align: center; column-gap: clamp(40px, 6vw, 96px); row-gap: 48px; }
 body.fx-h .foot__brand { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; }
-body.fx-h .foot__brand .fline { margin-left: auto; margin-right: auto; }
 body.fx-h .foot__col { min-width: 0; }
 @media (max-width: 760px) { body.fx-h .foot__in { grid-template-columns: minmax(0, 1fr); row-gap: 36px; } }
 
@@ -91,12 +90,18 @@ body.fx-h .foot.fx-in .fx-fl { opacity: 1; translate: 0 0; filter: blur(0); }
 /* the title tightens its letter spacing as it appears, then the line and the columns follow */
 body.fx-h .ftag { opacity: 0; letter-spacing: .7em; transition: opacity 1s 1.6s, letter-spacing 1.4s 1.5s cubic-bezier(.16, 1, .3, 1); }
 body.fx-h .foot.fx-in .ftag { opacity: 1; letter-spacing: .3em; }
-body.fx-h .fline, body.fx-h .foot__col, body.fx-h .foot__legal { opacity: 0; translate: 0 24px; transition: opacity .9s, translate 1s cubic-bezier(.16, 1, .3, 1); }
-body.fx-h .fline { transition-delay: 2s; }
+body.fx-h .foot__col, body.fx-h .foot__legal { opacity: 0; translate: 0 24px; transition: opacity .9s, translate 1s cubic-bezier(.16, 1, .3, 1); }
+/* the motto: the hairline draws itself and each dot and its words appear as it passes */
+body.fx-h .fmotto::before { scale: 0 1; transition: scale 1.2s 1.9s cubic-bezier(.65, 0, .35, 1); }
+body.fx-h .foot.fx-in .fmotto::before { scale: 1 1; }
+body.fx-h .fmotto li { opacity: 0; transition: opacity .8s 1.8s; }
+body.fx-h .fmotto li:nth-child(2) { transition-delay: 2.35s; }
+body.fx-h .fmotto li:nth-child(3) { transition-delay: 2.9s; }
+body.fx-h .foot.fx-in .fmotto li { opacity: 1; }
 body.fx-h .foot__col { transition-delay: 2.25s; }
 body.fx-h .foot__col + .foot__col { transition-delay: 2.4s; }
 body.fx-h .foot__legal { transition-delay: 2.6s; }
-body.fx-h .foot.fx-in .fline, body.fx-h .foot.fx-in .foot__col, body.fx-h .foot.fx-in .foot__legal { opacity: 1; translate: 0 0; }
+body.fx-h .foot.fx-in .foot__col, body.fx-h .foot.fx-in .foot__legal { opacity: 1; translate: 0 0; }
 body.fx-h .foot__legal { justify-content: center; text-align: center; }
 
 /* ---------- Logo intro (home): the frame then the N draw themselves; then the N fades, the frame's four corners glide out to
