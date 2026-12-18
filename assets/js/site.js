@@ -323,14 +323,17 @@
       var pitch = pitchEl ? pitchEl.innerHTML : '';
       wrapEl.classList.remove('is-photo');
       wrapEl.classList.toggle('is-vertical', vertical);
-      frame.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>';
+      var reel = src.indexOf('https://www.instagram.com/') === 0;   // shown as a bare 9:16 video (see site.css)
+      wrapEl.classList.toggle('is-reel', reel);
+      frame.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"' + (reel ? ' scrolling="no"' : '') + '></iframe>';
       info.innerHTML =
         (img ? '<img class="lightbox__thumb" src="' + img.getAttribute('src') + '" alt="">' : '') +
         (label ? '<span class="label">' + label + '</span>' : '') +
         (title ? '<h3>' + title + '</h3>' : '') +
         ((sub || where) ? '<p class="lightbox__sub">' + [sub, where].filter(Boolean).join(' · ') + '</p>' : '') +
         // a project note shows only when the card has one (a data-pitch element); no placeholder box
-        (pitch ? '<p class="lightbox__pitch">' + pitch + '</p>' : '');
+        (pitch ? '<p class="lightbox__pitch">' + pitch + '</p>' : '') +
+        (reel ? '<a class="btn btn--ghost li-post__btn" href="' + el.getAttribute('href') + '" target="_blank" rel="noopener"><span>' + (lang === 'fr' ? 'Voir sur Instagram' : 'View on Instagram') + '</span> <span aria-hidden="true">↗</span></a>' : '');
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
@@ -341,7 +344,7 @@
       e.preventDefault();
       var url = el.getAttribute('href');
       var fr = document.documentElement.lang === 'fr';
-      wrapEl.classList.remove('is-photo');
+      wrapEl.classList.remove('is-photo', 'is-reel');
       wrapEl.classList.add('is-vertical', 'is-post');
       frame.innerHTML = '<div class="li-post"><iframe src="' + el.getAttribute('data-li') + '" title="LinkedIn post" scrolling="no"></iframe></div>';
       info.innerHTML =
@@ -358,7 +361,7 @@
       var label = text(fig, '.card__info .label');
       var title = text(fig, '.card__info h3');
       var sub = text(fig, '.card__info p');
-      wrapEl.classList.remove('is-vertical', 'is-post');
+      wrapEl.classList.remove('is-vertical', 'is-post', 'is-reel');
       wrapEl.classList.add('is-photo');
       frame.innerHTML = '<img src="' + img.getAttribute('src') + '" alt="' + (img.getAttribute('alt') || '') + '">';
       info.innerHTML =
