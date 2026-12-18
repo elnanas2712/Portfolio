@@ -129,6 +129,10 @@
 
   var stats = on('fx-b') ? Array.prototype.slice.call(document.querySelectorAll('.stat b')) : [];
   var counted = false;
+  // 360° follows the scroll: full circle while its band is in the middle of the screen, unwinding as it moves away, up or down
+  var turn = stats.filter(function (b) { return b.textContent.trim() === '360°'; })[0], turnAt = null;
+  stats = stats.filter(function (b) { return b !== turn; });
+  if (turn) turn.textContent = '0°';
   function countUp() {
     counted = true;
     stats.forEach(function (b, i) {
@@ -200,6 +204,13 @@
       for (var i = 0; i < n; i++) words[i].style.setProperty('--o', (.16 + clamp(p * n * 1.15 - i, 0, 1) * .84).toFixed(3));
     });
     if (!counted && stats[0] && stats[0].getBoundingClientRect().top < vh * .85) countUp();
+
+    if (turn) {
+      var tr = turn.parentNode.getBoundingClientRect(), away = Math.abs((tr.top + tr.bottom) / 2 - vh / 2) / vh;   // 0 = dead centre, .5 = at the edge
+      var deg = 360 * (1 - clamp((away - .2) / .3, 0, 1));   // 360 holds over the middle 40% of the screen
+      turnAt = turnAt == null ? deg : turnAt + (deg - turnAt) * .16; if (Math.abs(deg - turnAt) < .4) turnAt = deg;
+      var txt = Math.round(turnAt) + '°'; if (turn.textContent !== txt) turn.textContent = txt;
+    }
 
     cards.forEach(function (c) {
       // Measure where the card sits in the layout, not where its 3D tilt has moved it:

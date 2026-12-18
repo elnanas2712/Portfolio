@@ -1,6 +1,7 @@
-/* Home portrait: the photo is untouched at first; as the page scrolls, a quads-only mesh builds itself over the wall and the
-   shirt on the left, and the dark side on the right breaks into pixels that fly off. Everything is a pure function of the
-   scroll position, so scrolling back up puts every quad and pixel back where it was. */
+/* Home portrait: as soon as the page has opened, quads fly in from the left and build a mesh over the wall and the shirt, while
+   the dark side on the right breaks into pixels. That part runs on its own clock and never moves the page. Scrolling down carries
+   the pieces further out until the hero has left the screen. At the very top, scrolling up still further rewinds the opening,
+   back to the untouched photo; scrolling down, or four quiet seconds, plays it again. */
 (function () {
   var hero = document.querySelector('.hero'), card = document.querySelector('.hero__portrait'), img = card && card.querySelector('img');
   if (!img || !window.matchMedia) return;
@@ -147,7 +148,7 @@
   /* ---------- drawing ---------- */
   var canvas = cv(1, 1), ctx = canvas.getContext('2d'), S = 1, ox = 0, oy = 0, dpr = 1, start = 0, pin = 1, moves = 1, phone = false, outline = '', layers, ready = false, armed = 0, touch = window.matchMedia('(hover: none)').matches, e = 0, drawn = -1;
   canvas.className = 'hero__fx'; canvas.setAttribute('aria-hidden', 'true');
-  var last = 2;   // last: the progress at which the card has left the screen (1 = the page starts to move)
+  var gone = 1, last = 2;   // last: the progress at which the card has left the screen (1 = the page starts to move)
   function offs(el, root) { var x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
   function size() {
     var vh = window.innerHeight, wrap = hero.parentNode, o = offs(img, hero), c = offs(card, hero);
@@ -155,12 +156,13 @@
     phone = window.innerWidth <= 900;
     // phones: the page holds from the very first scroll; it only slides first on screens too short to show the whole picture
     start = Math.min(Math.max(0, hh - vh), Math.max(0, phone ? bottom + 14 - vh : bottom - img.offsetHeight / 2 - vh * .52));
-    pin = still ? 0 : Math.round(vh * (phone ? .9 : 1.05));
+    var full = still ? 0 : vh * (phone ? .9 : 1.05);            // the stretch the drawing is timed on
+    pin = Math.round(full * .35);                               // what the page is really held for: the opening has already played
     hero.style.top = -start + 'px'; wrap.style.height = hh + pin + 'px';
     dpr = Math.min(2, window.devicePixelRatio || 1);
     var w = hero.offsetWidth; canvas.width = w * dpr; canvas.height = hh * dpr;
     canvas.style.cssText = 'left:' + -c[0] + 'px;top:' + -c[1] + 'px;width:' + w + 'px;height:' + hh + 'px';
-    moves = start + pin; last = pin ? 1 + Math.max(.2, (bottom - start) / moves) : 1;
+    moves = start + pin; gone = Math.max(1, pin + bottom); last = pin ? 1 + Math.max(.2, (bottom - start) / (start + full)) : 1;
     wrap.setAttribute('data-moves', moves);   // read by the timeline
     // the three layers at their size on screen: nothing to resample while scrolling
     S = img.offsetWidth / W; var lw = Math.round(W * S * dpr), lh = Math.round(H * S * dpr);
@@ -178,35 +180,56 @@
     return [x, y, z, a];
   }
 
+  /* The opening: each piece sets off well away from its place in the finished picture, nearer to the viewer or further behind,
+     and travels to it through real perspective. The light in the photo is the border: quads (side -1) stay left of it and pixels
+     (side 1) right of it. Their start is on their own side, and the vanishing point sits on the border, so no path crosses it.
+     k = the opening's clock (0 → 1), late = when this piece sets off (0 → 1). */
+  function arrive(side, r1, r2, r3, late, k, x, y) {
+    var r = clamp((k - late * .42) / .56); if (r === 1) return null; if (!r) return false;
+    var d = Math.pow(1 - smooth(r), 1.5), far = r3 < .35 ? -(.1 + r3 * 1.1) : (r3 - .35) * 1.9;       // below 0: nearer than the picture, so it looks bigger
+    var border = function (y) { return (side < 0 ? 769 : 1060) - .545 * y; };
+    var sy = y + (side < 0 ? (r2 - .5) * 1500 : (r2 - .4) * 1300), sx = x + side * (420 + r1 * 1150);
+    sx = side < 0 ? Math.min(sx, border(sy) - 90) : Math.max(sx, border(sy) + 90);
+    var cy = 480, cx = border(cy), m = 1 / (1 + far * d), px = x + d * (sx - x), py = y + d * (sy - y);
+    return { x: cx + (px - cx) * m, y: cy + (py - cy) * m, z: m, d: d, a: smooth(r * 3.2) };
+  }
+
   function quadPath(g, pt) { g.moveTo(pt[0], pt[1]); g.lineTo(pt[2], pt[3]); g.lineTo(pt[4], pt[5]); g.lineTo(pt[6], pt[7]); g.closePath(); }
-  function draw(p) {
+  function draw(p, pf, k0) {                                     // p: the photo breaking up, pf: where the pieces are heading, k0: the opening's clock
     var g = ctx, on = p > .001, i;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height);
     img.style.opacity = on ? 0 : ''; var o = (1 - smooth(p / .3)).toFixed(2); if (o !== outline) card.style.setProperty('--out', outline = o);
     if (!on) return;
     g.setTransform(S * dpr, 0, 0, S * dpr, ox * dpr, oy * dpr);
-    var lead = phone ? .02 : -.04, soft = smooth((phone ? p : p - .02) / .34), pq = clamp((p + lead) / (last + lead)), pp = pq,   // one clock for both sides: they start, move and finish together
-      tail = clamp((p - .8) / (last - .8));
+    var lead = phone ? .02 : -.04, soft = smooth((phone ? p : p - .02) / .34), pq = clamp((pf + lead) / (last + lead)), pp = clamp((p + lead) / (last + lead)),   // one clock for both sides: they start, move and finish together
+      tail = clamp((pf - .8) / (last - .8));
     g.drawImage(layers[0], 0, 0, W, H); g.globalAlpha = 1 - soft; if (soft < 1) g.drawImage(layers[1], 0, 0, W, H); g.globalAlpha = 1;
     // pixels first leave their hole… all the holes in one go: Safari on iPhone took 150 ms a frame to clear them one by one
     var list = [], c, t, pix;
     g.beginPath();
     for (i = 0; i < cells.length; i++) {
-      c = cells[i]; var late = (1 - c.far) * .26 + c.r * .08; t = clamp((pp - late) / (1 - late)); if (!t) continue;   // each leaves at its own time, none stops before the end
-      pix = clamp(t / .1); list.push([c, t, pix]);
+      c = cells[i]; var late = (1 - c.far) * .26 + c.r * .08; t = clamp((pp - late) / (1 - late));
+      var tf = clamp((pq - late) / (1 - late)), fly = null;       // a third of the loose pixels come in from the right, the others leave the photo
+      if (k0 < 1 && tf && !c.stray && c.r3 < .35) { fly = arrive(1, c.r, c.r2, (c.r3 / .35 + c.r * 3) % 1, c.r2 * .8 + c.r * .2, k0, 0, 0); if (fly) list.push([c, tf, 1, true]); }
+      if (!t) continue;   // each leaves at its own time, none stops before the end
+      pix = clamp(t / .1); if (fly === null) list.push([c, t, pix]);
       if (!c.stray && pix === 1) g.rect(c.x - .3, c.y - .3, c.z + .6, c.z + .6);
     }
     g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.fill(); g.globalCompositeOperation = 'source-over';
     // …then the mesh…
     var P = verts;
     var line = 1.1 / Math.min(1, S * 2.4), f, s, k, v, pts = {};
-    faces.forEach(function (f) { f.s = quadState(f, pq); });
+    faces.forEach(function (f) {
+      var s = f.s = quadState(f, pq); if (k0 >= 1 || !s.w) return;
+      var c = arrive(-1, f.r, f.r2, (f.r * 7 + f.r2 * 3) % 1, f.order * .75 + f.r2 * .25, k0, f.x + s.x, f.y + s.y); if (c === null) return; if (!c) { s.w = 0; return; }
+      s.x = c.x - f.x; s.y = c.y - f.y; s.s *= c.z; s.a += c.d * (f.r2 - .5) * 6; s.in = c.a; s.d = Math.max(s.d, c.d);
+    });
     // the colour of each quad, then all the wires of the same strength in one go: a few strokes a frame instead of hundreds
     var paint = function (moving) {
       var wires = {}, key;
       for (i = 0; i < faces.length; i++) {
         f = faces[i]; s = f.s; if (!s.w || (s.x !== 0) !== moving) continue;
-        var fa = f.a * (moving ? 1 + (f.edge - 1) * (1 - s.d) : 1), cs = Math.cos(s.a) * s.s, sn = Math.sin(s.a) * s.s, pt = [];
+        var fa = (s.in == null ? 1 : s.in) * f.a * (moving ? 1 + (f.edge - 1) * (1 - s.d) : 1), cs = Math.cos(s.a) * s.s, sn = Math.sin(s.a) * s.s, pt = [];
         for (k = 0; k < 4; k++) { v = P[f.q[k]]; var X = v.x - f.x, Y = v.y - f.y; pt.push(f.x + s.x + X * cs - Y * sn, f.y + s.y + X * sn + Y * cs); }
         if (s.f) { g.globalAlpha = s.f * fa; g.fillStyle = f.css; g.beginPath(); quadPath(g, pt); g.fill(); }
         if (!phone && s.w < 1) {                              // computer: each wire draws itself
@@ -236,7 +259,9 @@
     paint(true);                           // quads still flying in, over the melted edge
     // …then the pixels, in place or on their way
     for (i = 0; i < list.length; i++) {
-      c = list[i][0]; t = list[i][1]; pix = list[i][2]; var w = flight(c, c.stray ? 0 : clamp((t - .1) / .9), tail), z = c.z * w[2], a = pix * w[3];
+      c = list[i][0]; t = list[i][1]; pix = list[i][2]; var w = flight(c, c.stray ? 0 : clamp((t - .1) / .9), tail);
+      if (list[i][3]) { var b = arrive(1, c.r, c.r2, (c.r3 / .35 + c.r * 3) % 1, c.r2 * .8 + c.r * .2, k0, w[0], w[1]); w = [b.x, b.y, w[2] * b.z, w[3] * b.a]; }
+      var z = c.z * w[2], a = pix * w[3];
       if (c.rim) a *= 1 - c.rim * soft * .85 * (1 - (w[2] < .98 ? .5 : 0)); if (c.stray) a = clamp((t - .4) * 2);
       g.globalAlpha = a; g.fillStyle = c.css; var gap = w[2] === 1 ? -.3 : 0; g.fillRect(w[0] + (c.z - z) / 2 + gap, w[1] + (c.z - z) / 2 + gap, z - gap * 2, z - gap * 2);
     }
@@ -254,19 +279,53 @@
     var h = phone && !still && (!start || y > start) && y < moves - early - (held || v < 0 ? 0 : 40);
     if (h !== held) { held = h; hero.classList.toggle('is-held', h); }
   }
+  var PLAY = 8000, FULL = .93, clock = 0, before = 0;          // FULL: the finished picture, quads and pixels around the portrait
+  var aim = null, handAt = 0, finger = false, way = 0, opened = false;                   // aim: where the visitor is winding the clock to; null = it runs by itself
+  function opening() {                                          // 0 → FULL, in slow motion; a hidden tab pauses it
+    var now = performance.now();
+    if (aim !== null) {
+      var quiet = finger ? 0 : now - handAt, rest = quiet > 350;
+      if (rest) aim = way < 0 ? 0 : 1;                          // let go: it finishes the way it was going, never left half-way
+      clock += (aim - clock) * (rest ? .05 : .16); if (Math.abs(aim - clock) < .0008) clock = aim;
+      if (clock === 1 || (clock === 0 && quiet > 4000)) aim = null;
+    } else if (armed && clock < 1) clock = Math.min(1, clock + Math.min(50, now - before) / PLAY);
+    if (clock === 1) opened = true;
+    before = now;
+    return FULL * (1 - Math.cos(Math.PI * Math.pow(clock, .85))) / 2;
+  }
+  // At the very top: winding back with the wheel, the trackpad or a finger. px < 0 is upwards. Returns true when the movement was used here.
+  function wind(px, length) {
+    if (still || !opened || window.scrollY > 1 || document.body.classList.contains('menu-open')) return false;
+    var at = aim === null ? clock : aim;
+    if (px < 0 ? at <= 0 : aim === null || at >= 1) return false;
+    aim = clamp(at + px / length); way = px; handAt = performance.now(); return true;
+  }
+  hero.addEventListener('wheel', function (ev) {
+    if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+    if (wind(ev.deltaY * (ev.deltaMode === 1 ? 30 : ev.deltaMode === 2 ? 600 : 1), 1100) && ev.cancelable) ev.preventDefault();
+  }, { passive: false });
+  var lastY = 0;
+  hero.addEventListener('touchstart', function (ev) { finger = ev.touches.length === 1; lastY = ev.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchmove', function (ev) {
+    if (!finger || !ev.cancelable) return;
+    var y = ev.touches[0].clientY, d = lastY - y; lastY = y;
+    if (d && wind(d, window.innerHeight * .45)) ev.preventDefault();
+  }, { passive: false });
+  ['touchend', 'touchcancel'].forEach(function (n) { hero.addEventListener(n, function () { finger = false; }, { passive: true }); });
   function frame() {
     if (ready) hold();
-    var target = still ? .9 : armed ? Math.max(0, Math.min(last, window.scrollY / moves)) : 0;
+    var open = still ? .9 : opening(), target = still || !armed ? 0 : clamp(window.scrollY / gone);
     // phones can report the scroll in steps and a mouse wheel jumps: glide after it
-    e += (target - e) * (!phone ? .2 : performance.now() - armed < 700 ? .12 : touch ? .28 : .2); if (Math.abs(target - e) < .0006) e = target;
-    if (ready && e !== drawn) { draw(e); drawn = e; }
-    if (!still || drawn !== target) requestAnimationFrame(frame);
+    e += (target - e) * (!phone ? .2 : touch ? .28 : .2); if (Math.abs(target - e) < .0004) e = target;
+    var now = e + clock * 10;
+    if (ready && now !== drawn) { draw(still ? .9 : open + (last - open) * e, still ? .9 : FULL + (last - FULL) * e, still ? 1 : clock); drawn = now; }
+    if (!still || !ready) requestAnimationFrame(frame);
   }
   function go() {
     prepare(function () { card.appendChild(canvas); size(); ready = true; after(); });
   }
   function after() {
-    var wait = function () { if (document.body.classList.contains('fx-a') && !document.body.classList.contains('fx-go')) return setTimeout(wait, 120); setTimeout(function () { armed = performance.now(); }, phone ? 1000 : 1900); }; wait();
+    var wait = function () { if (document.body.classList.contains('fx-a') && !document.body.classList.contains('fx-go')) return setTimeout(wait, 120); setTimeout(function () { armed = performance.now(); }, phone ? 900 : 1300); }; wait();
     var lastW = window.innerWidth, t; window.addEventListener('resize', function () { if (window.innerWidth === lastW && window.innerWidth < 900) return; lastW = window.innerWidth; clearTimeout(t); t = setTimeout(size, 120); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); window.addEventListener('load', size);
     document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(size, 60); }); });   // French lines can be taller
