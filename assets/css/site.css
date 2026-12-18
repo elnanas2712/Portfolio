@@ -692,9 +692,6 @@ body.menu-open .nav { background: #021c22; }
 /* Work page: section names (Photography, Social media…) read larger than the quote above them */
 .eyebrow--section { font-size: clamp(16px, 1.9vw, 26px); letter-spacing: .2em; gap: 16px; margin-bottom: 18px; }
 .eyebrow--section::before { width: 40px; height: 2px; }
-/* total views, in light type beside the section name; under it on phones */
-.eyebrow__views { font-weight: 300; letter-spacing: .12em; color: var(--white-dim); white-space: nowrap; }
-@media (max-width: 600px) { .eyebrow--section:has(.eyebrow__views) { flex-wrap: wrap; row-gap: 8px; } .eyebrow__views { flex-basis: 100%; padding-left: 56px; } }
 .section__head .sq blockquote { font-size: clamp(15px, 1.45vw, 19px); }
 
 /* ---------- 3D projects: cover grid → project gallery → full-screen viewer ---------- */
@@ -794,6 +791,12 @@ html { color-scheme: dark; scrollbar-color: rgba(250, 145, 52, .45) #021c22; }
 /* a real project note in the video player: a quiet panel with a peach edge */
 .lightbox__pitch { border: 1px solid var(--line); border-left: 2px solid var(--peach); background: rgba(255, 255, 255, .03); }
 
+/* Instagram reels: only the video shows, in the same vertical frame as YouTube Shorts. Instagram's player is a post:
+   a 54px header, then a 4:5 area with the 9:16 video in its middle. The player is made 1.4222 times as wide as the
+   frame, so that the 4:5 area is exactly as tall as the frame, and shifted so the rest falls outside. */
+.lightbox__wrap.is-reel .lightbox__frame { --rh: 84vh; position: relative; width: min(400px, 100%, calc(var(--rh) * 9 / 16)); height: auto; max-height: none; aspect-ratio: 9 / 16; }
+.is-reel .lightbox__frame iframe { position: absolute; top: -54px; left: -21.6%; width: 143.2%; height: calc(100% + 320px); max-width: none; }
+@media (max-width: 900px) { .lightbox__wrap.is-reel .lightbox__frame { --rh: 62vh; } }
 /* LinkedIn post in the lightbox: the whole post scrolls, its links and cookie buttons work */
 .lightbox__wrap.is-post .lightbox__frame { width: min(520px, 100%); aspect-ratio: auto; height: 84vh; max-height: 84vh; background: #fff; }
 .li-post { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
