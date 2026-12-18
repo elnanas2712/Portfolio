@@ -117,7 +117,10 @@ html.intro-out .intro__nt { opacity: 0; scale: .94; filter: blur(2px); }
 /* the drawn corners hand over to four HTML corners laid exactly on top of them (same place, size and thickness) */
 html.intro-out .intro__frame { opacity: 0; }
 @property --bw { syntax: '<length>'; inherits: false; initial-value: 0px; }
-.intro__vf { display: none; position: fixed; box-sizing: border-box; border: 0 solid var(--peach); width: var(--w0); height: var(--h0); --bw: var(--b0); will-change: translate, opacity; }
+/* width and height go through registered properties too: iPhones did not animate them directly */
+@property --vw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --vh { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.intro__vf { display: none; position: fixed; box-sizing: border-box; border: 0 solid var(--peach); width: var(--vw); height: var(--vh); --vw: var(--w0); --vh: var(--h0); --bw: var(--b0); will-change: translate, opacity; }
 html.intro-out .intro__vf { display: block; }
 .vf1 { border-top-width: var(--bw); border-left-width: var(--bw); }
 .vf2 { border-top-width: var(--bw); border-right-width: var(--bw); }
@@ -125,7 +128,7 @@ html.intro-out .intro__vf { display: block; }
 .vf4 { border-bottom-width: var(--bw); border-left-width: var(--bw); }
 /* they glide out on one long, soft ease, settling to a fine 40px corner on the way, hold a beat around the layout, then fade */
 html.intro-out .intro__vf { animation: vfGo 1.35s cubic-bezier(.65, 0, .25, 1) .15s both, vfFade .55s ease-out 2.05s both; }
-@keyframes vfGo { from { translate: 0 0; width: var(--w0); height: var(--h0); --bw: var(--b0); } to { translate: var(--tx) var(--ty); width: 40px; height: 40px; --bw: 2px; } }
+@keyframes vfGo { from { translate: 0 0; --vw: var(--w0); --vh: var(--h0); --bw: var(--b0); } to { translate: var(--tx) var(--ty); --vw: 40px; --vh: 40px; --bw: 2px; } }
 @keyframes vfFade { from { opacity: 1; } to { opacity: 0; } }
 /* the dark screen dissolves while they travel, the glow a little earlier */
 html.intro-out .intro::after { opacity: 0; transition: opacity .7s ease-out; }

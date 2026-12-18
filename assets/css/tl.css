@@ -148,7 +148,8 @@ body.fx-g .tl:focus-within { opacity: 1; pointer-events: auto; transform: transl
 @media (min-width: 821px) { body.fx-g-film .tl:focus-within { transform: translate(-50%, 0); } }
 
 /* scrub: the strip can be grabbed and dragged to scroll the page */
-body.fx-g .tl__body { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+body.fx-g .tl { touch-action: none; -webkit-touch-callout: none; }
+body.fx-g .tl__body { cursor: grab; -webkit-user-select: none; user-select: none; }
 body.fx-g .tl.is-scrubbing, body.fx-g .tl.is-scrubbing * { cursor: grabbing; }
 body.fx-g .tl.is-scrubbing .tl__gate { transition: none; }
 /* hovering the strip shows only the name of the frame under the pointer (the vertical strip is too

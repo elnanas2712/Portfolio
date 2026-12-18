@@ -90,6 +90,8 @@ em { font-style: italic; color: var(--peach); }
 /* on computers only, whatever the window width: never on touch screens (phones, tablets), nor once a finger has touched the screen */
 @media (hover: none), (pointer: coarse) { #cursor-dot, #cursor-ring { display: none; } }
 html.touched #cursor-dot, html.touched #cursor-ring { display: none; }
+/* over an embedded page (LinkedIn, a video) the site cannot follow the mouse: the normal pointer takes over */
+html.over-frame #cursor-dot, html.over-frame #cursor-ring { opacity: 0; }
 
 /* ---------- nav ---------- */
 .nav {
@@ -737,12 +739,11 @@ html { color-scheme: dark; scrollbar-color: rgba(250, 145, 52, .45) #021c22; }
 /* a real project note in the video player: a quiet panel with a peach edge */
 .lightbox__pitch { border: 1px solid var(--line); border-left: 2px solid var(--peach); background: rgba(255, 255, 255, .03); }
 
-/* LinkedIn post in the lightbox: the whole post scrolls; a click on it opens LinkedIn */
+/* LinkedIn post in the lightbox: the whole post scrolls, its links and cookie buttons work */
 .lightbox__wrap.is-post .lightbox__frame { width: min(520px, 100%); aspect-ratio: auto; height: 84vh; max-height: 84vh; background: #fff; }
 .li-post { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
-.li-post iframe { display: block; width: 100%; height: 1180px; border: 0; pointer-events: none; }
+.li-post iframe { display: block; width: 100%; height: 1180px; border: 0; }
 @media (max-width: 600px) { .li-post iframe { height: 1470px; } }
-.li-post__hit { position: absolute; top: 0; left: 0; width: 100%; height: 1180px; cursor: pointer; }
 .li-post__btn { margin-top: 14px; justify-self: start; }
 @media (max-width: 900px) { .lightbox__wrap.is-post .lightbox__frame { height: 64vh; max-height: 64vh; } }
 
@@ -752,7 +753,10 @@ html { color-scheme: dark; scrollbar-color: rgba(250, 145, 52, .45) #021c22; }
 .li-embed { position: relative; border-radius: 18px; overflow: hidden; background: #fff; aspect-ratio: 4 / 5; transition: transform .4s, box-shadow .4s; }
 .li-embed:hover { transform: translateY(-3px); box-shadow: 0 18px 50px rgba(0, 0, 0, .35), 0 0 0 1px rgba(250, 145, 52, .6); }
 .li-embed { display: block; cursor: zoom-in; color: inherit; text-decoration: none; }
-.li-embed__view { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* LinkedIn's cookie question sits at the top of the post: that part takes clicks (Accept / Reject).
+   Below it, a clear layer keeps the click for the card, which opens the post full screen. */
+.li-embed__view { position: absolute; inset: 0; overflow: hidden; --li-top: 290px; }
+.li-embed__view::after { content: ""; position: absolute; left: 0; right: 0; top: var(--li-top); bottom: 0; }
 .li-embed__view iframe { display: block; width: 100%; height: 1400px; border: 0; }
 .li-embed::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
 .li-embed__tag { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 10px 16px; border-radius: 40px; background: var(--peach); color: var(--ink); font-family: var(--heading); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
