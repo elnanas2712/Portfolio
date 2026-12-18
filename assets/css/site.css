@@ -450,9 +450,26 @@ body:not(.fx-h) .fmotto li { align-items: flex-start; }
 .nav__book.is-active { background: var(--peach); border-color: var(--peach); color: var(--ink); }
 .nav__tools { display: none; align-items: center; gap: 16px; z-index: 2; }
 @media (max-width: 820px) { .nav__tools { display: flex; } }
-.mobile-menu .mm-sub { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 2px 0 14px; }
-.mobile-menu .mm-sub a { font-family: var(--heading); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--white-dim); line-height: 1.6; }
-.mobile-menu .mm-sub a:hover { padding-left: 0; }
+/* Phone menu: "Work" opens the same panel of numbered sections as on a computer, each row a full-width button.
+   The auto margins centre the list and let it scroll from the top when it is taller than the screen. */
+.mobile-menu { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; padding-top: calc(var(--nav-h) + 12px); padding-bottom: 28px; }
+.mobile-menu::before, .mobile-menu::after { content: ""; margin: auto; }
+.mobile-menu > * { flex: none; }
+/* small screens: the list scrolls under the header, not through the logo */
+body.menu-open .nav { background: #021c22; }
+.mobile-menu .mm-work { display: flex; align-items: center; gap: 18px; }
+.mm-work .caret { width: 13px; height: 13px; border-right: 1.5px solid var(--peach); border-bottom: 1.5px solid var(--peach); transform: translateY(-4px) rotate(45deg); transition: transform .35s var(--ease); }
+.mm-work[aria-expanded="true"] .caret { transform: translateY(3px) rotate(225deg); }
+.mobile-menu .mm-work:hover { color: inherit; padding-left: 0; }
+.mobile-menu .mm-work[aria-expanded="true"] { color: var(--peach); }
+.mm-sub { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: .4s var(--ease); }
+.mm-sub.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.mm-sub__in { min-height: 0; overflow: hidden; }
+.mm-sub__box { margin: 6px 0 12px; padding: 8px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.mobile-menu .mm-sub a { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 8px 12px; border-radius: 10px; font-size: 11px; font-weight: 500; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; color: var(--white); transition: background .25s var(--ease); -webkit-tap-highlight-color: transparent; }
+.mobile-menu .mm-sub a i { flex: none; width: 20px; font-style: normal; color: var(--peach); font-size: 10px; letter-spacing: .1em; }
+.mobile-menu .mm-sub a::after { content: ""; flex: none; width: 7px; height: 7px; margin-left: auto; border-right: 1px solid var(--white-mute); border-top: 1px solid var(--white-mute); transform: rotate(45deg); }
+.mobile-menu .mm-sub a:hover, .mobile-menu .mm-sub a:active { background: var(--peach-soft); color: var(--white); padding-left: 12px; }
 
 /* ---------- Band (clients + equipment) ---------- */
 .band { position: relative; width: 100%; }
@@ -662,6 +679,9 @@ body:not(.fx-h) .fmotto li { align-items: flex-start; }
 .vcard--story { aspect-ratio: 9 / 16; }
 .vcard.ph { padding: 14px; }
 @media (max-width: 600px) { .vcard { height: 360px; } }
+/* Social media band: same strip, larger cards */
+.vband--lg .vcard { height: clamp(460px, 43vw, 640px); }
+@media (max-width: 600px) { .vband--lg .vcard { height: 480px; } }
 .masonry--cards figure.card { cursor: pointer; }
 .masonry--cards figure.card img { height: auto; }
 .masonry--cards .card__info h3 { font-size: clamp(14px, 1.3vw, 18px); }
@@ -672,6 +692,9 @@ body:not(.fx-h) .fmotto li { align-items: flex-start; }
 /* Work page: section names (Photography, Social media…) read larger than the quote above them */
 .eyebrow--section { font-size: clamp(16px, 1.9vw, 26px); letter-spacing: .2em; gap: 16px; margin-bottom: 18px; }
 .eyebrow--section::before { width: 40px; height: 2px; }
+/* total views, in light type beside the section name; under it on phones */
+.eyebrow__views { font-weight: 300; letter-spacing: .12em; color: var(--white-dim); white-space: nowrap; }
+@media (max-width: 600px) { .eyebrow--section:has(.eyebrow__views) { flex-wrap: wrap; row-gap: 8px; } .eyebrow__views { flex-basis: 100%; padding-left: 56px; } }
 .section__head .sq blockquote { font-size: clamp(15px, 1.45vw, 19px); }
 
 /* ---------- 3D projects: cover grid → project gallery → full-screen viewer ---------- */
