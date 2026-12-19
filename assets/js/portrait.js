@@ -1,7 +1,7 @@
-/* Home portrait: as soon as the page has opened, quads fly in from the left and build a mesh over the wall and the shirt, while
-   the dark side on the right breaks into pixels. That part runs on its own clock and never moves the page. Scrolling down carries
-   the pieces further out until the hero has left the screen. At the very top, scrolling up still further rewinds the opening,
-   back to the untouched photo; scrolling down, or four quiet seconds, plays it again. */
+/* Home portrait: quads fly in from the left and build a mesh over the wall and the shirt, while the dark side on the right breaks
+   into pixels; then the pieces drift a little further while the hero leaves. One number says where it stands (0 = the photo, 1 = the finished
+   picture, which stays, 2 = the hero has left) and the scroll position moves it directly, both ways, while the hero is held in place. Nobody scrolling: it plays to 1
+   by itself, and the next scroll carries on from wherever it is. The page's own scroll is never blocked or moved. */
 (function () {
   var hero = document.querySelector('.hero'), card = document.querySelector('.hero__portrait'), img = card && card.querySelector('img');
   if (!img || !window.matchMedia) return;
@@ -146,9 +146,9 @@
   }
 
   /* ---------- drawing ---------- */
-  var canvas = cv(1, 1), ctx = canvas.getContext('2d'), S = 1, ox = 0, oy = 0, dpr = 1, start = 0, pin = 1, moves = 1, phone = false, outline = '', layers, ready = false, armed = 0, touch = window.matchMedia('(hover: none)').matches, e = 0, drawn = -1;
+  var canvas = cv(1, 1), ctx = canvas.getContext('2d'), S = 1, ox = 0, oy = 0, dpr = 1, start = 0, pin = 1, moves = 1, phone = false, outline = '', layers, ready = false, armed = 0, touch = window.matchMedia('(hover: none)').matches, drawn = -1;
   canvas.className = 'hero__fx'; canvas.setAttribute('aria-hidden', 'true');
-  var gone = 1, last = 2;   // last: the progress at which the card has left the screen (1 = the page starts to move)
+  var end = 1, full1 = 1, last = 2;   // end: the scroll position at which the hero has left; full1: where the picture is complete, coming from the photo; last: the progress at which the card has left the screen (1 = the page starts to move)
   function offs(el, root) { var x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
   function size() {
     var vh = window.innerHeight, wrap = hero.parentNode, o = offs(img, hero), c = offs(card, hero);
@@ -157,12 +157,12 @@
     // phones: the page holds from the very first scroll; it only slides first on screens too short to show the whole picture
     start = Math.min(Math.max(0, hh - vh), Math.max(0, phone ? bottom + 14 - vh : bottom - img.offsetHeight / 2 - vh * .52));
     var full = still ? 0 : vh * (phone ? .9 : 1.05);            // the stretch the drawing is timed on
-    pin = Math.round(full * .35);                               // what the page is really held for: the opening has already played
+    pin = still ? 0 : Math.round(vh * (phone ? .7 : .8));      // how long the page is held while the pieces follow the scroll
     hero.style.top = -start + 'px'; wrap.style.height = hh + pin + 'px';
     dpr = Math.min(2, window.devicePixelRatio || 1);
     var w = hero.offsetWidth; canvas.width = w * dpr; canvas.height = hh * dpr;
     canvas.style.cssText = 'left:' + -c[0] + 'px;top:' + -c[1] + 'px;width:' + w + 'px;height:' + hh + 'px';
-    moves = start + pin; gone = Math.max(1, pin + bottom); last = pin ? 1 + Math.max(.2, (bottom - start) / (start + full)) : 1;
+    moves = start + pin; end = Math.max(1, pin + bottom); full1 = Math.max(1, start + pin * .9); last = pin ? 1 + Math.max(.2, (bottom - start) / (start + full)) : 1;
     wrap.setAttribute('data-moves', moves);   // read by the timeline
     // the three layers at their size on screen: nothing to resample while scrolling
     S = img.offsetWidth / W; var lw = Math.round(W * S * dpr), lh = Math.round(H * S * dpr);
@@ -195,7 +195,7 @@
   }
 
   function quadPath(g, pt) { g.moveTo(pt[0], pt[1]); g.lineTo(pt[2], pt[3]); g.lineTo(pt[4], pt[5]); g.lineTo(pt[6], pt[7]); g.closePath(); }
-  function draw(p, pf, k0) {                                     // p: the photo breaking up, pf: where the pieces are heading, k0: the opening's clock
+  function draw(p, pf, k0) {                                  // p: the photo breaking up, pf: where the pieces are heading, k0: the opening's clock
     var g = ctx, on = p > .001, i;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height);
     img.style.opacity = on ? 0 : ''; var o = (1 - smooth(p / .3)).toFixed(2); if (o !== outline) card.style.setProperty('--out', outline = o);
@@ -220,7 +220,7 @@
     var P = verts;
     var line = 1.1 / Math.min(1, S * 2.4), f, s, k, v, pts = {};
     faces.forEach(function (f) {
-      var s = f.s = quadState(f, pq); if (k0 >= 1 || !s.w) return;
+      var s = f.s = quadState(f, pq); s.in = null; if (k0 >= 1 || !s.w) return;
       var c = arrive(-1, f.r, f.r2, (f.r * 7 + f.r2 * 3) % 1, f.order * .75 + f.r2 * .25, k0, f.x + s.x, f.y + s.y); if (c === null) return; if (!c) { s.w = 0; return; }
       s.x = c.x - f.x; s.y = c.y - f.y; s.s *= c.z; s.a += c.d * (f.r2 - .5) * 6; s.in = c.a; s.d = Math.max(s.d, c.d);
     });
@@ -279,31 +279,28 @@
     var h = phone && !still && (!start || y > start) && y < moves - early - (held || v < 0 ? 0 : 40);
     if (h !== held) { held = h; hero.classList.toggle('is-held', h); }
   }
-  var PLAY = 8000, FULL = .93, clock = 0, before = 0;          // FULL: the finished picture, quads and pixels around the portrait
-  var aim = null, handAt = 0, finger = false, way = 0, opened = false;                   // aim: where the visitor is winding the clock to; null = it runs by itself
-  function opening() {                                          // 0 → FULL, in slow motion; a hidden tab pauses it
-    var now = performance.now();
-    if (aim !== null) {
-      var quiet = finger ? 0 : now - handAt, rest = quiet > 350;
-      if (rest) aim = way < 0 ? 0 : 1;                          // let go: it finishes the way it was going, never left half-way
-      clock += (aim - clock) * (rest ? .05 : .16); if (Math.abs(aim - clock) < .0008) clock = aim;
-      if (clock === 1 || (clock === 0 && quiet > 4000)) aim = null;
-    } else if (armed && clock < 1) clock = Math.min(1, clock + Math.min(50, now - before) / PLAY);
-    if (clock === 1) opened = true;
-    before = now;
-    return FULL * (1 - Math.cos(Math.PI * Math.pow(clock, .85))) / 2;
+  var PLAY = 8000, FULL = .93;                                  // PLAY: the opening when nobody scrolls; FULL: how far the photo has broken up in the finished picture
+  var v = 0, shown = 0, y0 = 0, v0 = 0, yPrev = 0, dir = 1, movedAt = 0, before = 0, finger = false;
+  // Where it stands, from the scroll alone. Down: complete (1) at full1, then 2 at `end`. Up: complete again at full1, then back to
+  // 0, the untouched photo, at the top.
+  // The start of each stretch is wherever the last one stopped, so it never jumps and no scroll is wasted.
+  function follow(now) {
+    var y = Math.max(0, Math.min(end, window.scrollY)), d = y - yPrev;
+    if (!d) return false;
+    if ((d < 0 ? -1 : 1) !== dir || now - movedAt > 250) { dir = d < 0 ? -1 : 1; y0 = yPrev; v0 = v; }
+    if (dir > 0) v = y >= end ? 2 : v0 < 1 && y0 < full1 ? (y < full1 ? v0 + (1 - v0) * (y - y0) / (full1 - y0) : 1 + (y - full1) / (end - full1)) : v0 + (2 - v0) * (y - y0) / (end - y0);
+    else v = y <= 0 ? 0 : v0 > 1 && y0 > full1 ? (y > full1 ? 1 + (v0 - 1) * (y - full1) / (y0 - full1) : y / full1) : v0 * y / y0;
+    yPrev = y; movedAt = now; return true;
   }
-  // At the very top: winding back with the wheel, the trackpad or a finger. px < 0 is upwards. Returns true when the movement was used here.
+  // At the very top the page cannot go further up: the same gesture keeps winding back to the photo, at the speed of the hand
   function wind(px, length) {
-    if (still || !opened || window.scrollY > 1 || document.body.classList.contains('menu-open')) return false;
-    var at = aim === null ? clock : aim;
-    if (px < 0 ? at <= 0 : aim === null || at >= 1) return false;
-    aim = clamp(at + px / length); way = px; handAt = performance.now(); return true;
+    if (still || !armed || px >= 0 || window.scrollY > 0 || !v || document.body.classList.contains('menu-open')) return false;
+    v = Math.max(0, v + px / length); dir = -1; y0 = yPrev = 0; v0 = v; movedAt = performance.now(); return true;
   }
+  if (!still && !touch) document.documentElement.style.overscrollBehaviorY = 'none';   // no elastic bounce of the page under that gesture
   hero.addEventListener('wheel', function (ev) {
-    if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
-    if (wind(ev.deltaY * (ev.deltaMode === 1 ? 30 : ev.deltaMode === 2 ? 600 : 1), 1100) && ev.cancelable) ev.preventDefault();
-  }, { passive: false });
+    if (!ev.ctrlKey && Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) wind(ev.deltaY * (ev.deltaMode === 1 ? 30 : ev.deltaMode === 2 ? 600 : 1), 900);
+  }, { passive: true });                                        // passive: the trackpad never waits for this script
   var lastY = 0;
   hero.addEventListener('touchstart', function (ev) { finger = ev.touches.length === 1; lastY = ev.touches[0].clientY; }, { passive: true });
   hero.addEventListener('touchmove', function (ev) {
@@ -313,12 +310,18 @@
   }, { passive: false });
   ['touchend', 'touchcancel'].forEach(function (n) { hero.addEventListener(n, function () { finger = false; }, { passive: true }); });
   function frame() {
+    var now = performance.now(), dt = Math.min(50, now - before); before = now;
     if (ready) hold();
-    var open = still ? .9 : opening(), target = still || !armed ? 0 : clamp(window.scrollY / gone);
-    // phones can report the scroll in steps and a mouse wheel jumps: glide after it
-    e += (target - e) * (!phone ? .2 : touch ? .28 : .2); if (Math.abs(target - e) < .0004) e = target;
-    var now = e + clock * 10;
-    if (ready && now !== drawn) { draw(still ? .9 : open + (last - open) * e, still ? .9 : FULL + (last - FULL) * e, still ? 1 : clock); drawn = now; }
+    if (ready && !still && !follow(now) && armed && v < 1 && !finger && now - movedAt > (dir > 0 ? 900 : 4000)) {   // left alone: the opening plays on
+      v = Math.min(1, v + dt / PLAY); y0 = yPrev; v0 = v;
+    }
+    // a trackpad already moves frame by frame: only enough easing to round off the steps of a mouse wheel
+    shown += (v - shown) * (1 - Math.exp(-dt / 28)); if (Math.abs(v - shown) < .0005) shown = v;
+    if (ready && shown !== drawn) {
+      var k = Math.min(1, shown), u = Math.max(0, shown - 1), open = FULL * (1 - Math.cos(Math.PI * Math.pow(k, .85))) / 2;
+      if (still) draw(.9, .9, 1); else draw(open + (last - FULL) * u, FULL + (last - FULL) * u, k);
+      drawn = shown;
+    }
     if (!still || !ready) requestAnimationFrame(frame);
   }
   function go() {
